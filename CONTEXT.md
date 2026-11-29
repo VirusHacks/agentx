@@ -77,6 +77,44 @@ counted search call site, no ids or prices in the code, the dev score).
    identical: a per-request diff of dev and stress 1–7, with and without the reader, found 0
    differences.
 
+## Score journey: from 20 to 45.1
+
+How the dev score moved through the project: the gap at each stage, what was changed, and the result.
+All rows use 1.00 searches per request. Sources: `train/ablation_results.md`,
+`train/lambda_sweep_results.md`, `train/gap_analysis.txt`, README_SOLUTION.md §1, §5, §6 and §8.
+
+| Stage | Gap at this stage | Before | Change made | After (dev score / wrong / earliness) |
+| --- | --- | --- | --- | --- |
+| Starter kit | — | — | Baseline agent from the kit | **20.0** / 0 / 0.0% (accuracy 0.527) |
+| Phase 0: data analysis | Baseline fails 142 of 300 requests: category synonyms (91), sizes in words (65), prices in words or k-notation (64), corrections (29), colour synonyms (19), Hindi (13). Overlapping causes | 1.53 searches per request; price cap sent to search | Found that the target is always the cheapest match (300/300), so `max_price` never changes the answer: one cached search, no price in the search | Design fixed: 1.00 searches per request |
+| Round 1a: parser | Wrong readings on those 142 requests | Keyword matching | Incremental parser: longest-match lexicon, English/Hindi number grammar, catalogue-checked sizes, fuzzy matching, "last mention wins" for corrections and late constraints | **40.0** / 0 / 0.0% (accuracy 1.000, but commits only at the last word) |
+| Round 1b: hand-written commits | No earliness at all: every answer at the last word | Never commits early | Commits in two states shown to be zero-risk on every dev prefix: closing phrase started (250 prefixes, 0 changed), or twist read and all slots pinned (202, 0 changed) | **43.6** / 0 / about 6% |
+| Round 1c: parser fixes | Missed safe commits | "bhaiya, dikhao …" read as a closing phrase; "M size" treated as unfinished | Opener not a closer; complete size phrases recognised | **43.8** / 0 / 6.3% (now the fallback if `hazard.json` is missing) |
+| Round 2: EV commit rule | 6.0 points to the 49.8 ceiling; most of it in prefixes where everything is read but a correction could still come (256 prefixes, 15 changed later) | Fixed yes/no rules | Calibrated 5-MLP ensemble estimates p (answer still changes) and r (share left); commit iff `(1 − p)·0.6·r > λ·p`; hard guards; floor p ≥ 0.05 outside safe states; robustness fixes from stress sets | **45.1** / 0 / 8.5% at λ = 2.75 |
+| Round 3: λ sweep | Could a lower margin score more? | λ = 2.75 | Swept λ from 3.0 to 0.5 with CV and bootstrap. λ = 2.5 → 46.1 with 1 wrong; λ = 1.5 → 48.3 with 9 wrong (the maximum); on new wording λ = 1.5 gains nothing (−0.1) | Kept **45.1** / 0 / 8.5%: the lowest λ with 0 wrong commits on dev and every stress set |
+| Round 4: audit | Code quality, reproducibility, honesty of claims (table below) | — | Cleanup only, behaviour proven identical | **45.1** / 0 / 8.5% (unchanged by design) |
+
+The submitted score is **45.1**, not 45.6.
+
+### The gap that remains (45.1 → 49.8 ceiling)
+
+The ceiling assumes every answer is right and each commit happens at the request's `earliest` word.
+The agent reaches 8.5% earliness; the oracle reaches 16.3%. The 4.70 missing points break down as:
+
+| Cause at the oracle's word | Requests | Points lost | Why not taken |
+| --- | --- | --- | --- |
+| Everything read and pinned, but no closing phrase and no twist yet | 108 | **4.69** | A correction may still come, and nothing in the prefix says which requests will get one. Taking these points means wrong commits (λ = 1.5 gets +3.2 on dev at 9 wrong) |
+| A needed slot not read yet | 9 | 0.39 | The product is not known yet |
+| Brand still open (not said, not pinned by the catalogue) | 8 | 0.28 | A brand could still arrive and change the answer |
+| Other (phrase or price pending) | 7 | 0.20 | Hard guards: an unfinished phrase |
+
+Each request has one cause. The rows add to 5.51, more than the net 4.70, because in some requests the
+agent commits before the labelled `earliest` word, which offsets part of the loss (`train/gap_analysis.py`
+counts only positive gaps per cause).
+
+Options still open: the retrained deterministic commit model scores **46.4** with 0 wrong commits (see
+Open decisions).
+
 ## Round-4 audit: gaps found and what changed
 
 Every gap the strict audit caught, with the state before and after the fix. None of the fixes changed
