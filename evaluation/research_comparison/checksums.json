@@ -1,0 +1,14 @@
+{
+  "datasets/paired_64.jsonl": "5c30669fb800d15821b3fd45157d27494b5884b63915aa7e5cb47da37ceb6550",
+  "datasets/prospective_64.jsonl": "680d1904cf57ebd2f74de4951b23c48b8042985d2df5089da4c829b6ceb8d716",
+  "datasets/public_dev.jsonl": "fdccb3bff1d3600ed2dca56bd763f9a4cb61772c1dcd65703db5648bbba4e1ce",
+  "datasets/robustness_256.jsonl": "fe2250c98b921df430e5875d53e2deb0a3cf2b50a7d2aa2a67957110dc319e01",
+  "datasets/synthetic_stress.jsonl": "126ac6a385c31da2a50d29db30f864151a5cc66cea5d9fd098c67dea9c3bb319",
+  "datasets/synthetic_test.jsonl": "3eeb7c1d00096904ffad0dbe2d07ef915d637ec24c7cbd5276917d656eb43f7e",
+  "historical/paired_64.jsonl": "60b07d85fbf4b4f06568cb0cde5eee6c5502cb42eee7c8827f5c9f6e014db061",
+  "historical/prospective_64.jsonl": "309bd7a352085758d3d89a9b05ffb51553b79361e1b36818adb506b21b6e218b",
+  "historical/public_dev.jsonl": "1d3d6a721ef1104a5d47413627f54787e75c37333ab08b9fa233df69faa741f2",
+  "historical/robustness_256.jsonl": "4af2b79ea34f5679c9bf439dcd8fa3cd083c554bd2a91f390db0083652ce2dd8",
+  "historical/synthetic_stress.jsonl": "a3e56dee3f08d0f99667983ceac5620d1a75359dca929dcf512f6ddf42b166a1",
+  "historical/synthetic_test.jsonl": "e37c17889b3c01afc52c369e7e59587a657c90aad08887aa77135bca0941ba28"
+}

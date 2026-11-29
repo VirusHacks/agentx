@@ -1,0 +1,242 @@
+[
+  {
+    "dataset": "public_dev",
+    "config": "official_baseline",
+    "claude_right_prior_right": 158,
+    "claude_wrong_prior_right": 142
+  },
+  {
+    "dataset": "public_dev",
+    "config": "claude_current",
+    "claude_right_prior_right": 300
+  },
+  {
+    "dataset": "public_dev",
+    "config": "claude_no_reader",
+    "claude_right_prior_right": 300
+  },
+  {
+    "dataset": "public_dev",
+    "config": "claude_wait_reader",
+    "claude_right_prior_right": 300
+  },
+  {
+    "dataset": "public_dev",
+    "config": "claude_wait_rules",
+    "claude_right_prior_right": 300
+  },
+  {
+    "dataset": "public_dev",
+    "config": "claude_rule_commits",
+    "claude_right_prior_right": 300
+  },
+  {
+    "dataset": "synthetic_test",
+    "config": "official_baseline",
+    "claude_wrong_prior_right": 152,
+    "claude_right_prior_right": 95,
+    "claude_wrong_prior_wrong": 3
+  },
+  {
+    "dataset": "synthetic_test",
+    "config": "claude_current",
+    "claude_right_prior_right": 227,
+    "claude_wrong_prior_right": 20,
+    "claude_right_prior_wrong": 3
+  },
+  {
+    "dataset": "synthetic_test",
+    "config": "claude_no_reader",
+    "claude_right_prior_right": 226,
+    "claude_wrong_prior_right": 21,
+    "claude_right_prior_wrong": 3
+  },
+  {
+    "dataset": "synthetic_test",
+    "config": "claude_wait_reader",
+    "claude_right_prior_right": 227,
+    "claude_wrong_prior_right": 20,
+    "claude_right_prior_wrong": 3
+  },
+  {
+    "dataset": "synthetic_test",
+    "config": "claude_wait_rules",
+    "claude_right_prior_right": 226,
+    "claude_wrong_prior_right": 21,
+    "claude_right_prior_wrong": 3
+  },
+  {
+    "dataset": "synthetic_test",
+    "config": "claude_rule_commits",
+    "claude_right_prior_right": 227,
+    "claude_wrong_prior_right": 20,
+    "claude_right_prior_wrong": 3
+  },
+  {
+    "dataset": "synthetic_stress",
+    "config": "official_baseline",
+    "claude_wrong_prior_right": 189,
+    "claude_right_prior_right": 104,
+    "claude_wrong_prior_wrong": 7
+  },
+  {
+    "dataset": "synthetic_stress",
+    "config": "claude_current",
+    "claude_right_prior_right": 284,
+    "claude_right_prior_wrong": 7,
+    "claude_wrong_prior_right": 9
+  },
+  {
+    "dataset": "synthetic_stress",
+    "config": "claude_no_reader",
+    "claude_right_prior_right": 282,
+    "claude_right_prior_wrong": 7,
+    "claude_wrong_prior_right": 11
+  },
+  {
+    "dataset": "synthetic_stress",
+    "config": "claude_wait_reader",
+    "claude_right_prior_right": 284,
+    "claude_right_prior_wrong": 7,
+    "claude_wrong_prior_right": 9
+  },
+  {
+    "dataset": "synthetic_stress",
+    "config": "claude_wait_rules",
+    "claude_right_prior_right": 282,
+    "claude_right_prior_wrong": 7,
+    "claude_wrong_prior_right": 11
+  },
+  {
+    "dataset": "synthetic_stress",
+    "config": "claude_rule_commits",
+    "claude_right_prior_right": 284,
+    "claude_right_prior_wrong": 7,
+    "claude_wrong_prior_right": 9
+  },
+  {
+    "dataset": "robustness_256",
+    "config": "official_baseline",
+    "claude_right_prior_right": 100,
+    "claude_wrong_prior_right": 144,
+    "claude_wrong_prior_wrong": 12
+  },
+  {
+    "dataset": "robustness_256",
+    "config": "claude_current",
+    "claude_right_prior_right": 236,
+    "claude_wrong_prior_right": 8,
+    "claude_right_prior_wrong": 10,
+    "claude_wrong_prior_wrong": 2
+  },
+  {
+    "dataset": "robustness_256",
+    "config": "claude_no_reader",
+    "claude_right_prior_right": 227,
+    "claude_wrong_prior_right": 17,
+    "claude_right_prior_wrong": 9,
+    "claude_wrong_prior_wrong": 3
+  },
+  {
+    "dataset": "robustness_256",
+    "config": "claude_wait_reader",
+    "claude_right_prior_right": 236,
+    "claude_wrong_prior_right": 8,
+    "claude_right_prior_wrong": 10,
+    "claude_wrong_prior_wrong": 2
+  },
+  {
+    "dataset": "robustness_256",
+    "config": "claude_wait_rules",
+    "claude_right_prior_right": 227,
+    "claude_wrong_prior_right": 17,
+    "claude_right_prior_wrong": 9,
+    "claude_wrong_prior_wrong": 3
+  },
+  {
+    "dataset": "robustness_256",
+    "config": "claude_rule_commits",
+    "claude_right_prior_right": 236,
+    "claude_wrong_prior_right": 8,
+    "claude_right_prior_wrong": 10,
+    "claude_wrong_prior_wrong": 2
+  },
+  {
+    "dataset": "paired_64",
+    "config": "official_baseline",
+    "claude_wrong_prior_right": 48,
+    "claude_wrong_prior_wrong": 4,
+    "claude_right_prior_right": 12
+  },
+  {
+    "dataset": "paired_64",
+    "config": "claude_current",
+    "claude_right_prior_right": 57,
+    "claude_right_prior_wrong": 4,
+    "claude_wrong_prior_right": 3
+  },
+  {
+    "dataset": "paired_64",
+    "config": "claude_no_reader",
+    "claude_right_prior_right": 55,
+    "claude_right_prior_wrong": 4,
+    "claude_wrong_prior_right": 5
+  },
+  {
+    "dataset": "paired_64",
+    "config": "claude_wait_reader",
+    "claude_right_prior_right": 57,
+    "claude_right_prior_wrong": 4,
+    "claude_wrong_prior_right": 3
+  },
+  {
+    "dataset": "paired_64",
+    "config": "claude_wait_rules",
+    "claude_right_prior_right": 55,
+    "claude_right_prior_wrong": 4,
+    "claude_wrong_prior_right": 5
+  },
+  {
+    "dataset": "paired_64",
+    "config": "claude_rule_commits",
+    "claude_right_prior_right": 57,
+    "claude_right_prior_wrong": 4,
+    "claude_wrong_prior_right": 3
+  },
+  {
+    "dataset": "prospective_64",
+    "config": "official_baseline",
+    "claude_right_prior_right": 52,
+    "claude_wrong_prior_right": 12
+  },
+  {
+    "dataset": "prospective_64",
+    "config": "claude_current",
+    "claude_right_prior_right": 24,
+    "claude_wrong_prior_right": 40
+  },
+  {
+    "dataset": "prospective_64",
+    "config": "claude_no_reader",
+    "claude_right_prior_right": 24,
+    "claude_wrong_prior_right": 40
+  },
+  {
+    "dataset": "prospective_64",
+    "config": "claude_wait_reader",
+    "claude_right_prior_right": 24,
+    "claude_wrong_prior_right": 40
+  },
+  {
+    "dataset": "prospective_64",
+    "config": "claude_wait_rules",
+    "claude_right_prior_right": 24,
+    "claude_wrong_prior_right": 40
+  },
+  {
+    "dataset": "prospective_64",
+    "config": "claude_rule_commits",
+    "claude_right_prior_right": 24,
+    "claude_wrong_prior_right": 40
+  }
+]

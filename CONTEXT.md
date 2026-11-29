@@ -4,6 +4,17 @@ A handover note for anyone (person or coding agent) picking up this repository: 
 stands, what was decided and why, and what is still open. Details and evidence live in
 [README_SOLUTION.md](README_SOLUTION.md); this file is the short version.
 
+## External research evaluation handoff
+
+The [research evaluation bundle](evaluation/research_comparison/README.md) contains
+1,234 requests across six datasets, the original comparison results, failure
+diagnostics, and a standalone CPU runner. Read its findings before optimizing
+further: the unchanged agent scored 45.07 on public dev but 15.00 (37.5% accuracy)
+on the controlled 64-request set due to colour parsing failures. These results
+qualify the earlier dev/stress claims below. The bundle includes reproduction
+commands and guidance for the next Claude session; no agent/model changes were
+made while packaging it.
+
 ## What this is
 
 Our entry for **AgentX PS1 (anticipatory commerce)**. A shopping request arrives one word at a time.

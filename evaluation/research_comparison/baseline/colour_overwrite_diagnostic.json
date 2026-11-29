@@ -1,0 +1,20 @@
+{
+  "id": "syn-test-00020",
+  "transitions": [
+    {
+      "position": 12,
+      "word": "navy",
+      "colour": "navy",
+      "fuzzy": false,
+      "prefix": "I am trying to purchase the following in the colour deep navy"
+    },
+    {
+      "position": 38,
+      "word": "choose",
+      "colour": "silver",
+      "fuzzy": true,
+      "prefix": "I am trying to purchase the following in the colour deep navy blue together with fit size extra small together with the item is jackets together with from Urbanyx together with price ceiling 2000 on second thought choose"
+    }
+  ],
+  "choose_chrome_edit_distance": 2
+}

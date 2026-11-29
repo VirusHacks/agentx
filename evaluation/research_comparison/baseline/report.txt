@@ -1,0 +1,60 @@
+Claude agent on prior research datasets
+
+All Claude and official-baseline rows are fresh CPU runs of the unmodified official evaluator.
+prior_qwen_recorded rows are historical finals/commits re-scored with this evaluator, not new GPU runs.
+Dataset IDs, targets, word counts, catalogue records and official source files were checked.
+Original agent/model/harness/data/results files are unchanged. No tuning was performed.
+MiniLM was required for reader-enabled rows; silent fallback was forbidden.
+
+Python: 3.12.16; NumPy: 2.5.5; ONNX Runtime: 1.32.0
+
+dataset              configuration          n   accuracy   score     wrong  searches  early_share
+public_dev           prior_qwen_recorded    300  100.000%   40.000       0     1.000      0.000%
+public_dev           official_baseline      300   52.667%   20.000       0     1.533      0.000%
+public_dev           claude_current         300  100.000%   45.067       0     1.003      8.456%
+public_dev           claude_no_reader       300  100.000%   45.067       0     1.003      8.456%
+public_dev           claude_wait_reader     300  100.000%   40.000       0     1.000      0.000%
+public_dev           claude_wait_rules      300  100.000%   40.000       0     1.000      0.000%
+public_dev           claude_rule_commits    300  100.000%   43.775       0     1.003      6.303%
+synthetic_test       prior_qwen_recorded    250   98.800%   39.512       0     1.004      0.000%
+synthetic_test       official_baseline      250   38.000%   14.152       0     1.524      0.000%
+synthetic_test       claude_current         250   92.000%   36.800       0     1.000      0.000%
+synthetic_test       claude_no_reader       250   91.600%   36.640       0     1.000      0.000%
+synthetic_test       claude_wait_reader     250   92.000%   36.800       0     1.000      0.000%
+synthetic_test       claude_wait_rules      250   91.600%   36.640       0     1.000      0.000%
+synthetic_test       claude_rule_commits    250   92.000%   36.800       0     1.000      0.000%
+synthetic_stress     prior_qwen_recorded    300   97.667%   39.053       0     1.007      0.000%
+synthetic_stress     official_baseline      300   34.667%   12.800       0     1.533      0.000%
+synthetic_stress     claude_current         300   97.000%   38.800       0     1.000      0.000%
+synthetic_stress     claude_no_reader       300   96.333%   38.533       0     1.000      0.000%
+synthetic_stress     claude_wait_reader     300   97.000%   38.800       0     1.000      0.000%
+synthetic_stress     claude_wait_rules      300   96.333%   38.533       0     1.000      0.000%
+synthetic_stress     claude_rule_commits    300   97.000%   38.800       0     1.000      0.000%
+robustness_256       prior_qwen_recorded    256   95.312%   38.125       0     1.000      0.000%
+robustness_256       official_baseline      256   39.062%   14.430       0     1.598      0.000%
+robustness_256       claude_current         256   96.094%   39.750       0     1.000      2.187%
+robustness_256       claude_no_reader       256   92.188%   38.187       0     1.000      2.187%
+robustness_256       claude_wait_reader     256   96.094%   38.438       0     1.000      0.000%
+robustness_256       claude_wait_rules      256   92.188%   36.875       0     1.000      0.000%
+robustness_256       claude_rule_commits    256   96.094%   38.529       0     1.000      0.153%
+paired_64            prior_qwen_recorded     64   93.750%   37.500       0     1.000      0.000%
+paired_64            official_baseline       64   18.750%    6.375       0     1.562      0.000%
+paired_64            claude_current          64   95.312%   38.125       0     1.000      0.000%
+paired_64            claude_no_reader        64   92.188%   36.875       0     1.000      0.000%
+paired_64            claude_wait_reader      64   95.312%   38.125       0     1.000      0.000%
+paired_64            claude_wait_rules       64   92.188%   36.875       0     1.000      0.000%
+paired_64            claude_rule_commits     64   95.312%   38.125       0     1.000      0.000%
+prospective_64       prior_qwen_recorded     64  100.000%   40.000       0     1.000      0.000%
+prospective_64       official_baseline       64   81.250%   31.469       0     1.516      0.000%
+prospective_64       claude_current          64   37.500%   15.000       0     1.000      0.000%
+prospective_64       claude_no_reader        64   37.500%   15.000       0     1.000      0.000%
+prospective_64       claude_wait_reader      64   37.500%   15.000       0     1.000      0.000%
+prospective_64       claude_wait_rules       64   37.500%   15.000       0     1.000      0.000%
+prospective_64       claude_rule_commits     64   37.500%   15.000       0     1.000      0.000%
+
+Interpretation limits:
+These are internal benchmarks, some previously inspected in earlier research. They are not the organizer's hidden set.
+The synthetic datasets and the 64 controlled requests are template-based, not independent samples of real shoppers.
+Latency is local CPU instrumentation, not a like-for-like comparison with the historical T4 runtime.
+Gold earliest annotations are retrospective references; scoring uses actual commit positions.
+See failures.jsonl, diagnostics/, family_metrics.json, paired_comparison.json and manifest.json for evidence.

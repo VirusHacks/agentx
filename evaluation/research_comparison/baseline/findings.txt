@@ -1,0 +1,153 @@
+Claude agent on the earlier AgentX research datasets
+===================================================
+
+Decision
+--------
+Do not replace the earlier pipeline with the unchanged Claude agent based on its
+45.1 public-dev score. Keep it as the lightweight streaming candidate and retain
+the earlier Qwen pipeline as the semantic reference/fallback. First investigate
+generic parser reliability; another large training run is not yet justified by
+these failures. A combined architecture has not been implemented or validated.
+
+What was run
+------------
+1,234 requests across six original research datasets. The current Claude agent,
+four ablations, and the official baseline were run freshly on CPU. Both saved
+Claude models were available; MiniLM-enabled rows could not silently fall back.
+NumPy 2.5.5 and ONNX Runtime 1.32.0 were installed in a separate temporary Python
+3.12 environment. Agent/model/harness/original-data hashes are unchanged.
+
+The earlier Qwen comparison uses its archived per-request final answers, commits
+and search counts, re-scored with the current official score_one function. It is
+NOT a new live GPU execution. Public dev and the controlled 64-case reference
+have historical live GPU evidence; the other references are cached Qwen replay.
+
+Checks: same catalogue records, same evaluator/search source, same dev data,
+matching request IDs/target IDs/word counts, reproduced historical scores, no
+exact text overlap between the six datasets. Gold filters retrieve the target
+as the cheapest result on every request. Original tokenization was preserved.
+Some datasets were examined during the earlier research. None is the organizer's
+hidden dataset, and the controlled/template sets do not establish real-world
+error probabilities.
+
+Main results
+------------
+Dataset              n     Earlier accuracy / score    Claude accuracy / score
+Public dev           300   100.00% / 40.00             100.00% / 45.07
+Synthetic test       250    98.80% / 39.51              92.00% / 36.80
+Synthetic stress     300    97.67% / 39.05              97.00% / 38.80
+Robustness           256    95.31% / 38.13              96.09% / 39.75
+Paired ambiguity      64    93.75% / 37.50              95.31% / 38.13
+Controlled new set    64   100.00% / 40.00              37.50% / 15.00
+
+Wrong commits: zero for the current agent on all six datasets. The small
+robustness and paired accuracy advantages are two and one additional correct
+answers respectively; these are observations, not proof of general superiority.
+
+Searches: 301 searches / 300 public-dev requests (1.0033, printed as 1.00 by the
+official evaluator), and exactly one per request on all five other datasets.
+
+On the controlled set, the official baseline reaches 81.25% and score 31.47,
+whereas Claude reaches 37.50% and 15.00. A second, direct run of the unmodified
+evaluate.py with agent.py reproduced all 64 scored rows exactly. The regression
+is not an artifact of the instrumentation.
+
+What the ablations establish
+----------------------------
+* Disabling early commits does not change final accuracy on any dataset.
+* Early commits add +5.07 public-dev points and +1.31 robustness points.
+  There is no early-commit bonus on synthetic test, synthetic stress, paired
+  ambiguity or the controlled set.
+* Only 15 / 934 non-dev requests receive a useful early commitment, all on the
+  robustness set. Public dev has 147 / 300. Zero wrong commitments should be
+  interpreted together with this abstention rate.
+* MiniLM improves robustness accuracy from 92.19% to 96.09%, paired ambiguity
+  from 92.19% to 95.31%, synthetic test from 91.60% to 92.00%, and synthetic
+  stress from 96.33% to 97.00%. It does not fix the controlled-set failures.
+* Changing only the EV threshold cannot repair final parsing errors. The
+  hand-written commit-policy ablation also has the same final accuracies.
+
+Confirmed failure mechanisms
+----------------------------
+1. Ordinary words overwrite an exact colour through fuzzy matching.
+   - "navy track pants the size must read M" becomes colour=red.
+   - Replacing "read" with "be" preserves colour=navy.
+   - "read" has edit distance 1 from "red".
+   - All 40 wrong controlled-set final answers have a misread colour; the
+     other four reported fields are correct across the set. Colour field
+     accuracy is only 10 / 64. Some final answers happen to be correct after
+     the invalid colour is dropped and the cheapest remaining item is returned.
+2. "choose" has edit distance 2 from "chrome", a silver synonym. In
+   syn-test-00020 the parser reads navy correctly at word 12, then changes it
+   to silver at word 38 ("choose"). Removing "choose" in a minimal diagnostic
+   leaves navy intact. Fourteen of the 20 synthetic-test errors have a colour
+   mismatch. These are parsing errors, not early-decision mistakes.
+3. Category composition: "casual trainers" / "everyday trainers" can be read
+   as running shoes although these benchmarks label them sneakers. Eight of
+   ten robustness failures are category mismatches; the other two are Hindi
+   waist sizes (chauntees/chhattees).
+4. MiniLM cannot override these filled slots under the present merge rule.
+   Its useful repairs are mainly for empty slots or ambiguous categories.
+5. Unfamiliar surrounding language often activates the unknown-word guard,
+   suppressing early decisions even when final interpretation succeeds.
+
+Paired outcomes against the archived earlier pipeline
+----------------------------------------------------
+Across the five non-dev datasets, Claude fixes 24 cases that the earlier pipeline
+missed, but misses 80 that the earlier pipeline got right; both miss 2. These
+errors are complementary. Choosing the correct system using gold labels would
+be an oracle and is not a deployable routing method.
+
+Recommended next experiment
+---------------------------
+1. Preserve both current baselines and this evaluation snapshot.
+2. Make an isolated parser revision that tracks the evidence for each slot and
+   prevents arbitrary fuzzy words from replacing an explicit constraint. Test
+   contextual category interpretation and genuine corrections separately.
+   Do not merely whitelist these two observed words and call it generalization.
+3. Use these now-inspected sets as regression/diagnostic data. Freeze a new,
+   independently worded test before choosing a revised implementation.
+4. Re-run reader on/off and early-commit on/off comparisons. Recheck old dev
+   behavior and rare wrong commitments after any parser change.
+5. If difficult semantic failures remain, compare an uncertainty-triggered Qwen
+   final fallback against the repaired CPU path, counting all extra searches
+   and measuring end-to-end latency. The router needs separate validation;
+   always choosing Qwen or always trusting rules is not established here.
+6. Recreate prefix training/calibration data for whichever parser is selected.
+   The existing hazard model is tied to Claude's parser; it cannot be assumed
+   calibrated for the older Qwen pipeline or a revised parser.
+
+Documentation corrections revealed by this run
+--------------------------------------------
+* "Exactly one search per request on dev" is a rounding-based claim: the
+  archived Claude log already contains 301 searches, including two for dev-0137.
+* "MiniLM never triggers on dev" is incorrect for intermediate prefixes:
+  this run recorded 56 uncached model invocations. Turning it off does not
+  change public-dev decisions, final answers, searches or score.
+
+Artifacts
+---------
+run_comparison.py                 Reproducible evaluator and ablations
+requirements-eval.txt             Exact packages used in the CPU environment
+manifest.json                     Provenance, hashes, data checks, configuration
+report.txt / summary.json          Complete metrics for all six configurations
+family_metrics.json               Results by original benchmark family
+paired_comparison.json            Per-dataset overlap of successes and failures
+failures.jsonl                    Error cases with input text and matched diagnostics
+logs/                             Per-request official scoring outputs
+diagnostics/                      Final parser state, model calls, commit evidence
+historical/                       Re-scored earlier Qwen results
+datasets/                         Unmodified request files extracted from the archive
+colour_overwrite_diagnostic.json   Reproduction of choose -> chrome/silver
+read_red_diagnostic.json           Reproduction of read -> red
+prospective_official_check.jsonl   Independent direct official-evaluator check
+
+Reproduce from the agentx repository root:
+  python -B evaluation/research_comparison/run_comparison.py
+
+See ../README.md for environment setup and new output directory options. The
+packaged runner uses the bundled datasets and historical outcomes; the original
+Downloads archive and temporary evaluation environment are no longer required.
+No live Qwen execution is required. This saved report predates packaging; paths
+for original logs and diagnostics above are relative to this baseline folder,
+while datasets/, historical/, requirements and the runner are one level above.

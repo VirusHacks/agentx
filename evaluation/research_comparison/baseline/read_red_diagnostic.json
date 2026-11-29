@@ -1,0 +1,38 @@
+{
+  "examples": [
+    {
+      "text": "navy track pants size M",
+      "slots": {
+        "category": "track pants",
+        "colour": "navy",
+        "size": "M",
+        "brand": null,
+        "max_price": null
+      },
+      "fuzzy": false
+    },
+    {
+      "text": "navy track pants the size must read M",
+      "slots": {
+        "category": "track pants",
+        "colour": "red",
+        "size": "M",
+        "brand": null,
+        "max_price": null
+      },
+      "fuzzy": true
+    },
+    {
+      "text": "navy track pants the size must be M",
+      "slots": {
+        "category": "track pants",
+        "colour": "navy",
+        "size": "M",
+        "brand": null,
+        "max_price": null
+      },
+      "fuzzy": false
+    }
+  ],
+  "read_red_edit_distance": 1
+}
