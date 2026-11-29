@@ -90,7 +90,7 @@ commits and 1.00 searches per request.
 | --- | --- | --- | --- | --- |
 | 1 | Compliance could not be checked | High | No tests; compliance was only claimed in prose | `tests/test_compliance.py`, 5 stdlib-only tests: an audit hook records every file `agent.py` opens (only `catalogue.csv` and `model/*`); every committed or returned id must come from `tools.search`; exactly one search call site (AST check); no `P####` ids, prices or titles read from the catalogue; dev score 45.1 / 0 wrong / 1.00 searches |
 | 2 | Uncounted search in the demo | High | `demo.py` called `search.search()` directly to show the product title, outside `tools.search` and its counter | `demo.py` reads the title from `agent.last_hit`, the hit from the agent's own counted search |
-| 3 | A docstring example looked like dev text | Low | The `agent.py` docstring used a dev-like sample phrase | Replaced with a generic example; a scan found only short cue and synonym entries ("as a gift", "pair of jeans") in common with dev |
+| 3 | A docstring example looked like dev text | Low | A docstring in `agent.py` quoted a dev-style example ("if you have it") | Generalised to a description of the pattern; a scan found only short cue and synonym entries ("as a gift", "pair of jeans") in common with dev |
 
 ### Code quality
 
