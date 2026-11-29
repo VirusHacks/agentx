@@ -66,6 +66,27 @@ No dataset got worse. Every stress set scores the same or higher (per set: 40.8 
 - README_SOLUTION.md, ABSTRACT.md and the tables further down this file describe the round-4 state.
   Their dev numbers still hold; the stress figures are now slightly higher.
 
+### Round 5b: two-edit misspelt corrections
+
+Found by an independent check on stress data from a seed neither round had used (556677): the round-5
+rule dropped "…casual shoes of Carrafel … my bad, **bakpak**" (two edits from *backpack*), so the
+answer stayed sneakers. A fuzzy reading may now replace an exact value with two edits as well, but
+only when the correction cue comes directly before it (fillers and punctuation skipped). One-edit
+corrections still only need a cue somewhere in between. "read" / "choose" stay protected, because
+`KNOWN_WORDS` are never fuzzy-matched.
+
+| Dataset | Round 5 | Round 5b |
+| --- | --- | --- |
+| dev, the six research sets, stress-1…7 | as above | identical (accuracy, score, wrong commits) |
+| fresh stress, seed 556677 | 0.980 / 40.7 | **0.983 / 40.8** |
+| fresh stress, seeds 918273, 314159, 424242, 135791, 802020, 667788 | 0.993–1.000 / 40.9–41.6 | identical |
+| fresh synthetic 3,000, seed 271828 / 999331 | 3 / 6 wrong commits | the same 3 / 6 |
+
+All seven fresh stress sets have 0 wrong commits. The 3,000-request synthetic sets show 1–2 wrong
+commits per 1,000 under both versions. They are real agent errors, not bad labels: each one commits
+before a late brand or colour change ("Zentrail brand or rather Urbanyx"). Every target in every dataset
+equals the cheapest product matching its gold filters.
+
 ## What this is
 
 Our entry for **AgentX PS1 (anticipatory commerce)**. A shopping request arrives one word at a time.

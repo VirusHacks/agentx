@@ -792,15 +792,19 @@ class Parser:
             if kind == "pricecue":
                 continue
             # A fuzzy reading may fill an empty slot or replace another fuzzy reading. It replaces
-            # an exact one only as a misspelt correction: a correction cue between the two and a
-            # single edit ("khaki no no, navvy"). Otherwise ordinary words near a slot word
-            # ("the size must read M" -> red; "on second thought choose" -> chrome, two edits)
-            # would overwrite what the shopper said. An ignored reading still blocks early commits.
+            # an exact one only as a misspelt correction: a correction cue between the two, and
+            # either a single edit ("khaki no no, navvy") or two edits right after the cue ("my
+            # bad, bakpak"). Otherwise ordinary words near a slot word ("the size must read M" ->
+            # red; "on second thought choose" -> chrome) would overwrite what the shopper said;
+            # KNOWN_WORDS are never fuzzy-matched at all. An ignored reading still blocks commits.
             sk_f = slot_of.get(kind)
             if (sk_f is not None and p in fuzzy_at and slots[sk_f] is not None
                     and pos[sk_f] not in fuzzy_at):
-                corrected = p not in fuzzy_far and any(
-                    ek == "corr" and pos[sk_f] < items[ei][0] < p for ei, ek, _ in events)
+                cues = [ei for ei, ek, _ in events if ek == "corr" and pos[sk_f] < items[ei][0] < p]
+                j = k - 1
+                while j >= 0 and items[j][1] in ("filler", "punct"):
+                    j -= 1
+                corrected = bool(cues) and (p not in fuzzy_far or j in cues)
                 if not corrected:
                     overruled = True
                     continue
