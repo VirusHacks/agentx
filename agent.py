@@ -28,6 +28,7 @@ Design
   unfinished, a word is unknown, a reading relies on fuzzy matching, or a correction is
   still waiting for its new value.
 """
+import collections
 import csv
 import json
 import math
@@ -69,6 +70,10 @@ CATEGORY_SYNONYMS = {
     "sneakers": [
         "sneakers", "sneaker", "casual sneakers", "casual sneaker", "casual shoes", "casual shoe",
         "canvas shoes", "lifestyle shoes", "street shoes", "kicks", "everyday shoes",
+        # a casual qualifier turns "trainers" (running shoes on its own) into everyday sneakers
+        "casual trainers", "casual trainer", "everyday trainers", "everyday trainer",
+        "everyday sneakers", "lifestyle trainers", "lifestyle sneakers", "street sneakers",
+        "fashion sneakers", "daily wear shoes", "daily wear sneakers",
     ],
     "sandals": [
         "sandals", "sandal", "slides", "slide", "sliders", "slider", "floaters", "floater",
@@ -206,6 +211,17 @@ HINDI_UNITS = {
     "satra": 17, "atharah": 18, "athara": 18, "unnis": 19, "bees": 20, "bis": 20,
     "pachees": 25, "pachis": 25, "tees": 30, "tis": 30, "chalis": 40, "chaalis": 40,
     "pachas": 50, "pachaas": 50,
+    # 21-49 (waist sizes are 26-40), with the common romanised spellings
+    "ikkees": 21, "ikkis": 21, "baees": 22, "baaees": 22, "bais": 22, "teis": 23, "taees": 23,
+    "chaubees": 24, "chaubis": 24, "chhabbees": 26, "chhabbis": 26, "chabbis": 26,
+    "sattaees": 27, "sattais": 27, "satais": 27, "atthaees": 28, "atthais": 28, "athais": 28,
+    "untees": 29, "untis": 29, "iktees": 31, "iktis": 31, "battees": 32, "battis": 32,
+    "batees": 32, "taintees": 33, "tentis": 33, "taintis": 33, "chauntees": 34, "chautis": 34,
+    "chontis": 34, "chauntis": 34, "paintees": 35, "paintis": 35, "pentis": 35,
+    "chhattees": 36, "chhattis": 36, "chattis": 36, "saintees": 37, "saintis": 37,
+    "adtees": 38, "artees": 38, "adtis": 38, "artis": 38, "untalees": 39, "untalis": 39,
+    "iktalees": 41, "bayalees": 42, "taitalees": 43, "chavalees": 44, "paintalees": 45,
+    "chhiyalees": 46, "saintalees": 47, "adtalees": 48, "unchaas": 49,
 }
 # Hindi numbers that are also common English/Hindi words: only numbers next to a multiplier
 AMBIG_HINDI = set(HINDI_UNITS)  # bare Hindi numbers need a multiplier, "number" or a size cue
@@ -222,6 +238,9 @@ PRICE_CUES = [
     "not above", "not over", "around", "about", "rs", "inr", "rupees", "rupee", "tak",
     "se kam", "ke andar", "ke neeche", "se neeche", "andar", "bajat", "price", "cost",
     "costing", "priced", "limit",
+    "ceiling", "price ceiling", "spending ceiling", "budget ceiling", "go over", "cannot go over",
+    "can't go over", "cant go over", "not exceed", "not exceeding", "exceed", "stay below",
+    "stay under", "stay within", "keep it under", "keep it below", "keep it within",
 ]
 SIZE_CUES = {"size", "sized", "uk", "waist", "number", "no", "sz", "us", "eu", "india", "ind"}
 
@@ -232,11 +251,15 @@ CORRECTION_CUES = [
     "mean", "meant", "no", "hmm no", "nahi nahi", "galti se", "maaf karna", "maaf kijiye",
     "nahi yaar", "ruko", "ruk jao", "badal do", "change kar do", "uski jagah",
     "hold on", "on second thought", "second thought", "change of plan", "let me change",
+    "replace that with", "replace it with", "replace that", "replace with", "scratch",
+    "swap that for", "swap it for", "switch to", "changed my mind", "change my mind",
 ]
 LATE_CUES = [
     "also", "oh", "one more thing", "make sure", "it has to be", "has to be", "should be",
     "must be", "aur haan", "aur", "ek aur baat", "plus", "btw", "by the way", "and",
     "additionally", "preferably", "haan", "aur bhi", "saath mein", "waise", "ek baat aur",
+    "one last", "last requirement", "one last requirement",
+    "nearly forgot", "almost forgot", "i forgot", "forgot", "another thing", "on top of that",
 ]
 # closing phrases: once one starts, the request is over (strong) or very nearly (weak)
 STRONG_CLOSERS = [
@@ -289,6 +312,30 @@ bhi aur ya par pe na nahi ek koi kuch bas bhaiya bhai didi ji yaar accha theek p
 haan haa baat kar karo hoga thoda zara humko mujhko hum rang humein hamein hume kripya
 milegi milenge dikhaiye dikhana bataiye batao bhejo bhi tha thi toh to jo wo woh ye yeh kaun
 kaunsa koi achha accha badhiya sasta saste mehenga wala waale chalega chalegi sakta sakti
+addition additionally after before about above across again against along already although always among around
+away because become between beyond both came come comes coming cannot cant dont doesnt
+didnt isnt wont wouldnt shouldnt couldnt ill youre theyre thats theres heres whats lets let
+describe described description detail details exactly exact precisely specifically
+following follow follows together include includes including included also else everything
+everyone someone somebody anyone anybody nothing whatever whichever however instead though
+trying try tried tries going go goes gone went keep keeps kept stay stays put set choose
+chosen choice choices pick picked prefer preferred preference requirement requirements
+require required spec specs specification specifications final finally first second third
+last next previous earlier later early late once twice still yet ever never often usually
+own personal self comparing compare compared narrow narrowing filter filters list listing
+over under down out off into onto through during until while within without per
+made maker makes making manufacturer manufactured produced company label labelled
+old young year years age aged someone group event events occasion open close closed
+covers cover covered correct right wrong exactly true sure certain fine perfect ideal
+total overall amount spend spending money pay paying afford budgeted cost costs
+read reads reading think thought mind remember forgot forget mention mentioned said say says saying tell told
+ask asked asking request requested wish wishing hope hoping would like wants wanted
+store shop shopping cart checkout delivery deliver shipped ship online website app
+quality comfortable comfy durable stylish trendy classic regular normal standard basic
+item thing things stuff something piece pieces look looks looking appearance style wear
+wearing worn deep dark light pale bright soft rich true pure solid traditional classic
+suniye suno cheez cheezein dukaan dukan dhoondh dhoondh raha rahi rahe hoon hu hun
+chahta chahti chahte lena leni lene dekh dekhna dekho dijiye dikhaie batana
 """.split())
 
 # --------------------------------------------------------------------------------------
@@ -563,6 +610,7 @@ class Parser:
         n = len(toks)
         items = []  # (pos, kind, value, ntok)
         fuzzy_at = set()   # token positions of items read through fuzzy matching
+        fuzzy_far = set()  # ... of those, the ones two edits away
         i = 0
         while i < n:
             t = toks[i]
@@ -601,13 +649,17 @@ class Parser:
                 items.append((i, "brand", b[0], b[1]))
                 if b[2]:
                     fuzzy_at.add(i)
+                    if b[2] > 1:
+                        fuzzy_far.add(i)
                 i += b[1]
                 continue
             fz = self._fuzzy_word(toks, i)
             if fz:
-                kind, val, ln = fz
+                kind, val, ln, dist = fz
                 items.append((i, kind, val, ln))
                 fuzzy_at.add(i)
+                if dist > 1:
+                    fuzzy_far.add(i)
                 i += ln
                 continue
             if t in FILLERS:
@@ -615,7 +667,7 @@ class Parser:
             else:
                 items.append((i, "word", t, 1))
             i += 1
-        return self._interpret(items, toks, n, fuzzy_at)
+        return self._interpret(items, toks, n, fuzzy_at, fuzzy_far)
 
     def _fuzzy_word(self, toks, i):
         """Typos of colour / category / size words -> (kind, value, n_tokens) or None.
@@ -664,7 +716,7 @@ class Parser:
                 kind, val = best[1], best[2]
                 if kind == "size" and toks[i] in WEAK_SIZE:
                     kind = "weaksize"
-                return kind, val, n
+                return kind, val, n, best[0]
         return None
 
     def _fuzzy_brand(self, toks, i):
@@ -690,10 +742,10 @@ class Parser:
                     best = (d, b)
             if best:
                 # exact up to case/spacing ("kesarloom") is not a fuzzy reading
-                return best[1], n, best[0] > 0
+                return best[1], n, best[0]
         return None
 
-    def _interpret(self, items, toks, n, fuzzy_at=frozenset()):
+    def _interpret(self, items, toks, n, fuzzy_at=frozenset(), fuzzy_far=frozenset()):
         """Fill the slots from the tagged items and derive the commit-policy state.
 
         Corrections need no special case for the slots: the last mention of each slot wins, so
@@ -730,11 +782,28 @@ class Parser:
             """was any slot mentioned before token position cp?"""
             return any(m[0] < cp for ms in mentions.values() for m in ms)
 
+        slot_of = {"cat": "category", "colour": "colour", "brand": "brand", "size": "size",
+                   "weaksize": "size"}
+        overruled = False   # a fuzzy reading was ignored because the slot was read exactly
+
         for k, (p, kind, val, ln) in enumerate(items):
             pv = prev_sig(k)
             nv = next_sig(k)
             if kind == "pricecue":
                 continue
+            # A fuzzy reading may fill an empty slot or replace another fuzzy reading. It replaces
+            # an exact one only as a misspelt correction: a correction cue between the two and a
+            # single edit ("khaki no no, navvy"). Otherwise ordinary words near a slot word
+            # ("the size must read M" -> red; "on second thought choose" -> chrome, two edits)
+            # would overwrite what the shopper said. An ignored reading still blocks early commits.
+            sk_f = slot_of.get(kind)
+            if (sk_f is not None and p in fuzzy_at and slots[sk_f] is not None
+                    and pos[sk_f] not in fuzzy_at):
+                corrected = p not in fuzzy_far and any(
+                    ek == "corr" and pos[sk_f] < items[ei][0] < p for ei, ek, _ in events)
+                if not corrected:
+                    overruled = True
+                    continue
             if kind == "num":
                 ntok, value, nk = val
                 cue_before = is_size_cue(pv) or (pv is not None and pv[1] in ("word", "corr")
@@ -842,6 +911,7 @@ class Parser:
         last = items[-1] if items else None
         last_kind = last[1] if last else None
         twist = False            # a correction or late constraint has been read
+        late_twists = collections.Counter()
         for k, kind, val in events:
             if kind == "corr":
                 twist = True
@@ -849,7 +919,12 @@ class Parser:
                 # a late cue counts as a twist only when it follows a boundary
                 pv = prev_sig(k)
                 if val not in ("and",) or (pv is not None and pv[1] == "punct"):
-                    twist = True
+                    late_twists[val] += 1
+        # A late cue is a late constraint. The same cue repeated between slots ("size 9 also
+        # include white also include ...") is how the shopper lists attributes, not a twist, and
+        # must not make the state look safe while the real twist may still be to come.
+        if late_twists and max(late_twists.values()) == 1:
+            twist = True
         # pending: the prefix ends inside a phrase ("extra ...", "size ...", "sorry, I meant ...")
         pending = False
         # "soft" pending: only a price phrase (or a comma) is unfinished. A price can never change
@@ -909,7 +984,7 @@ class Parser:
             if kind == "late" and max(pos.values()) < cue_at and (k == len(items) - 1 or twist):
                 unresolved = True
         closer_strong = any(it[2] not in self.weak_closers for it in closer_items)
-        fuzzy = any(slots[k] is not None and pos[k] in fuzzy_at for k in SLOTS)
+        fuzzy = overruled or any(slots[k] is not None and pos[k] in fuzzy_at for k in SLOTS)
         last_slot_item = max((j for j, it in enumerate(items) if it[0] == last_slot_tok), default=-1)
         items_since_slot = len(items) - 1 - last_slot_item if last_slot_item >= 0 else len(items)
         changes = sum(1 for ms in mentions.values()

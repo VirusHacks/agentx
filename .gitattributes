@@ -1,0 +1,5 @@
+# benchmark files are hash-checked byte for byte: never convert their line endings
+evaluation/research_comparison/datasets/** -text
+evaluation/research_comparison/historical/** -text
+evaluation/research_comparison/baseline/** -text
+evaluation/research_comparison/checksums.json -text
