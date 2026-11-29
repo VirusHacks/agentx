@@ -77,6 +77,54 @@ counted search call site, no ids or prices in the code, the dev score).
    identical: a per-request diff of dev and stress 1–7, with and without the reader, found 0
    differences.
 
+## Round-4 audit: gaps found and what changed
+
+Every gap the strict audit caught, with the state before and after the fix. None of the fixes changed
+behaviour. A per-request diff of commits, final answers, searches and reported filters (dev and
+stress 1–7, with and without the slot reader) found 0 differences, and dev stayed at 45.1 with 0 wrong
+commits and 1.00 searches per request.
+
+### Rule compliance
+
+| # | Gap | Severity | Before | After |
+| --- | --- | --- | --- | --- |
+| 1 | Compliance could not be checked | High | No tests; compliance was only claimed in prose | `tests/test_compliance.py`, 5 stdlib-only tests: an audit hook records every file `agent.py` opens (only `catalogue.csv` and `model/*`); every committed or returned id must come from `tools.search`; exactly one search call site (AST check); no `P####` ids, prices or titles read from the catalogue; dev score 45.1 / 0 wrong / 1.00 searches |
+| 2 | Uncounted search in the demo | High | `demo.py` called `search.search()` directly to show the product title, outside `tools.search` and its counter | `demo.py` reads the title from `agent.last_hit`, the hit from the agent's own counted search |
+| 3 | A docstring example looked like dev text | Low | The `agent.py` docstring used a dev-like sample phrase | Replaced with a generic example; a scan found only short cue and synonym entries ("as a gift", "pair of jeans") in common with dev |
+
+### Code quality
+
+| # | Gap | Severity | Before | After |
+| --- | --- | --- | --- | --- |
+| 4 | Stale module docstring | Medium | Described the round-1 rule-based commit policy | Lists the run-time files, the design and the reasoning behind the EV rule and the floor |
+| 5 | λ stored in two places | Medium | `model/hazard.json` carried `lambda` and `open_floor` fields that the agent ignored; the sweep script had its own copy of the decision formula | λ and the floor exist only as `EV_LAMBDA` / `EV_OPEN_FLOOR` in `agent.py`; one shared `ev_commit()` is used by the agent and by `train/lambda_sweep.py` |
+| 6 | Dead code | Medium | Leftover `_model_agrees` experiment (`AGREE_T`, `CHANGE_T`) and unused variables and state (`kinds`, `price_ctx`, `closer_pos` loop, `tail`, `fuzzy_ok`, `committed_key`, `n_items`, `cat_amb`, `unknown_last`, `n_tokens`); `_merge` returned unused values | All removed; `_merge` returns only the slots; `_edit1` renamed `_edit_distance` |
+| 7 | Magic numbers | Medium | Bare literals such as `0.6`, `100`, `50`, `20`, `4`, `3`, `6`, `5` in the parser and commit rule | Named constants: `SCORE_EARLY_WEIGHT`, `PRICE_MIN_VALUE`, `PRICE_MIN_REPORT`, `SIZE_WORD_MAX`, `FUZZY_MIN_LEN`, `FUZZY_COLOUR_MIN_LEN`, `FUZZY_TWO_EDIT_LEN`, `BRAND_FUZZY_MIN_LEN`, `EDIT_FAR`, `MODEL_FILL_MIN_P`, `LOGIT_CLIP` |
+| 8 | Error handling | Medium | Broad `except Exception`; files opened without being closed | Narrow types: `(OSError, ValueError, KeyError)`, with `ImportError` handled separately for the optional reader; every file opened in a `with` block |
+| 9 | Lint | Low | Two broken line continuations; pyflakes and pycodestyle warnings across scripts | Clean repo-wide; `setup.cfg` sets 120 columns and excludes the starter kit's `evaluate.py` / `search.py` |
+| 10 | Superseded scripts | Low | `train/ev_sweep.py`, `plot_sweep.py` and `ev_sweep.{csv,json,html}` left beside the newer sweep | Deleted; `train/lambda_sweep.py` rewritten to do the constrained (≤ 1 wrong per 300) and unconstrained CV selection plus bootstrap; the chart template moved to `train/lambda_sweep_template.html` |
+
+### Reproducibility
+
+| # | Gap | Severity | Before | After |
+| --- | --- | --- | --- | --- |
+| 11 | Unseeded, nondeterministic training | Medium | `train_hazard.py` shuffled on the GPU without fixed seeds; `train_model.py` had no seed; `assert` used for checks | `train_hazard.py` is deterministic (`torch.use_deterministic_algorithms`, CPU generator for batch order; two runs give bit-identical files); `train_model.py --seed` (default 0); `SystemExit` instead of `assert`; the fp32 model is deleted only once the int8 file exists |
+| 12 | No way to verify a reproduction | Medium | Nothing to compare runs or models | `train/compare_logs.py` (behaviour diff of two evaluate logs), `check_hazard_repro.py` (weights, max \|Δp\|, commit flips), `calibration_report.py` (ECE: synthetic 0.011, dev 0.024), `check_slot_model.py` (tokenizer parity 2400/2400, latency, argmax agreement) |
+| 13 | Loose requirements | Low | Versions not pinned exactly; Windows-only install notes | `requirements.txt`: no run-time dependencies, optional `onnxruntime==1.32.0` and `numpy==2.5.5`; `requirements-train.txt`: all 64 packages pinned, instructions for both shells |
+| 14 | Machine-specific files | Medium | Absolute Windows paths in `train/train_log.txt` and `hazard_log.txt`; `train/train_install.log` committed; no `.gitignore`; 51 MB of regenerable data | Paths scrubbed to `<repo>` / `<home>`; install log deleted; `.gitignore` excludes the venv, caches, the starter zip and regenerable training data; a fresh clone (62 files, 28.3 MB) scores 45.1 on Python 3.9.25 and 3.14.7 |
+| 15 | Undisclosed model provenance | Medium | `hazard.json` did not say it predates the final parser fix | Its `trained_on` field and the README state it was trained with an earlier script revision and is not bit-reproducible |
+
+### Honesty of claims
+
+| # | Gap | Severity | Before | After |
+| --- | --- | --- | --- | --- |
+| 16 | Stale latency figures | Medium | "0.15 ms per word", "3.7 ms per ONNX call" | Re-measured: about 0.2 ms per word (0.23 in the evaluate run), about 4 ms per ONNX call (3.77) |
+| 17 | Stale stress claim | Medium | "two fresh stress sets" | "three fresh stress sets": 0.997 / 0.990 / 0.993 accuracy, 0 wrong commits |
+| 18 | Stale analysis outputs | Medium | `gap_analysis.txt` and `commit_sim.txt` from an older parser | Regenerated: gap 4.70 points (4.69 from "no closer, no twist"); risk table 250 / 202 / 256 / 80 prefixes |
+| 19 | Broken chart reference | Low | `DEMO_SCRIPT.md` pointed to the deleted `ev_sweep.html` | Points to `train/lambda_sweep.html`; all four demo commit points re-verified |
+| 20 | Limitations understated | Medium | Assumptions and post-hoc fixes not spelled out | README "Limitations" states the one-twist and closing-phrase assumptions, the stress-6 fix made after scoring, which stress sets were inspected, why λ = 2.75 rather than 1.5, and the overlap between training vocabulary and dev phrasing |
+| 21 | No AI-use disclosure | — | Not mentioned | README "Tools used" section naming Claude; one line in `ABSTRACT.md` |
+
 ## Open decisions and known risks
 
 - **Possible model swap.** A deterministic retrain with today's code (`train/train_hazard.py`)
