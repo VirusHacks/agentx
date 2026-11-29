@@ -1,0 +1,8 @@
+# Runtime: nothing to install. agent.py uses the Python standard library only (Python 3.9+),
+# including the expected-value commit rule (model/hazard.json is plain JSON).
+#
+# Optional, for the learned slot reader in model/ (only consulted on unfamiliar wording; it does
+# not change the dev score). Versions tested (Python 3.14, Windows 11, CPU):
+#   onnxruntime==1.32.0
+#   numpy==2.5.5
+# Install with:  pip install onnxruntime==1.32.0 numpy==2.5.5

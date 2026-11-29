@@ -1,0 +1,43 @@
+rule                                       score  wrong  earliness
+closer only                                 41.7      0    2.8%
++twist & determined                         43.6      0    6.1%
++twist & determined, +'for' after price     43.6      0    6.1%
++all5 & determined (slot just read)         42.8      7    8.5%
+      x ('dev-0113', 14, 'get me Kudova green running sneakers for under two thousand five hundred, size 6 UK, wait, I meant size 8 UK as a gift')
+      x ('dev-0151', 11, "I'd like Kudova sneakers below 3500 rupees, in navy, size 8 UK. sorry, I meant UK 9 for my dad")
+      x ('dev-0155', 9, 'get me Northweft navy tshirt for under 2500, large I mean extra large for the gym')
+      x ('dev-0183', 14, 'Strydo jogging shoes not more than twenty five hundred size 10 UK in white make that in red need it this week')
+      x ('dev-0190', 9, 'get me Zentrail gray joggers within 1700 rupees, M size wait, I meant black need it this week')
+      x ('dev-0215', 10, "I'm looking for Tanaro gray denims up to 2500, 32 waist, make that waist 28 thank you")
++all5 & determined (any)                    42.8      7    8.6%
+      x ('dev-0113', 14, 'get me Kudova green running sneakers for under two thousand five hundred, size 6 UK, wait, I meant size 8 UK as a gift')
+      x ('dev-0151', 11, "I'd like Kudova sneakers below 3500 rupees, in navy, size 8 UK. sorry, I meant UK 9 for my dad")
+      x ('dev-0155', 9, 'get me Northweft navy tshirt for under 2500, large I mean extra large for the gym')
+      x ('dev-0183', 14, 'Strydo jogging shoes not more than twenty five hundred size 10 UK in white make that in red need it this week')
+      x ('dev-0190', 9, 'get me Zentrail gray joggers within 1700 rupees, M size wait, I meant black need it this week')
+      x ('dev-0215', 10, "I'm looking for Tanaro gray denims up to 2500, 32 waist, make that waist 28 thank you")
++determined anywhere                        46.1     13   17.4%
+      x ('dev-0031', 10, 'can you find me Urbanyx slides in black size 8 UK, sorry, size 7 UK budget 700')
+      x ('dev-0113', 14, 'get me Kudova green running sneakers for under two thousand five hundred, size 6 UK, wait, I meant size 8 UK as a gift')
+      x ('dev-0143', 8, 'kya aapke paas black trackpants Zentrail ka M size nahi, small, 1700 se kam hai kya?')
+      x ('dev-0149', 13, 'hey, do you have any wrist watch budget 4.5k by Tikkra, in golden no no, in blue for a wedding')
+      x ('dev-0151', 11, "I'd like Kudova sneakers below 3500 rupees, in navy, size 8 UK. sorry, I meant UK 9 for my dad")
+      x ('dev-0155', 9, 'get me Northweft navy tshirt for under 2500, large I mean extra large for the gym')
+
+5-fold CV picks: ['+twist & determined', '+twist & determined', '+twist & determined', '+twist & determined', '+twist & determined']
+held-out: [(43.6, 0), (43.9, 0), (43.6, 0), (44.3, 0), (42.8, 0)] mean score 43.6 wrong 0
+
+risk by state (first prefix where the request is complete & not pending):
+  twist determined all5 closer :  prefixes  changed-later
+  (False, False, False, False)           63     32  (50.8%)
+  (False, False, False, True)             5      0  (0.0%)
+  (False, True, False, False)           145      7  (4.8%)
+  (False, True, False, True)             67      0  (0.0%)
+  (False, True, True, False)            111      8  (7.2%)
+  (False, True, True, True)              89      0  (0.0%)
+  (True, False, False, False)            17      8  (47.1%)
+  (True, False, False, True)              3      0  (0.0%)
+  (True, True, False, False)             45      0  (0.0%)
+  (True, True, False, True)              30      0  (0.0%)
+  (True, True, True, False)              71      0  (0.0%)
+  (True, True, True, True)               56      0  (0.0%)

@@ -1,0 +1,38 @@
+oracle earliness 16.3%, agent 8.5%; gap = 4.70 score points (0.6 x earliness x 100)
+
+cause                    requests  points lost
+no closer, no twist           108         4.69
+slot not read yet               9         0.39
+brand open                      8         0.28
+phrase pending                  4         0.12
+other                           2         0.04
+price / comma pending           1         0.04
+
+by tag (points lost):
+  code_mixed       no closer, no twist: 0.47, brand open: 0.07, slot not read yet: 0.03
+  correction       price / comma pending: 0.04, slot not read yet: 0.03, other: 0.02
+  late_constraint  no closer, no twist: 0.04, other: 0.02
+  plain            no closer, no twist: 4.18, slot not read yet: 0.34, brand open: 0.21, phrase pending: 0.12
+
+examples ( ‖ marks the oracle word):
+  [no closer, no twist]
+      hi, I want Loomsy navy blue casual sneakers within forty five hundred, size 7 ‖ if you have it   (commit at 17, oracle 14, n 18)
+      I need black size 9 UK floaters by Strydo ‖ less than 0.8k for the gym   (commit at 14, oracle 9, n 15)
+      Urbanyx olive green hooded sweatshirt small ‖ below one thousand five hundred   (commit at 7, oracle 6, n 11)
+  [slot not read yet]
+      show me olive Urbanyx size 6 UK ‖ slides not more than seven hundred nothing too flashy   (commit at 15, oracle 7, n 16)
+      get me olive size eight actually six ‖ slides from Urbanyx budget 800 for a wedding   (commit at 8, oracle 7, n 15)
+      ek Carrafel navy blue ‖ backpack below 1500 chahiye   (commit at 5, oracle 4, n 8)
+  [other]
+      do you have white kurta budget fifteen hundred size S, actually, make it maroon ‖ for the gym   (commit at 16, oracle 14, n 17)
+      black running sneakers up to four thousand five hundred. one more thing, size 8 UK ‖ need it this week   (commit at 17, oracle 15, n 19)
+  [phrase pending]
+      hoodie in gray, L size Strydo brand ‖ for my dad   (commit at 9, oracle 7, n 10)
+      do you have casual sneakers in black for under 6k, UK 9, Kudova brand ‖ for my brother   (commit at 16, oracle 14, n 17)
+      do you have size 8 blue running sneakers Pacevo brand ‖ please   (commit at 11, oracle 10, n 11)
+  [brand open]
+      blue running shoes size ten, up to 4000 ‖ thank you   (commit at 10, oracle 8, n 10)
+      I'd like navy bag pack for under 1100, ‖ from Urbanyx   (commit at None, oracle 8, n 10)
+      mere liye blue jogging shoes budget Rs. 4000, das number ‖ milega?   (commit at None, oracle 10, n 11)
+  [price / comma pending]
+      I'm looking for gray floaters UK 7 no no, UK 6, ‖ not more than seven hundred   (commit at 14, oracle 11, n 16)

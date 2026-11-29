@@ -1,0 +1,42 @@
+  seed 0: 81 epochs, best val p-loss 0.2255, val r-loss 0.3834
+  seed 1: 69 epochs, best val p-loss 0.2262, val r-loss 0.3836
+  seed 2: 64 epochs, best val p-loss 0.2265, val r-loss 0.3835
+  seed 3: 81 epochs, best val p-loss 0.2266, val r-loss 0.3835
+  seed 4: 151 epochs, best val p-loss 0.2250, val r-loss 0.3834
+trained 5 nets in 19.4s on NVIDIA GeForce RTX 4060 Laptop GPU, max GPU mem 25 MiB
+
+raw vs calibrated probabilities
+  calibration on hz_test.json (calibrated): n=10307, base rate 0.118, Brier 0.0743
+             p bin       n   mean p  observed
+     0.000-0.005    4371   0.0000    0.0000
+     0.010-0.020      40   0.0182    0.1000
+     0.020-0.050      39   0.0435    0.0769
+     0.050-0.100    3237   0.0651    0.0794
+     0.100-0.200     904   0.1081    0.1150
+     0.200-0.400      70   0.2597    0.3429
+     0.400-1.000    1646   0.4699    0.5000
+    ECE 0.0109
+    r head MAE 0.081 (mean r 0.161)
+  calibration on hz_dev.json (calibrated): n=1032, base rate 0.112, Brier 0.0736
+             p bin       n   mean p  observed
+     0.000-0.005     400   0.0000    0.0000
+     0.010-0.020      18   0.0182    0.0000
+     0.020-0.050      11   0.0435    0.0000
+     0.050-0.100     371   0.0643    0.0943
+     0.100-0.200      94   0.1086    0.0851
+     0.200-0.400       7   0.2727    0.8571
+     0.400-1.000     131   0.4599    0.5115
+    ECE 0.0242
+    r head MAE 0.086 (mean r 0.198)
+  calibration on hz_s4.json (calibrated): n=344, base rate 0.145, Brier 0.0914
+             p bin       n   mean p  observed
+     0.000-0.005     135   0.0000    0.0000
+     0.010-0.020       2   0.0182    0.0000
+     0.050-0.100      80   0.0649    0.0750
+     0.100-0.200      31   0.1081    0.0323
+     0.200-0.400       2   0.2545    0.0000
+     0.400-1.000      94   0.4767    0.4574
+    ECE 0.0160
+    r head MAE 0.079 (mean r 0.176)
+
+wrote model/hazard.json (53 isotonic points); pure-Python vs torch max |dp| 5.96e-08

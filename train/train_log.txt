@@ -1,0 +1,47 @@
+.\.venv-train\Scripts\python.exe : 
+At line:1 char:647
++ ... _dmon.log"; .\.venv-train\Scripts\python.exe train\train_model.py --e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3071.26it/s]
+train prefixes 413673, val prefixes 27528, tokenised in 15s
+[gpu] start: util/mem/total/temp = 19 %, 602 MiB, 8188 MiB, 52 | torch max allocated 87 MiB
+  epoch 1 batch 0/3231 loss 12.3269
+  epoch 1 batch 1000/3231 loss 0.7162
+  epoch 1 batch 2000/3231 loss 0.4709
+  epoch 1 batch 3000/3231 loss 0.2696
+epoch 1: 181s (3.0 min), mean loss 1.2749, val acc {'category': 0.9993, 'colour': 0.9911, 'size': 0.9884, 'brand': 0.9888, 'change': 0.8774}
+[gpu] after epoch 1: util/mem/total/temp = 95 %, 1900 MiB, 8188 MiB, 86 | torch max allocated 931 MiB
+  epoch 2 batch 0/3231 loss 0.3549
+  epoch 2 batch 1000/3231 loss 0.3139
+  epoch 2 batch 2000/3231 loss 0.3347
+  epoch 2 batch 3000/3231 loss 0.3160
+epoch 2: 180s (3.0 min), mean loss 0.3452, val acc {'category': 0.9994, 'colour': 0.9916, 'size': 0.9889, 'brand': 0.9894, 'change': 0.8781}
+[gpu] after epoch 2: util/mem/total/temp = 94 %, 1893 MiB, 8188 MiB, 86 | torch max allocated 931 MiB
+<repo>\train\train_model.py:180: DeprecationWarning: You are using the 
+legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the 
+default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting 
+control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"]), str(onnx_path),
+<repo>\.venv-train\Lib\site-packages\transformers\masking_utils.py:229: 
+TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data 
+flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not 
+generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+<repo>\.venv-train\Lib\site-packages\transformers\integrations\sdpa_atte
+ntion.py:148: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't 
+record the data flow of Python values, so this value will be treated as a constant in the future. This means that the 
+trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+<repo>\.venv-train\Lib\site-packages\torch\onnx\_internal\torchscript_ex
+porter\symbolic_opset11.py:955: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is 
+achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices 
+include negative values, the exported graph will produce incorrect results.
+  return opset9.index(g, self, index)
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: 
+https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+quantised int8 model written
+exported to <repo>\model

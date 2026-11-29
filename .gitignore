@@ -1,0 +1,16 @@
+# environments, caches, editor settings
+.venv-train/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# the original starter-kit archive (its files are committed unpacked)
+ps1-anticipatory-commerce-no-rezolve.zip
+
+# large, fully regenerable training data (see README_SOLUTION.md, "Reproduce")
+train/data/train.jsonl
+train/data/val.jsonl
+train/data/hz_train.json
+train/data/hz_cal.json
+train/data/hz_test.json
