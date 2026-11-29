@@ -1328,12 +1328,16 @@ class Agent:
     COMMIT = os.environ.get("AGENT_COMMIT", "1") != "0"     # 0: never commit early
     USE_MODEL = os.environ.get("AGENT_MODEL", "1") != "0"   # 0: ignore the optional slot reader
     POLICY = os.environ.get("AGENT_POLICY", "ev")           # "rules": hand-written commit states
+    HAZARD = os.environ.get("AGENT_HAZARD")                 # candidate weights file (offline only)
 
     def __init__(self, tools):
         self.tools = tools
         self.cat = Catalogue()
         self.parser = Parser(self.cat)
-        self.hazard = Hazard() if self.POLICY == "ev" else None
+        if self.POLICY != "ev":
+            self.hazard = None
+        else:
+            self.hazard = Hazard(Path(self.HAZARD)) if self.HAZARD else Hazard()
         if self.hazard is not None and not self.hazard.ok:
             self.hazard = None                 # no usable hazard.json: hand-written rules
         self.model = None

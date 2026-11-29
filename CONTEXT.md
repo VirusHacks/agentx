@@ -87,6 +87,17 @@ commits per 1,000 under both versions. They are real agent errors, not bad label
 before a late brand or colour change ("Zentrail brand or rather Urbanyx"). Every target in every dataset
 equals the cheapest product matching its gold filters.
 
+### Round 5c: retraining the commit model (not adopted)
+
+The commit model was retrained on the new parser three ways: synthetic only; plus four research
+sets; plus those sets weighted 5×. Prospective-64, dev, stress-1…7 and six fresh seeds were held out,
+and each candidate was swept over λ = 2.75–4.0. **None beat the shipped model.** At λ = 2.75 the
+shipped model is the only one with dev 45.1 and 0 wrong commits on dev, every research set and every
+stress set, with 4 wrong commits in 9,000 fresh synthetic requests. Training on the research sets
+raised scores on those sets but added wrong commits on unseen stress sets (2) and fresh data (up to
+17 in 9,000). Details: [train/retrain_round5.md](train/retrain_round5.md). Kept tooling:
+`train_hazard.py --extra`, and `AGENT_HAZARD=path` to evaluate a candidate offline.
+
 ## What this is
 
 Our entry for **AgentX PS1 (anticipatory commerce)**. A shopping request arrives one word at a time.

@@ -122,12 +122,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "model" / "hazard.json"))
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--extra", nargs="*", default=[],
+                    help="more replay files in train/data/ to train on (e.g. real request sets)")
+    ap.add_argument("--extra-weight", type=int, default=1,
+                    help="how many times each extra replay is repeated in the training set")
     args = ap.parse_args()
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.use_deterministic_algorithms(True)
     device = torch.device(args.device)
 
     Xtr, ytr, rtr, gtr = load("hz_train.json")
+    for name in args.extra:               # real request sets, optionally up-weighted
+        for _ in range(args.extra_weight):
+            X2, y2, r2, g2 = load(name)
+            Xtr, ytr, rtr = np.concatenate([Xtr, X2]), np.concatenate([ytr, y2]), np.concatenate([rtr, r2])
+            gtr = np.concatenate([gtr, g2 + gtr.max() + 1])
+        print(f"extra training replay {name}: {len(y2)} eligible prefixes x {args.extra_weight}")
     Xca, yca, _, _ = load("hz_cal.json")
     mean = Xtr.mean(0)
     std = Xtr.std(0) + 1e-6
@@ -185,7 +195,9 @@ def main():
     out = {"features": EV_FEATURES, "mean": mean.astype(float).tolist(), "std": std.astype(float).tolist(),
            "nets": exported, "iso_x": kx, "iso_y": ky,
            "trained_on": "train/train_hazard.py: 5-net ensemble on train/data/hz_train.json "
-                         "(20,000 synthetic requests, seed 11); isotonic calibration on hz_cal.json (seed 12)"}
+                         "(20,000 synthetic requests, seed 11)"
+                         + (f" plus {', '.join(args.extra)} (x{args.extra_weight})" if args.extra else "")
+                         + "; isotonic calibration on hz_cal.json (seed 12)"}
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(out, fh)
 
