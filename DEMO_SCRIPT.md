@@ -13,8 +13,8 @@ with live filters and events). Slides or code on the right when needed. The time
 
 **0:20–0:45 · The key insight** (slide: the two Phase 0 facts)
 
-> "First we checked the data. The target is always the cheapest product matching the filters: 300 out of
-> 300. So the price cap can never change the answer, and one search is enough. What *can* change it is a
+> "First we checked public dev: all 300 targets are the cheapest product matching the filters. When that
+> match is within budget, the cap doesn't change which product is cheapest. What can change it is a
 > colour, size, brand or category that hasn't been said yet, or a correction."
 
 **0:45–1:25 · Demo 1: a correction mid-sentence**
@@ -57,16 +57,21 @@ python demo.py --delay 0.35 "show me Tanaro kurta in beige, not more than 1k. oh
 > rule. A small network, trained on a GPU from replays of 20,000 synthetic requests and calibrated,
 > estimates the chance the answer will still change, and how much of the request is left. It commits when
 > the expected gain beats the risk by a safety margin. This chart is that margin. Go lower and you score
-> more on dev, but wrong commits climb. We picked the lowest margin with zero wrong commits on every held-out
-> set. Finally, an optional MiniLM model reads wording the rules don't know."
+> more on dev, but wrong commits climb. Our current margin is 2.75: it made zero wrong commits on the six
+> regression sets, but four in a larger team-reported 9,000-request synthetic test. Finally, an optional
+> MiniLM model reads wording the rules don't know."
 
 **2:45–3:00 · Results** (slide: the ablation table)
 
-> "On dev: 100% accuracy, zero wrong commits, exactly one search per request, about 0.2 ms per word.
-> The score goes from 20 to 45. On three fresh stress sets of new wording, the agent still makes zero
-> wrong commits. Thank you."
+> "On public dev: 100% accuracy, zero wrong commits, 301 searches for 300 requests, and a score of 45.07.
+> Across six regression sets: 1,232 of 1,234 correct, with zero wrong commits. Hidden-test results remain
+> unknown. Thank you."
 
 ---
 
 Recording tips: run each command once beforehand so the terminal is warm. Use a large font (≥ 16 pt)
 and keep the `#  word  category  colour  size  brand  max ₹  event` header visible.
+
+Verified on 2026-11-30 (IST), commit `470aec9`, Python 3.12 / macOS arm64 with the reader enabled:
+the four commands commit at words 14/20, 11/12, 5/12 and 14/16 respectively, each using one search.
+This script is not a recorded video; rehearse and check the final recording stays within three minutes.

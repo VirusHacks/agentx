@@ -1,0 +1,45 @@
+{
+  "commit": "470aec9c8c89e986fd417c99312bba709c0910b4",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0"
+  },
+  "lambda": 2.75,
+  "floor": 0.05,
+  "reader_required": true,
+  "agent_files_before": {
+    "agent.py": "2e91e3da34ba293ce3f0a83ca34f1268a0afc744aaa80321d1b87c1fff95eac8",
+    "evaluate.py": "667e920868619e4bfeec3faa894e8ede5101c1dafed98493e95dbb1ff33144a1",
+    "search.py": "9a8ef9bca139a9b8d619ff07ddd08a9f09a0e75c007124f3168698e15e21f0b1",
+    "catalogue.csv": "3d5201b08dd74896b5df888b98b9b0ff856e13c659d786370c582698092bb56b",
+    "dev.jsonl": "fdccb3bff1d3600ed2dca56bd763f9a4cb61772c1dcd65703db5648bbba4e1ce",
+    "results.jsonl": "c490c020eb7bf36d77b7d19299ea0aa4b2b3dd7087a1b561d82a7062b504312b",
+    "model/hazard.json": "0cd6aaa24c1e4ef635f27c812bfadfc29ad582c670bbf41d189bf53dea375537",
+    "model/slot_model.int8.onnx": "8b539e88b56a1223ee4aa4a23df097a67ad82dade7800390dec8c1ffcbaf7fbc",
+    "model/labels.json": "cccd835f9f4f6fe19a251011129e8e6fcf278a48e05f6e1419156f0365bc4395",
+    "model/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "agent_files_after": {
+    "agent.py": "2e91e3da34ba293ce3f0a83ca34f1268a0afc744aaa80321d1b87c1fff95eac8",
+    "evaluate.py": "667e920868619e4bfeec3faa894e8ede5101c1dafed98493e95dbb1ff33144a1",
+    "search.py": "9a8ef9bca139a9b8d619ff07ddd08a9f09a0e75c007124f3168698e15e21f0b1",
+    "catalogue.csv": "3d5201b08dd74896b5df888b98b9b0ff856e13c659d786370c582698092bb56b",
+    "dev.jsonl": "fdccb3bff1d3600ed2dca56bd763f9a4cb61772c1dcd65703db5648bbba4e1ce",
+    "results.jsonl": "c490c020eb7bf36d77b7d19299ea0aa4b2b3dd7087a1b561d82a7062b504312b",
+    "model/hazard.json": "0cd6aaa24c1e4ef635f27c812bfadfc29ad582c670bbf41d189bf53dea375537",
+    "model/slot_model.int8.onnx": "8b539e88b56a1223ee4aa4a23df097a67ad82dade7800390dec8c1ffcbaf7fbc",
+    "model/labels.json": "cccd835f9f4f6fe19a251011129e8e6fcf278a48e05f6e1419156f0365bc4395",
+    "model/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "unchanged": true,
+  "datasets": {
+    "public_dev": "fdccb3bff1d3600ed2dca56bd763f9a4cb61772c1dcd65703db5648bbba4e1ce",
+    "synthetic_test": "3eeb7c1d00096904ffad0dbe2d07ef915d637ec24c7cbd5276917d656eb43f7e",
+    "synthetic_stress": "126ac6a385c31da2a50d29db30f864151a5cc66cea5d9fd098c67dea9c3bb319",
+    "robustness_256": "fe2250c98b921df430e5875d53e2deb0a3cf2b50a7d2aa2a67957110dc319e01",
+    "paired_64": "5c30669fb800d15821b3fd45157d27494b5884b63915aa7e5cb47da37ceb6550",
+    "prospective_64": "680d1904cf57ebd2f74de4951b23c48b8042985d2df5089da4c829b6ceb8d716"
+  }
+}

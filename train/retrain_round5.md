@@ -4,6 +4,11 @@ Question: after the round-5 parser fixes, does a commit model (`model/hazard.jso
 new parser, with or without the research evaluation sets, beat the shipped one?
 **Answer: no. The shipped model is kept.**
 
+**Reproduction note, 2026-11-30 (IST):** the table below preserves the original team's reported
+experiment. A macOS arm64 recheck of the shipped model at λ = 2.75 reproduced paired accuracy
+63/64 and score 40.0786, rather than the reported 40.7. Three official-evaluator repetitions agreed.
+Candidate-model rows were not rerun. See [the evidence](../docs/SUBMISSION_RECHECK.md).
+
 ## What was trained
 
 All candidates use `train/train_hazard.py` (deterministic, RTX 4060) on replays rebuilt with the

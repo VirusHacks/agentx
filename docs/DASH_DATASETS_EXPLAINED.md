@@ -4,6 +4,10 @@ This note explains, without jargon, what we did with the test datasets Dash adde
 what we changed, and how the scores moved. The technical record lives in `CONTEXT.md` and
 `train/retrain_round5.md`.
 
+**Recheck, 2026-11-30 (IST):** the current shipped agent was rerun on all six datasets on macOS
+arm64. The paired result below is corrected to 63/64; three direct official-evaluator repetitions
+confirmed it. See [the submission recheck](SUBMISSION_RECHECK.md) for evidence and environment details.
+
 ## First, what the agent does
 
 Imagine a shopper typing a request one word at a time:
@@ -18,11 +22,11 @@ has to know when it is safe to answer early and when it should wait.
 How points work, roughly:
 
 - A correct final answer earns 40 points (the score is an average over all requests).
-- Answering early and correctly adds more; in practice up to about 10.
+- Answering early and correctly adds up to 60 points, scaled by the share of words still to arrive.
 - An early wrong guess costs far more than a right answer earns.
 
-So a score of about 40 means "always right, never early", and anything above 40 means it also
-answered early, safely.
+Perfect final answers with no early commits and one search each score 40. A score above 40 means
+early-answer rewards outweighed any penalties; it does not by itself prove there were no wrong commits.
 
 ## What Dash gave us
 
@@ -43,7 +47,7 @@ weaknesses:
 | Synthetic test | 250 | 92.0% | 36.8 |
 | Synthetic stress | 300 | 97.0% | 38.8 |
 | Robustness | 256 | 96.1% | 39.7 |
-| Paired ambiguity | 64 | 96.9% | 38.8 |
+| Paired ambiguity | 64 | 95.3% | 38.1 |
 
 The controlled set was the big failure: the agent got only 24 of 64 right. The good news was that it
 **never showed a wrong product early** on any set. It was simply reading some requests wrongly at the
@@ -85,10 +89,11 @@ We looked at every failed request and found a handful of simple causes.
 | Synthetic test | 92.0% → **100%** | 36.8 → **40.5** | 0 |
 | Synthetic stress | 97.0% → **99.7%** | 38.8 → **40.6** | 0 |
 | Robustness | 96.1% → **100%** | 39.7 → **42.9** | 0 |
-| Paired ambiguity | 96.9% → **100%** | 38.8 → **40.7** | 0 |
+| Paired ambiguity | 95.3% → **98.4%** | 38.1 → **40.1** | 0 |
 | Our own 7 stress sets | 98.7–100% (unchanged or better) | 40.7–41.2 → 40.9–41.4 | 0 |
 
-Nothing got worse, and the agent still made **zero wrong early guesses** anywhere.
+The six regression sets improved or stayed level, with **zero wrong early guesses on those sets**.
+The seven stress-set results above are team-reported and were not repeated in this recheck.
 
 To make sure we had not just memorised Dash's sets, we also created brand-new test requests that
 nobody had looked at. The new version scored slightly higher on them than the old one, and it made no
@@ -126,8 +131,9 @@ wrong product is the one thing we most want to avoid, **we kept the current mode
 
 Dash's new tests showed that our agent misread some kinds of wording, worst of all on one set where it
 got only 37.5% right. We found the causes: over-eager typo correction, a shoe-name mix-up, missing
-Hindi numbers and too much caution with everyday words. We fixed them and took accuracy to 100% on
-five of the six sets and 99.7% on the sixth, without a single wrong early guess. We also tried
+Hindi numbers and too much caution with everyday words. The local recheck found 100% accuracy on
+four of the six sets, 99.7% on synthetic stress and 98.4% on paired ambiguity, with zero wrong early
+guesses on these six sets. We also tried
 retraining the agent's "when to answer" brain on Dash's data. It looked better on the data it had
 seen but made more mistakes on new data, so we kept the original. On the original practice set the
 score stays at 45.1.

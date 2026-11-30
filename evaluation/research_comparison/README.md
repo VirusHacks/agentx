@@ -8,6 +8,10 @@ is in this repository. No external ZIP, GPU, API key, or Qwen checkpoint is need
 Start with [the findings](baseline/findings.txt) and [the full score table](baseline/report.txt).
 The agent and model files have not been changed by this handoff.
 
+For the current parser's verified results and the frozen submission backup, see
+[the 2026-11-30 recheck](../../docs/SUBMISSION_RECHECK.md). The `baseline/` tables below intentionally
+retain the original handoff results.
+
 ## Run from a fresh clone
 
 Use Python 3.12 (the original evaluation used 3.12.16). From the repository root:

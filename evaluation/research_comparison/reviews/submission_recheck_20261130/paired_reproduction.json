@@ -1,0 +1,1069 @@
+{
+  "request": {
+    "id": "pair-size-05-1",
+    "text": "denim jeans in navy blue made by Northweft a twenty eight inch waist I cannot go over 1,199 rupees That should be everything. Wait, I need to change that. a thirty four inch waist instead",
+    "words": [
+      "denim",
+      "jeans",
+      "in",
+      "navy",
+      "blue",
+      "made",
+      "by",
+      "Northweft",
+      "a",
+      "twenty",
+      "eight",
+      "inch",
+      "waist",
+      "I",
+      "cannot",
+      "go",
+      "over",
+      "1,199",
+      "rupees",
+      "That",
+      "should",
+      "be",
+      "everything.",
+      "Wait,",
+      "I",
+      "need",
+      "to",
+      "change",
+      "that.",
+      "a",
+      "thirty",
+      "four",
+      "inch",
+      "waist",
+      "instead"
+    ],
+    "filters": {
+      "category": "jeans",
+      "colour": "navy",
+      "brand": "Northweft",
+      "size": "34",
+      "max_price": 1199
+    },
+    "target": "P0466",
+    "earliest": 35,
+    "tags": [
+      "correction"
+    ],
+    "family": "paired_size",
+    "events": [
+      {
+        "slot": "category",
+        "value": "jeans",
+        "operation": "SET",
+        "start": 1,
+        "end": 2,
+        "surface": "denim jeans"
+      },
+      {
+        "slot": "colour",
+        "value": "navy",
+        "operation": "SET",
+        "start": 3,
+        "end": 5,
+        "surface": "in navy blue"
+      },
+      {
+        "slot": "brand",
+        "value": "Northweft",
+        "operation": "SET",
+        "start": 6,
+        "end": 8,
+        "surface": "made by Northweft"
+      },
+      {
+        "slot": "size",
+        "value": "28",
+        "operation": "SET",
+        "start": 9,
+        "end": 13,
+        "surface": "a twenty eight inch waist"
+      },
+      {
+        "slot": "max_price",
+        "value": 1199,
+        "operation": "SET",
+        "start": 14,
+        "end": 19,
+        "surface": "I cannot go over 1,199 rupees"
+      },
+      {
+        "slot": "size",
+        "value": "34",
+        "operation": "REPLACE",
+        "start": 30,
+        "end": 35,
+        "surface": "a thirty four inch waist instead"
+      }
+    ],
+    "trace": [
+      {
+        "t": 1,
+        "observed_filters": {},
+        "pending_slots": [
+          "category"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 2,
+        "observed_filters": {
+          "category": "jeans"
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 3,
+        "observed_filters": {
+          "category": "jeans"
+        },
+        "pending_slots": [
+          "colour"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 4,
+        "observed_filters": {
+          "category": "jeans"
+        },
+        "pending_slots": [
+          "colour"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 5,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy"
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 6,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy"
+        },
+        "pending_slots": [
+          "brand"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 7,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy"
+        },
+        "pending_slots": [
+          "brand"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 8,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft"
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 9,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft"
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 10,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft"
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 11,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft"
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 12,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft"
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 13,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28"
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 14,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28"
+        },
+        "pending_slots": [
+          "max_price"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 15,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28"
+        },
+        "pending_slots": [
+          "max_price"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 16,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28"
+        },
+        "pending_slots": [
+          "max_price"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 17,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28"
+        },
+        "pending_slots": [
+          "max_price"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 18,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28"
+        },
+        "pending_slots": [
+          "max_price"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 19,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 20,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 21,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 22,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 23,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 24,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 25,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 26,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 27,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 28,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 29,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": false
+      },
+      {
+        "t": 30,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 31,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 32,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 33,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 34,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "28",
+          "max_price": 1199
+        },
+        "pending_slots": [
+          "size"
+        ],
+        "target_unique": false
+      },
+      {
+        "t": 35,
+        "observed_filters": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "34",
+          "max_price": 1199
+        },
+        "pending_slots": [],
+        "target_unique": true
+      }
+    ],
+    "pair_id": "pair-size-05",
+    "shared_prefix_words": 23,
+    "branch": 1
+  },
+  "fill_threshold": 0.6,
+  "repeats": [
+    {
+      "repeat": 1,
+      "summary": {
+        "requests": 64,
+        "accuracy": 0.984375,
+        "wrong_commits": 0,
+        "requests_with_wrong_commit": 0,
+        "early_words": 0.359375,
+        "early_share": 0.011726576833205726,
+        "oracle_share": 0.26094007554945053,
+        "searches": 1.0,
+        "wasted": 0.0,
+        "score": 40.078594609992344,
+        "final_correct_count": 63,
+        "early_request_count": 20,
+        "score_components": {
+          "final_accuracy": 39.375,
+          "earliness_bonus": 0.7035946099923436,
+          "wrong_commit_penalty": 0.0,
+          "extra_search_penalty": 0
+        }
+      },
+      "same_as_instrumented": true,
+      "failure": {
+        "id": "pair-size-05-1",
+        "tags": [
+          "correction"
+        ],
+        "words": 35,
+        "target": "P0466",
+        "final": "P0463",
+        "correct": false,
+        "commits": [],
+        "wrong_commits": 0,
+        "early_words": 0,
+        "early_share": 0.0,
+        "oracle_share": 0.0,
+        "searches": 1,
+        "wasted": 0,
+        "score": 0.0,
+        "filters_reported": {
+          "category": "jeans",
+          "colour": "navy",
+          "size": null,
+          "brand": "Northweft",
+          "max_price": 1199
+        },
+        "filters_gold": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "34",
+          "max_price": 1199
+        }
+      },
+      "rule_state": {
+        "slots": {
+          "category": "jeans",
+          "colour": "navy",
+          "size": null,
+          "brand": "Northweft",
+          "max_price": 1199
+        },
+        "twist": true,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": true,
+        "hard_pending": true,
+        "last_kind": "corr",
+        "pos": {
+          "category": 0,
+          "colour": 3,
+          "size": -1,
+          "brand": 7,
+          "max_price": 17
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": true,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": true,
+        "late_seen": true,
+        "items_since_slot": 24,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "instead",
+        "prev_tok": "waist"
+      },
+      "reader_prediction": {
+        "category": [
+          "jeans",
+          0.9987524747848511
+        ],
+        "colour": [
+          "navy",
+          0.9931492209434509
+        ],
+        "size": [
+          "34",
+          0.5382211208343506
+        ],
+        "brand": [
+          "Northweft",
+          0.9988775849342346
+        ]
+      },
+      "merged_slots": {
+        "category": "jeans",
+        "colour": "navy",
+        "size": null,
+        "brand": "Northweft",
+        "max_price": 1199
+      }
+    },
+    {
+      "repeat": 2,
+      "summary": {
+        "requests": 64,
+        "accuracy": 0.984375,
+        "wrong_commits": 0,
+        "requests_with_wrong_commit": 0,
+        "early_words": 0.359375,
+        "early_share": 0.011726576833205726,
+        "oracle_share": 0.26094007554945053,
+        "searches": 1.0,
+        "wasted": 0.0,
+        "score": 40.078594609992344,
+        "final_correct_count": 63,
+        "early_request_count": 20,
+        "score_components": {
+          "final_accuracy": 39.375,
+          "earliness_bonus": 0.7035946099923436,
+          "wrong_commit_penalty": 0.0,
+          "extra_search_penalty": 0
+        }
+      },
+      "same_as_instrumented": true,
+      "failure": {
+        "id": "pair-size-05-1",
+        "tags": [
+          "correction"
+        ],
+        "words": 35,
+        "target": "P0466",
+        "final": "P0463",
+        "correct": false,
+        "commits": [],
+        "wrong_commits": 0,
+        "early_words": 0,
+        "early_share": 0.0,
+        "oracle_share": 0.0,
+        "searches": 1,
+        "wasted": 0,
+        "score": 0.0,
+        "filters_reported": {
+          "category": "jeans",
+          "colour": "navy",
+          "size": null,
+          "brand": "Northweft",
+          "max_price": 1199
+        },
+        "filters_gold": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "34",
+          "max_price": 1199
+        }
+      },
+      "rule_state": {
+        "slots": {
+          "category": "jeans",
+          "colour": "navy",
+          "size": null,
+          "brand": "Northweft",
+          "max_price": 1199
+        },
+        "twist": true,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": true,
+        "hard_pending": true,
+        "last_kind": "corr",
+        "pos": {
+          "category": 0,
+          "colour": 3,
+          "size": -1,
+          "brand": 7,
+          "max_price": 17
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": true,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": true,
+        "late_seen": true,
+        "items_since_slot": 24,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "instead",
+        "prev_tok": "waist"
+      },
+      "reader_prediction": {
+        "category": [
+          "jeans",
+          0.9987524747848511
+        ],
+        "colour": [
+          "navy",
+          0.9931492209434509
+        ],
+        "size": [
+          "34",
+          0.5382211208343506
+        ],
+        "brand": [
+          "Northweft",
+          0.9988775849342346
+        ]
+      },
+      "merged_slots": {
+        "category": "jeans",
+        "colour": "navy",
+        "size": null,
+        "brand": "Northweft",
+        "max_price": 1199
+      }
+    },
+    {
+      "repeat": 3,
+      "summary": {
+        "requests": 64,
+        "accuracy": 0.984375,
+        "wrong_commits": 0,
+        "requests_with_wrong_commit": 0,
+        "early_words": 0.359375,
+        "early_share": 0.011726576833205726,
+        "oracle_share": 0.26094007554945053,
+        "searches": 1.0,
+        "wasted": 0.0,
+        "score": 40.078594609992344,
+        "final_correct_count": 63,
+        "early_request_count": 20,
+        "score_components": {
+          "final_accuracy": 39.375,
+          "earliness_bonus": 0.7035946099923436,
+          "wrong_commit_penalty": 0.0,
+          "extra_search_penalty": 0
+        }
+      },
+      "same_as_instrumented": true,
+      "failure": {
+        "id": "pair-size-05-1",
+        "tags": [
+          "correction"
+        ],
+        "words": 35,
+        "target": "P0466",
+        "final": "P0463",
+        "correct": false,
+        "commits": [],
+        "wrong_commits": 0,
+        "early_words": 0,
+        "early_share": 0.0,
+        "oracle_share": 0.0,
+        "searches": 1,
+        "wasted": 0,
+        "score": 0.0,
+        "filters_reported": {
+          "category": "jeans",
+          "colour": "navy",
+          "size": null,
+          "brand": "Northweft",
+          "max_price": 1199
+        },
+        "filters_gold": {
+          "category": "jeans",
+          "colour": "navy",
+          "brand": "Northweft",
+          "size": "34",
+          "max_price": 1199
+        }
+      },
+      "rule_state": {
+        "slots": {
+          "category": "jeans",
+          "colour": "navy",
+          "size": null,
+          "brand": "Northweft",
+          "max_price": 1199
+        },
+        "twist": true,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": true,
+        "hard_pending": true,
+        "last_kind": "corr",
+        "pos": {
+          "category": 0,
+          "colour": 3,
+          "size": -1,
+          "brand": 7,
+          "max_price": 17
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": true,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": true,
+        "late_seen": true,
+        "items_since_slot": 24,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "instead",
+        "prev_tok": "waist"
+      },
+      "reader_prediction": {
+        "category": [
+          "jeans",
+          0.9987524747848511
+        ],
+        "colour": [
+          "navy",
+          0.9931492209434509
+        ],
+        "size": [
+          "34",
+          0.5382211208343506
+        ],
+        "brand": [
+          "Northweft",
+          0.9988775849342346
+        ]
+      },
+      "merged_slots": {
+        "category": "jeans",
+        "colour": "navy",
+        "size": null,
+        "brand": "Northweft",
+        "max_price": 1199
+      }
+    }
+  ],
+  "parser_variants": [
+    {
+      "text": "denim jeans a twenty eight inch waist",
+      "parser": {
+        "slots": {
+          "category": "jeans",
+          "colour": null,
+          "size": null,
+          "brand": null,
+          "max_price": null
+        },
+        "twist": false,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": true,
+        "hard_pending": true,
+        "last_kind": "word",
+        "pos": {
+          "category": 0,
+          "colour": -1,
+          "size": -1,
+          "brand": -1,
+          "max_price": -1
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": false,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": false,
+        "late_seen": false,
+        "items_since_slot": 4,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "waist",
+        "prev_tok": "inch"
+      }
+    },
+    {
+      "text": "denim jeans a thirty four inch waist",
+      "parser": {
+        "slots": {
+          "category": "jeans",
+          "colour": null,
+          "size": null,
+          "brand": null,
+          "max_price": null
+        },
+        "twist": false,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": true,
+        "hard_pending": true,
+        "last_kind": "word",
+        "pos": {
+          "category": 0,
+          "colour": -1,
+          "size": -1,
+          "brand": -1,
+          "max_price": -1
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": false,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": false,
+        "late_seen": false,
+        "items_since_slot": 4,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "waist",
+        "prev_tok": "inch"
+      }
+    },
+    {
+      "text": "denim jeans a thirty four waist",
+      "parser": {
+        "slots": {
+          "category": "jeans",
+          "colour": null,
+          "size": "34",
+          "brand": null,
+          "max_price": null
+        },
+        "twist": false,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": false,
+        "hard_pending": false,
+        "last_kind": "word",
+        "pos": {
+          "category": 0,
+          "colour": -1,
+          "size": 3,
+          "brand": -1,
+          "max_price": -1
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": false,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": false,
+        "late_seen": false,
+        "items_since_slot": 1,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "waist",
+        "prev_tok": "four"
+      }
+    },
+    {
+      "text": "denim jeans size thirty four",
+      "parser": {
+        "slots": {
+          "category": "jeans",
+          "colour": null,
+          "size": "34",
+          "brand": null,
+          "max_price": null
+        },
+        "twist": false,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": true,
+        "hard_pending": true,
+        "last_kind": "num",
+        "pos": {
+          "category": 0,
+          "colour": -1,
+          "size": 3,
+          "brand": -1,
+          "max_price": -1
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": false,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": false,
+        "late_seen": false,
+        "items_since_slot": 0,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "four",
+        "prev_tok": "thirty"
+      }
+    },
+    {
+      "text": "denim jeans a 34 inch waist",
+      "parser": {
+        "slots": {
+          "category": "jeans",
+          "colour": null,
+          "size": "34",
+          "brand": null,
+          "max_price": null
+        },
+        "twist": false,
+        "closer": false,
+        "closer_strong": false,
+        "slot_after_closer": false,
+        "pending": true,
+        "hard_pending": true,
+        "last_kind": "word",
+        "pos": {
+          "category": 0,
+          "colour": -1,
+          "size": 3,
+          "brand": -1,
+          "max_price": -1
+        },
+        "cat_guess": false,
+        "unknown": [],
+        "unresolved": false,
+        "conflict": false,
+        "fuzzy": false,
+        "corr_seen": false,
+        "late_seen": false,
+        "items_since_slot": 2,
+        "changes": 0,
+        "hindi": false,
+        "last_tok": "waist",
+        "prev_tok": "inch"
+      }
+    }
+  ]
+}
