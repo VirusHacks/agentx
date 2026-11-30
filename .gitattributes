@@ -13,7 +13,7 @@ catalogue.csv -text
 dev.jsonl -text
 
 # Large binaries go through Git LFS (run `git lfs install` before cloning)
-# The 22 MB slot_model.int8.onnx predates LFS in this history and stays a plain blob.
+# model/slot_model.int8.onnx (64.5 MB) stays a plain Git blob so clones work without Git LFS.
 *.safetensors filter=lfs diff=lfs merge=lfs -text
 *.joblib filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text

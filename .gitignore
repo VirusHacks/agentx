@@ -59,3 +59,7 @@ research/qwen_fusion/outputs/
 /output/
 /tmp/
 /backups/
+
+# Local video production workspace and rendered MP4 (delivered via Google Drive)
+/video-production/
+/video-output/
