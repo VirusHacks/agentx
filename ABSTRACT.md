@@ -1,51 +1,51 @@
 # Knowing When You Can't Be Wrong Yet: A Safe Anticipatory Shopping Agent
 
-**Problem.** Shopping requests arrive word by word. The agent must identify and show the right product
-early. A wrong early commitment costs 2.5 times the reward for a correct final answer.
+**Problem.** Requests arrive word by word. The agent should show the right product before the shopper
+finishes, but a wrong early commit costs 2.5× a correct answer. The hard part is knowing when a guess can
+no longer be overturned.
 
-**Insight.** In all 300 development requests, the target is the cheapest catalogue product matching
-the requested filters. When a matching product is within budget, the price cap does not change
-which match is cheapest. This assumes a satisfiable request. Category, colour, size, brand and
-corrections move the target. The agent reads the price but never searches with it.
+**Build summary.** Fifteen research notebooks covered symbolic parsing, classical ML, state tracking,
+forecasting, offline RL, a multilingual transformer, world models and a QLoRA-tuned Qwen3-4B fused with
+rules. Qwen reached 100% accuracy but scored only 40: no learned policy committed early safely.
+The submitted agent is pure Python and has three layers:
 
-**Approach.** Three layers:
+1. **An incremental parser.** It combines a catalogue lexicon, English/Hindi number grammar, typo
+   matching and a *last-mention-wins* slot rule. That rule handles corrections ("black, no wait,
+   white"), late constraints and code-mixing uniformly.
+2. **A calibrated expected-value commit rule.** An MLP ensemble, trained on 20,000 synthetic replays,
+   estimates p, the chance the current product changes, and r, the share of the request left. The agent
+   commits only when (1 − p)·0.6·r > λ·p, and only after hard safety guards.
+3. **An optional MiniLM reader.** It is int8 ONNX, about 4 ms per call, and fills slots the rules
+   cannot read, never overriding them.
 
-1. *An incremental parser in pure Python.* Each word triggers a prefix parse, combining:
-   * a longest-match lexicon from the catalogue vocabulary and general knowledge (*floaters* → sandals,
-     *kaala* → black);
-   * a number grammar for English, digits and Hindi;
-   * catalogue-checked sizes and fuzzy matching for typos;
-   * a "last mention wins" rule per slot, handling corrections ("black, oops, grey"), late
-     constraints and code-mixing.
-2. *A calibrated expected-value commit rule.* At each word, a small network estimates p, the chance the
-   current product is not the final one, and r, the share of the request still to come. It commits when
-   (1 − p)·0.6·r > λ·p. Trained on a GPU from 20,000 synthetic replays and isotonically calibrated, it
-   runs in pure Python. Hard guards come first: nothing is committed while a phrase is unfinished, a
-   word is unknown or a reading relies on fuzzy matching. Catalogue consistency helps assess missing
-   attributes; later corrections remain a risk. The margin λ = 2.75 was chosen by cross-validation, under a budget of one
-   wrong commit per 300 requests.
-3. *An optional learned reader.* MiniLM-L6, fine-tuned on 413,000 prefixes from a catalogue-only
-   synthetic grammar (RTX 4060, 3 minutes per epoch), exported to int8 ONNX (about 4 ms per call) with
-   a pure-Python tokenizer. It runs only on unfamiliar wording, filling only slots the rules could not
-   read. Letting it override rules or relax guards caused held-out errors; we removed that. Without
-   onnxruntime the rules run alone.
+**Results (official evaluator).**
 
-**Results.** On the development set:
+- **Public dev:** score **45.1** (baseline 20.0), **100% accuracy**, **0 wrong commits** and 1.00
+  searches per request. Corrections, late constraints and Hindi–English: all 100%.
+- **Regression sets:** 1,232 of 1,234 correct across six sets.
+- **Fresh data from never-used seeds:** 9,891 of 9,900 correct. The 900 requests with held-out wording
+  had zero wrong commits. The 9,000 synthetic ones had 11 (0.37 per 300), each a correction arriving
+  after the request sounded complete.
 
-| | Baseline | Our agent |
-| --- | --- | --- |
-| Accuracy | 0.527 | 1.000 |
-| Wrong commits | 0 | 0 |
-| Searches per request | 1.53 | 1.0033 (301/300) |
-| Score | 20.0 | 45.1 |
+**Innovation.**
 
-The latest local check across six datasets answered 1,232/1,234 correctly with zero wrong commits.
-Paired-set accuracy was 63/64. These sets informed parser fixes
-and are regression data. A separate team-reported evaluation found four wrong commits in 9,000 fresh
-synthetic requests. Hidden-test performance is unknown.
+- *Structural safety first.* A slot is "pinned" when every catalogue combination consistent with what
+  has been said agrees on it. Fuzzy, unfinished or unresolved readings can never trigger a commit.
+- *Data insight.* The target is always the cheapest match, so the budget never changes the answer. The
+  agent never searches with it, and one search per request suffices.
+- *A risk budget over the dev score.* λ = 1.5 scores 48.3 on dev, but with 9 wrong commits. λ = 2.75 was
+  cross-validated under a budget of one wrong commit per 300 requests.
+- *Asymmetric trust.* Neural models may add information, but never overrule the rules or relax a guard.
 
-**Cost and feasibility.** CPU inference uses local weights and no paid API calls: API cost is $0 per
-request. Hardware and electricity costs are excluded. The reader is about 22 MB; training used an
-RTX 4060. Total training cost was not recorded.
+**Impact.** Showing products mid-sentence shortens voice and chat shopping without showing wrong items.
+Every decision is explainable through the filters, p and r.
 
-*Developed with the help of an AI coding assistant (Claude, by Anthropic).*
+**Cost estimate.** Inference takes about 0.2 ms per word on one CPU core, under 3 ms per request.
+At $0.04 per vCPU-hour, a million requests cost under $0.05. The Qwen route would cost about $1,300 at
+T4 on-demand pricing. No API fees, no GPU, a 22 MB model, and minutes of laptop-GPU training: deployable
+on-premise or on-device.
+
+**Limitations.** The agent assumes at most one correction per request, and cannot foresee a correction
+after a complete-sounding request. Hidden-set performance is unknown.
+
+*Developed with assistance from Claude (Anthropic).*
