@@ -1,0 +1,9 @@
+{
+  "name": "symbolic_union",
+  "route": {
+    "default": "symbolic",
+    "retrieval": "union"
+  },
+  "basis": "validation score then fewer searches, stable route order on ties",
+  "checkpoint_sha256": "faa22fedbdc7ee7e02c587f3faa8924bde6c38d946c91f9cd6026c17ac742ac7"
+}

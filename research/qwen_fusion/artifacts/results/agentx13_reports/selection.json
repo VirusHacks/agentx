@@ -1,0 +1,11 @@
+{
+  "policy": "gate_0.025_0.9",
+  "config": {
+    "mode": "learned",
+    "search": 0.025,
+    "risk": 0.9,
+    "utility": 0.0
+  },
+  "route": "symbolic_union",
+  "basis": "policy_select score; zero observed wrong commits; fewer searches on ties"
+}

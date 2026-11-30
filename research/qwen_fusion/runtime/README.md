@@ -1,0 +1,2 @@
+# AgentX hybrid runtime
+Use the official starter kit (search.py, evaluate.py, catalogue.csv). Install requirements without replacing a working CUDA PyTorch. Run `python evaluate.py --agent /path/to/runtime/agent.py --log dev_results.jsonl` from starter. GPU and exact base revision required for Qwen routes. The notebook fetches the private adapter using an authorized token. No request labels, prediction caches or catalogue in runtime. Early commitment is disabled unless selected on policy-selection split.

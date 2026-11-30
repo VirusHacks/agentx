@@ -1,0 +1,16 @@
+{
+  "examples": 6000,
+  "world_size": 2,
+  "microbatch_per_gpu": 1,
+  "global_microbatch": 2,
+  "gradient_accumulation": 8,
+  "effective_batch": 16,
+  "expected_optimizer_steps_per_epoch": 375,
+  "epochs": 1,
+  "expected_total_steps": 375,
+  "note": "Trainer may pad the last distributed batch for divisibility; default 6000 examples divides exactly.",
+  "validation_examples": 600,
+  "max_train_tokens": 479,
+  "max_val_tokens": 478,
+  "train_requests": 2000
+}

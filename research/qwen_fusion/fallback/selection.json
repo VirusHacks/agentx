@@ -1,0 +1,6 @@
+{
+  "route": "classical_union",
+  "early": {
+    "mode": "wait"
+  }
+}

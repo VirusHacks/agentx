@@ -1,0 +1,6 @@
+{
+  "route": "adaptive",
+  "cheap_route": "classical_union",
+  "q_route": "q_union_s",
+  "rule": "disagreement"
+}

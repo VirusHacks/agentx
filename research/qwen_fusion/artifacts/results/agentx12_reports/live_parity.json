@@ -1,0 +1,37 @@
+[
+  {
+    "model": "independent",
+    "requests": 10,
+    "matched": 10,
+    "p95_observe_ms": 1.1165559999994912,
+    "mismatches": []
+  },
+  {
+    "model": "markov",
+    "requests": 10,
+    "matched": 10,
+    "p95_observe_ms": 1.2214620000179366,
+    "mismatches": []
+  },
+  {
+    "model": "knn",
+    "requests": 10,
+    "matched": 10,
+    "p95_observe_ms": 1.2192330000004858,
+    "mismatches": []
+  },
+  {
+    "model": "gru",
+    "requests": 10,
+    "matched": 10,
+    "p95_observe_ms": 1.2384699999756776,
+    "mismatches": []
+  },
+  {
+    "model": "transformer",
+    "requests": 10,
+    "matched": 10,
+    "p95_observe_ms": 1.1837829999876703,
+    "mismatches": []
+  }
+]

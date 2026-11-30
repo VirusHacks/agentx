@@ -1,0 +1,30 @@
+[
+  {
+    "split": "fresh_paired",
+    "policy": "selected",
+    "matches": 20,
+    "n": 20,
+    "cached_observe_p95_ms": 0.0005460000238599605
+  },
+  {
+    "split": "fresh_paired",
+    "policy": "active",
+    "matches": 20,
+    "n": 20,
+    "cached_observe_p95_ms": 0.8210480499940329
+  },
+  {
+    "split": "public_dev",
+    "policy": "selected",
+    "matches": 20,
+    "n": 20,
+    "cached_observe_p95_ms": 0.0012770500063652432
+  },
+  {
+    "split": "public_dev",
+    "policy": "active",
+    "matches": 20,
+    "n": 20,
+    "cached_observe_p95_ms": 4.508915199997431
+  }
+]

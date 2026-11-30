@@ -1,0 +1,38 @@
+{
+  "requests": 300,
+  "matches": 300,
+  "live": {
+    "requests": 300,
+    "accuracy": 1.0,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_words": 0.0,
+    "early_share": 0.0,
+    "oracle_share": 0.162917457245496,
+    "searches": 1.0,
+    "wasted": 0.0,
+    "score": 40.0,
+    "finish_p50_seconds": 8.93104376849999,
+    "finish_p95_seconds": 9.902842004499963,
+    "observe_p95_ms_batch_max": 0.0025426500997127732,
+    "peak_gpu_gib": 3.746215343475342,
+    "note": "First uncached finish includes model load; latency measured on actual single-request inference; observe figure is max batch p95."
+  },
+  "prospective": {
+    "requests": 64,
+    "accuracy": 1.0,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_words": 0.0,
+    "early_share": 0.0,
+    "oracle_share": null,
+    "searches": 1.0,
+    "wasted": 0.0,
+    "score": 40.0,
+    "finish_p50_seconds": 9.123213889499993,
+    "finish_p95_seconds": 9.919337828549965,
+    "observe_p95_ms_batch_max": 0.0023754002086207038,
+    "peak_gpu_gib": 3.746215343475342,
+    "note": "First uncached finish includes model load; latency measured on actual single-request inference; observe figure is max batch p95."
+  }
+}

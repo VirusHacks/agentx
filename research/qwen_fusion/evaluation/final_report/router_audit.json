@@ -1,0 +1,6 @@
+{
+  "fit_rows": 200,
+  "cheap_route_errors": 0,
+  "learned_router_fitted": false,
+  "note": "Risk-fit requests were not necessarily held out from the classical experts; a degenerate router is not used."
+}

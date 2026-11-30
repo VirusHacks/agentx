@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "train_requests": 1200,
+  "compact": true,
+  "eval_limit": 0,
+  "train_stride": 2,
+  "epochs": 5,
+  "batch": 128,
+  "dim": 96,
+  "lr": 0.0008,
+  "max_words": 64,
+  "samples": 48,
+  "min_slots": 3,
+  "search_k": 64,
+  "neural_models": [
+    "gru",
+    "transformer"
+  ],
+  "force_cpu": false,
+  "cpu_threads": 4,
+  "live_n": 10
+}

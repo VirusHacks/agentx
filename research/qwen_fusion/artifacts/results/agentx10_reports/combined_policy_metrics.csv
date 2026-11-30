@@ -1,0 +1,13 @@
+model,split,policy,requests,accuracy,wrong_commits,requests_with_wrong_commit,early_words,early_share,oracle_share,searches,wasted,score
+multitask,validation,final_only,300,0.9533333333333334,0,0,0.0,0.0,0.09699398573394252,1.0,0.0,38.13333333333333
+multitask,validation,selected,300,0.9533333333333334,0,0,0.0,0.0,0.09699398573394252,1.0,0.0,38.13333333333333
+multitask,synthetic_test,final_only,250,0.92,0,0,0.0,0.0,0.08725296151137567,1.0,0.0,36.8
+multitask,synthetic_test,selected,250,0.92,0,0,0.0,0.0,0.08725296151137567,1.0,0.0,36.8
+multitask,synthetic_stress,final_only,300,0.89,0,0,0.0,0.0,0.1029288456901831,1.0,0.0,35.60000000000001
+multitask,synthetic_stress,selected,300,0.89,0,0,0.0,0.0,0.1029288456901831,1.0,0.0,35.60000000000001
+multitask,fresh_core,final_only,256,0.80859375,0,0,0.0,0.0,0.08280446482303488,1.0,0.0,32.34375000000001
+multitask,fresh_core,selected,256,0.80859375,0,0,0.0,0.0,0.08280446482303488,1.0,0.0,32.34375000000001
+multitask,fresh_paired,final_only,64,0.875,0,0,0.0,0.0,0.26094007554945053,1.0,0.0,35.0
+multitask,fresh_paired,selected,64,0.875,0,0,0.0,0.0,0.26094007554945053,1.0,0.0,35.0
+multitask,public_dev,final_only,300,1.0,0,0,0.0,0.0,0.162917457245496,1.0,0.0,40.0
+multitask,public_dev,selected,300,1.0,0,0,0.0,0.0,0.162917457245496,1.0,0.0,40.0

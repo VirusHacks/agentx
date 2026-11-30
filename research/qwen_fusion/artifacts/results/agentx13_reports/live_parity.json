@@ -1,0 +1,16 @@
+[
+  {
+    "policy": "gate_0.025_0.9",
+    "matched": 10,
+    "total": 10,
+    "mismatches": [],
+    "observe_p95_ms": 4.801774000043224
+  },
+  {
+    "policy": "singleton",
+    "matched": 10,
+    "total": 10,
+    "mismatches": [],
+    "observe_p95_ms": 3.4801350002453546
+  }
+]

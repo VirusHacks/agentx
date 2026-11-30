@@ -1,0 +1,11 @@
+{
+  "risk_examples": 835,
+  "risk_positive": 805,
+  "risk_negative": 30,
+  "cal_examples": 324,
+  "cal_brier": 0.04740273149461127,
+  "cal_auroc": 0.8273615635179152,
+  "search_examples": 1613,
+  "search_positive_utility": 310,
+  "train_gate": 0.95
+}

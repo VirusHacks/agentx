@@ -1,0 +1,10 @@
+{
+  "full_live_checks_passed": true,
+  "selection": {
+    "route": "q_union_s",
+    "early": {
+      "mode": "wait"
+    }
+  },
+  "note": "Manual review of robustness, latency, repository contents and demo is still required. Cached metrics alone never pass."
+}

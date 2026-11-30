@@ -1,0 +1,7 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": null,
+  "gen_batch": 1,
+  "max_len": 768,
+  "max_new_tokens": 192
+}

@@ -1,0 +1,14 @@
+{
+  "fit_requests": 2000,
+  "fit_prefixes": 36340,
+  "validation_prefixes": 7539,
+  "splits": {
+    "fit": 2000,
+    "risk_fit": 200,
+    "validation": 300,
+    "calibration_fit": 125,
+    "policy_select": 125
+  },
+  "mock_loss": 6.190399169921875,
+  "status": "passed; mock encoder only"
+}

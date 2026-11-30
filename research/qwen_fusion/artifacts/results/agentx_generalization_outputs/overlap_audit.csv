@@ -1,0 +1,7 @@
+split,reference,exact_normalized_text_overlap,target_overlap,requests
+core,public_dev,0,81,256
+core,synthetic_train,0,193,256
+core,other_synthetic,0,176,256
+paired,public_dev,0,24,64
+paired,synthetic_train,0,44,64
+paired,other_synthetic,0,54,64

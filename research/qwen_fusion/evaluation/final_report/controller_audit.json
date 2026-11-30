@@ -1,0 +1,14 @@
+{
+  "pre_fit": {
+    "rows": 130,
+    "correct": 46
+  },
+  "post_fit": {
+    "rows": 49,
+    "correct": 46
+  },
+  "calibration": {
+    "rows": 36,
+    "correct": 33
+  }
+}

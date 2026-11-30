@@ -1,0 +1,6 @@
+{
+  "route": "q_union_s",
+  "early": {
+    "mode": "wait"
+  }
+}

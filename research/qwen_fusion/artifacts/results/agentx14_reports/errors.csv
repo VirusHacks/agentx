@@ -1,0 +1,27 @@
+split,id,text,route,target,final
+synthetic_test,syn-test-00046,Can we narrow the options to the item is denim trousers also include waist thirty two also include maker Tanaro also include in the colour grey that covers it there is one last requirement no more than 1400 that covers it,q_union_s,P0409,P0408
+synthetic_test,syn-test-00155,I am trying to purchase the following shade green together with back pack together with at most 1.8k together with from Urbanyx,q_union_s,P0896,P0167
+synthetic_test,syn-test-00177,"I am trying to purchase the following size 2XL together with price ceiling 1,400 together with jet blak together with the item is hooded top cheers",q_union_s,P0657,P0869
+synthetic_stress,syn-stress-00003,Let me describe exactly what I am after in the colour charcoal grey in addition to made by Carrafel in addition to at most 3798 rupees in addition to item type back pack,q_union_s,P0922,P0892
+synthetic_stress,syn-stress-00033,Let me describe exactly what I am after at most one thousand six hundred rupees in addition to made by Urbanx in addition to shade red in addition to back pack nothing else,q_union_s,P0895,P0962
+synthetic_stress,syn-stress-00043,Let me describe exactly what I am after size extra large in addition to white in addition to at most one thousand eight hundred in addition to maker Loomsy nothing else hold on there is more tee shirt,q_union_s,P0296,P0355
+synthetic_stress,syn-stress-00061,Let me describe exactly what I am after shade red in addition to back pack in addition to from Urbanyx in addition to price ceiling one thousand nine hundred rupees,q_union_s,P0895,P0962
+synthetic_stress,syn-stress-00212,Suniye zara ek cheez chahiye dhai hazaar se zyada nahi aur the item is hooded top aur kaala aur made by Pacevo aur size 2XL bas itna,q_union_s,P0666,P0869
+synthetic_stress,syn-stress-00224,Let me describe exactly what I am after maker Loomsy in addition to no more than one thousand six hundred in addition to shade yellow in addition to the item is tee shirt in addition to size large scratch the last choice use shade navy,q_union_s,P0301,P0364
+synthetic_stress,syn-stress-00241,Let me describe exactly what I am after for my nine year old nephew maker Pacevo in addition to tee shirt in addition to in the colour yellow in addition to size 2XL,q_union_s,P0284,
+fresh_core,fresh-code_mixed-096,"Mujhe hare rang ka backpack Zentrail ka 4,750 rupaye se zyada nahi chahiye",q_union_s,P0915,P0908
+fresh_core,fresh-code_mixed-104,"Mujhe grey rang ka hoodie Urbanyx ka mera size double extra large 1,100 rupaye se zyada nahi chahiye",q_union_s,P0653,P0652
+fresh_core,fresh-code_mixed-108,"Mujhe navy blue rang ka jeans Urbanyx ka waist chauntees 1,900 rupaye se zyada nahi chahiye",q_union_s,P0432,P0430
+fresh_core,fresh-code_mixed-109,"Ek baar dikhao neele rang ka jeans Urbanyx ka waist chhattees 1,900 rupaye se zyada nahi chahiye",q_union_s,P0437,P0392
+fresh_core,fresh-code_mixed-110,"Mujhe hare rang ka kurta Mehrin ka mera size small 1,500 rupaye se zyada nahi chahiye",q_union_s,P0559,P0600
+fresh_core,fresh-code_mixed-112,"Mujhe hare rang ka running shoes Strydo ka UK size das 5,600 rupaye se zyada nahi chahiye",q_union_s,P0004,P0067
+fresh_core,fresh-code_mixed-113,"Ek baar dikhao grey rang ka running shoes Strydo ka UK size gyarah 5,400 rupaye se zyada nahi chahiye",q_union_s,P0035,P0031
+fresh_core,fresh-code_mixed-115,Ek baar dikhao olive green rang ka sandals Strydo ka UK size nau 700 rupaye se zyada nahi chahiye,q_union_s,P0203,P0201
+fresh_core,fresh-distractor-128,"This is a gift for someone turning nine. a two-strap bag for my back in navy blue made by Urbanyx I cannot go over 1,100 rupees",q_union_s,P0883,P0227
+fresh_core,fresh-distractor-154,"This is a gift for someone turning nine. athletic track bottoms in navy blue made by Strydo in double extra large I cannot go over 1,000 rupees",q_union_s,P0811,P0810
+fresh_core,fresh-late-203,"a jacket in navy blue by Urbanyx That should do. Oh, one last detail: in double extra large I cannot go over 1,600 rupees",q_union_s,P0785,P0784
+fresh_core,fresh-late-205,"jeans in navy blue by Northweft That should do. Oh, one last detail: a thirty four inch waist I cannot go over 1,200 rupees",q_union_s,P0466,P0463
+fresh_paired,pair-size-00-1,"a hooded sweatshirt in gray made by Urbanyx in large I cannot go over 1,049 rupees That should be everything. Wait, I need to change that. in double extra large instead",q_union_s,P0653,P0652
+fresh_paired,pair-size-09-1,"a tee in yellow made by Pacevo in extra small I cannot go over 749 rupees That should be everything. Wait, I need to change that. in double extra large instead",q_union_s,P0284,P0283
+fresh_paired,pair-colour-13-0,"an outerwear jacket in olive green made by Urbanyx in double extra large I cannot go over 1,599 rupees That should be everything. Yes, those details are correct.",q_union_s,P0780,P0779
+fresh_paired,pair-colour-13-1,"an outerwear jacket in olive green made by Urbanyx in double extra large I cannot go over 1,599 rupees That should be everything. Wait, I need to change that. use brown instead",q_union_s,P0790,P0789

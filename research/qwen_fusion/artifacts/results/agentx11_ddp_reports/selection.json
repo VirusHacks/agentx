@@ -1,0 +1,5 @@
+{
+  "mode": "union_symbolic",
+  "threshold": null,
+  "selection": "validation routing; disjoint risk fitting, calibration and policy selection; no test selection"
+}

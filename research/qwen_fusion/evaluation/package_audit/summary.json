@@ -1,0 +1,14 @@
+{
+  "source": "fresh CPU fallback run during repository packaging",
+  "requests": 300,
+  "accuracy": 1.0,
+  "score": 40.0,
+  "wrong_commits": 0,
+  "searches": 1.0,
+  "demo": {
+    "query": "green Strydo running shoes size nine under six thousand",
+    "final": "P0003",
+    "searches": 1
+  },
+  "warning": "FeatureHasher pickle was created with scikit-learn 1.6.1 and loaded with 1.8.0; full public test passed. Live GPU not repeated during packaging."
+}

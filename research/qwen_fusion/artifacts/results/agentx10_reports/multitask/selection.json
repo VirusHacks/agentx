@@ -1,0 +1,7 @@
+{
+  "mode": "symbolic",
+  "threshold": null,
+  "routing_basis": "validation official score; then fewer searches",
+  "policy_basis": "separate policy selection subset; zero observed wrong commits and no final accuracy regression",
+  "multitask": true
+}

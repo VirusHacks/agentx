@@ -1,0 +1,47 @@
+{
+  "train": {
+    "requests": 2400,
+    "prefixes": 23632,
+    "candidate_opportunities": 0
+  },
+  "validation": {
+    "requests": 300,
+    "prefixes": 7539,
+    "candidate_opportunities": 623
+  },
+  "risk_fit": {
+    "requests": 125,
+    "prefixes": 4016,
+    "candidate_opportunities": 268
+  },
+  "policy_select": {
+    "requests": 125,
+    "prefixes": 3992,
+    "candidate_opportunities": 334
+  },
+  "test": {
+    "requests": 250,
+    "prefixes": 7915,
+    "candidate_opportunities": 470
+  },
+  "stress": {
+    "requests": 300,
+    "prefixes": 11363,
+    "candidate_opportunities": 668
+  },
+  "fresh": {
+    "requests": 256,
+    "prefixes": 4669,
+    "candidate_opportunities": 489
+  },
+  "paired": {
+    "requests": 64,
+    "prefixes": 1833,
+    "candidate_opportunities": 722
+  },
+  "public": {
+    "requests": 300,
+    "prefixes": 3987,
+    "candidate_opportunities": 754
+  }
+}

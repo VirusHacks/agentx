@@ -1,0 +1,176 @@
+{
+  "classes": {
+    "category": [
+      null,
+      "backpacks",
+      "caps",
+      "dresses",
+      "headphones",
+      "hoodies",
+      "jackets",
+      "jeans",
+      "kurtas",
+      "running shoes",
+      "sandals",
+      "shirts",
+      "sneakers",
+      "t-shirts",
+      "track pants",
+      "wallets",
+      "watches"
+    ],
+    "colour": [
+      null,
+      "beige",
+      "black",
+      "blue",
+      "brown",
+      "gold",
+      "green",
+      "grey",
+      "maroon",
+      "navy",
+      "olive",
+      "pink",
+      "red",
+      "silver",
+      "tan",
+      "white",
+      "yellow"
+    ],
+    "size": [
+      null,
+      "10",
+      "11",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "6",
+      "7",
+      "8",
+      "9",
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "brand": [
+      null,
+      "Audora",
+      "Carrafel",
+      "Horavo",
+      "Kesar Loom",
+      "Kudova",
+      "Ledgerly",
+      "Loomsy",
+      "Mehrin",
+      "Northweft",
+      "Pacevo",
+      "Packwise",
+      "Sonquil",
+      "Strydo",
+      "Tanaro",
+      "Tikkra",
+      "Urbanyx",
+      "Wavlo",
+      "Zentrail"
+    ]
+  },
+  "size_by_category": {
+    "backpacks": [],
+    "caps": [],
+    "dresses": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS"
+    ],
+    "headphones": [],
+    "hoodies": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "jackets": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "jeans": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "kurtas": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "running shoes": [
+      "10",
+      "11",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "sandals": [
+      "10",
+      "11",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "shirts": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "sneakers": [
+      "10",
+      "11",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "t-shirts": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "track pants": [
+      "L",
+      "M",
+      "S",
+      "XL",
+      "XS",
+      "XXL"
+    ],
+    "wallets": [],
+    "watches": []
+  }
+}

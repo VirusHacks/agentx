@@ -1,0 +1,7 @@
+policy,pairs,both_final_correct,pairs_with_predivergence_commit,wrong_predivergence_commits
+official_baseline,32,0,0,0
+symbolic_final,32,25,0,0
+integrated_final,32,18,0,0
+joint_final,32,18,0,0
+counterfactual_anticipatory,32,18,0,0
+agreement_closure,32,18,0,0

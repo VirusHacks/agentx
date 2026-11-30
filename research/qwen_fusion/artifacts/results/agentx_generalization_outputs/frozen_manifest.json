@@ -1,0 +1,14 @@
+{
+  "seed": 291109,
+  "counts": {
+    "core": 256,
+    "paired": 64
+  },
+  "sha256": {
+    "core.jsonl": "fe2250c98b921df430e5875d53e2deb0a3cf2b50a7d2aa2a67957110dc319e01",
+    "core_inputs_only.jsonl": "6afc6b484a9bcd5bf4ee767bcbd8a787f25910265294707e56a8627b3ff45763",
+    "paired.jsonl": "5c30669fb800d15821b3fd45157d27494b5884b63915aa7e5cb47da37ceb6550",
+    "paired_inputs_only.jsonl": "929c51357ee74c97e709f683ae7f0fbf555b298199c923618aace832ddd9f472"
+  },
+  "policy": "No training or threshold selection on these requests. Once inspected, they are a diagnostic benchmark; obtain fresh independent tests for final selection."
+}

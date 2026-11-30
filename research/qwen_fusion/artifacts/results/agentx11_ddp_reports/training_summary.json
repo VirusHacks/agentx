@@ -1,0 +1,12 @@
+{
+  "global_step": 375,
+  "best_checkpoint": "/kaggle/working/agentx11_ddp_outputs/checkpoints/checkpoint-375",
+  "best_eval_loss": 0.12677542865276337,
+  "peak_allocated_gib_each_gpu": [
+    5.552907943725586,
+    5.552328109741211
+  ],
+  "effective_batch": 16,
+  "world_size": 2,
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+}

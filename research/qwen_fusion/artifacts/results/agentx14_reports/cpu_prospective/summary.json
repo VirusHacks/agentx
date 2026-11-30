@@ -1,0 +1,17 @@
+{
+  "requests": 64,
+  "accuracy": 1.0,
+  "wrong_commits": 0,
+  "requests_with_wrong_commit": 0,
+  "early_words": 0.0,
+  "early_share": 0.0,
+  "oracle_share": null,
+  "searches": 1.0,
+  "wasted": 0.0,
+  "score": 40.0,
+  "finish_p50_seconds": 0.0032040124999639374,
+  "finish_p95_seconds": 0.003958113399880856,
+  "observe_p95_ms_batch_max": 0.000843999964672548,
+  "peak_gpu_gib": null,
+  "note": "First uncached finish includes model load; latency measured on actual single-request inference; observe figure is max batch p95."
+}
