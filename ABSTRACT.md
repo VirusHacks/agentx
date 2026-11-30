@@ -1,51 +1,22 @@
 # Knowing When You Can't Be Wrong Yet: A Safe Anticipatory Shopping Agent
 
-**Problem.** Requests arrive word by word. The agent should show the right product before the shopper
-finishes, but a wrong early commit costs 2.5× a correct answer. The hard part is knowing when a guess can
-no longer be overturned.
+**Problem.** Shopping requests arrive word by word. The agent should surface the right product before the shopper finishes, but a wrong early commit costs 2.5× a correct answer. The core challenge is estimating risk so commits happen only when the answer can no longer be overturned.
 
-**Build summary.** Fifteen research notebooks covered symbolic parsing, classical ML, state tracking,
-forecasting, offline RL, a multilingual transformer, world models and a QLoRA-tuned Qwen3-4B fused with
-rules. Qwen reached 100% accuracy but scored only 40: no learned policy committed early safely.
-The submitted agent is pure Python and has three layers:
+**Build summary.** Fifteen research notebooks explored symbolic parsing, classical ML, forecasting, offline RL, world models, and a QLoRA fine-tuned Qwen3-4B (`Dash10107/agentx-qwen4b-ddp`). Qwen reached 100% dev accuracy but scored 40 (no safe early stopping, 8.9 s/request on GPU). We therefore built a **3-tier production cascade**:
 
-1. **An incremental parser.** It combines a catalogue lexicon, English/Hindi number grammar, typo
-   matching and a *last-mention-wins* slot rule. That rule handles corrections ("black, no wait,
-   white"), late constraints and code-mixing uniformly.
-2. **A calibrated expected-value commit rule.** An MLP ensemble, trained on 20,000 synthetic replays,
-   estimates p, the chance the current product changes, and r, the share of the request left. The agent
-   commits only when (1 − p)·0.6·r > λ·p, and only after hard safety guards.
-3. **An optional MiniLM reader.** It is int8 ONNX, about 4 ms per call, and fills slots the rules
-   cannot read, never overriding them.
+1. **Incremental symbolic parser (Tier 1, stdlib).** Catalogue-grounded lexicon, English/Hindi number grammar (romanised and Devanagari), typo normalization, contrastive/negation handling (`instead of`, `rather than`, `not`, `nahi`), and *last-mention-wins* tracking for corrections and late constraints.
+2. **Qwen3-4B-distilled multilingual encoder (Tier 2, 65 MB int8 ONNX).** Trained on AWS SageMaker (`ml.g5.xlarge` A10G) by distilling `Dash10107/agentx-qwen4b-ddp` into a 12-layer `intfloat/multilingual-e5-small` backbone with attention pooling, semantic prototype-initialized cosine heads, and lossless Latin+Devanagari SentencePiece pruning (~7.8 ms/call on 1 CPU thread, pure-Python Viterbi tokenizer). Fused via **catalogue-constrained Bayesian posterior decoding** with asymmetric trust.
+3. **Calibrated EV commit rule + epistemic uncertainty.** A reproducibly trained 5-MLP ensemble (`model/hazard.json`, 114 KB JSON) estimates change risk $p$ and remaining share $r$, adds a deep-ensemble epistemic UCB penalty ($p_{\text{eff}} = p_{\text{cal}} + 1.5\sigma_p$), and commits only after hard safety guards when $(1-p_{\text{eff}})\cdot 0.6\cdot r > \lambda\, p_{\text{eff}}$ ($\lambda = 2.75$). An optional Tier-3 SageMaker endpoint hook escalates incomplete edge cases to Qwen3-4B, and `AGENT_MAX_WASTED_SEARCHES` tunes early remote prefetching.
 
 **Results (official evaluator).**
+- **Public dev (300):** score **45.3** (baseline 20.0), **100% accuracy**, **0 wrong commits**, 1.00 searches/request, 0.21 ms/word. Corrections (48.8), late constraints (46.3), and code-mixed (47.9): all 100%.
+- **All 6 research regression sets:** **1,234 / 1,234 (100%)**, 0 wrong commits.
+- **Fresh never-seen seeds (9,900):** **9,896 / 9,900 (99.96%)**. Held-out-wording stress (900): **99.78% accuracy, 0 wrong commits**, scores **41.3–42.1** (E5 adds up to +2.7% accuracy over rules alone). Fresh synthetic (9,000): 99.98%, 12 wrong commits (0.40/300).
 
-- **Public dev:** score **45.1** (baseline 20.0), **100% accuracy**, **0 wrong commits** and 1.00
-  searches per request. Corrections, late constraints and Hindi–English: all 100%.
-- **Regression sets:** 1,232 of 1,234 correct across six sets.
-- **Fresh data from never-used seeds:** 9,891 of 9,900 correct. The 900 requests with held-out wording
-  had zero wrong commits. The 9,000 synthetic ones had 11 (0.37 per 300), each a correction arriving
-  after the request sounded complete.
+**Innovation.** Teacher-student distillation from a 4B SFT LLM into a CPU-deployable multilingual streaming encoder; catalogue-constrained Bayesian decoding; deep-ensemble epistemic UCB stopping under an explicit risk budget; and a tunable wasted-search cap with early prefetch reuse.
 
-**Innovation.**
+**Impact & cost.** Sub-millisecond average streaming latency (0.21 ms/word; 7.8 ms when Tier 2 fires) on a single CPU core costs **under \$0.05 per 1M requests** (vs ~\$1,300 for full Qwen3-4B T4 inference), with zero API calls and full decision explainability.
 
-- *Structural safety first.* A slot is "pinned" when every catalogue combination consistent with what
-  has been said agrees on it. Fuzzy, unfinished or unresolved readings can never trigger a commit.
-- *Data insight.* The target is always the cheapest match, so the budget never changes the answer. The
-  agent never searches with it, and one search per request suffices.
-- *A risk budget over the dev score.* λ = 1.5 scores 48.3 on dev, but with 9 wrong commits. λ = 2.75 was
-  cross-validated under a budget of one wrong commit per 300 requests.
-- *Asymmetric trust.* Neural models may add information, but never overrule the rules or relax a guard.
+**Limitations.** Single-correction assumption after resolved twists; hidden-set distribution is unseen.
 
-**Impact.** Showing products mid-sentence shortens voice and chat shopping without showing wrong items.
-Every decision is explainable through the filters, p and r.
-
-**Cost estimate.** Inference takes about 0.2 ms per word on one CPU core, under 3 ms per request.
-At $0.04 per vCPU-hour, a million requests cost under $0.05. The Qwen route would cost about $1,300 at
-T4 on-demand pricing. No API fees, no GPU, a 22 MB model, and minutes of laptop-GPU training: deployable
-on-premise or on-device.
-
-**Limitations.** The agent assumes at most one correction per request, and cannot foresee a correction
-after a complete-sounding request. Hidden-set performance is unknown.
-
-*Developed with assistance from Claude (Anthropic).*
+*Developed with assistance from AI coding tools; the team directed, trained, and verified all experiments.*

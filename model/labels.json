@@ -5,6 +5,10 @@
   "size",
   "brand"
  ],
+ "extra_heads": [
+  "change",
+  "closer"
+ ],
  "labels": {
   "category": [
    "<none>",
@@ -92,7 +96,9 @@
   18,
   19
  ],
- "maxlen": 48,
- "base": "sentence-transformers/all-MiniLM-L6-v2",
- "lowercase": true
+ "maxlen": 56,
+ "base": "intfloat/multilingual-e5-small",
+ "tokenizer": "spm_unigram",
+ "prefix": "query: ",
+ "lowercase": false
 }

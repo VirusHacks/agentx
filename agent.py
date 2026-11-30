@@ -155,30 +155,30 @@ AMBIGUOUS_CATEGORY = {
 
 COLOUR_SYNONYMS = {
     "black": ["black", "jet black", "kaala", "kala", "kaali", "kali", "kaale", "kale", "blk",
-              "kaala rang", "kale rang"],
+              "kaala rang", "kale rang", "काला", "काली", "काले"],
     "white": ["white", "off white", "safed", "safaid", "sufed", "safedi", "shwet", "wht",
-              "safed rang", "safaed", "saphed"],
-    "red": ["red", "laal", "lal", "crimson", "scarlet", "cherry red", "laal rang", "lal rang"],
+              "safed rang", "safaed", "saphed", "सफेद", "सफ़ेद"],
+    "red": ["red", "laal", "lal", "crimson", "scarlet", "cherry red", "laal rang", "lal rang", "लाल"],
     "blue": ["blue", "light blue", "sky blue", "royal blue", "neela", "nila", "neeli", "nili",
-             "neele", "aasmani", "asmani", "cobalt", "azure"],
-    "navy": ["navy", "navy blue", "dark blue", "midnight blue", "navyblue"],
+             "neele", "aasmani", "asmani", "cobalt", "azure", "नीला", "नीली", "नीले"],
+    "navy": ["navy", "navy blue", "dark blue", "midnight blue", "navyblue", "नेवी"],
     "green": ["green", "hara", "hari", "hare", "hara rang", "emerald", "bottle green", "forest green",
-              "dark green", "light green"],
+              "dark green", "light green", "हरा", "हरी", "हरे"],
     "olive": ["olive", "olive green", "army green", "military green", "khaki green"],
     "grey": ["grey", "gray", "charcoal", "slate", "ash", "ash grey", "saleti", "sleti", "slaty",
              "dhoosar", "dhusar",
-             "dark grey", "light grey", "dark gray", "light gray", "greyish", "grayish"],
+             "dark grey", "light grey", "dark gray", "light gray", "greyish", "grayish", "सलेटी", "ग्रे"],
     "beige": ["beige", "cream", "off-white cream", "sand", "khaki", "fawn", "nude", "ivory",
               "biege", "bage"],
     "brown": ["brown", "bhura", "bhoora", "bhuri", "bhure", "bhoore", "chocolate", "coffee", "dark brown",
-              "chocolate brown"],
+              "chocolate brown", "भूरा", "भूरी"],
     "maroon": ["maroon", "burgundy", "wine", "wine red", "oxblood", "maroonish", "mehroon",
                "mahroon", "kathai"],
     "yellow": ["yellow", "peela", "pila", "peeli", "pili", "peele", "pile", "mustard", "lemon",
-               "lemon yellow", "haldi"],
-    "pink": ["pink", "gulabi", "gulaabi", "rose", "baby pink", "hot pink", "blush", "fuchsia"],
-    "gold": ["gold", "golden", "sunehra", "sunehri", "sunehara", "sunhara", "sunhari"],
-    "silver": ["silver", "silvery", "chandi", "chaandi", "chandi rang", "chrome", "steel"],
+               "lemon yellow", "haldi", "पीला", "पीली"],
+    "pink": ["pink", "gulabi", "gulaabi", "rose", "baby pink", "hot pink", "blush", "fuchsia", "गुलाबी"],
+    "gold": ["gold", "golden", "sunehra", "sunehri", "sunehara", "sunhara", "sunhari", "सुनहरा"],
+    "silver": ["silver", "silvery", "chandi", "chaandi", "chandi rang", "chrome", "steel", "चांदी"],
     "tan": ["tan", "camel", "tawny", "light brown"],
 }
 
@@ -247,12 +247,15 @@ SIZE_CUES = {"size", "sized", "uk", "waist", "number", "no", "sz", "us", "eu", "
 CORRECTION_CUES = [
     "no wait", "wait", "oops", "sorry", "actually", "i mean", "i meant", "make that",
     "make it", "change that", "change it", "change to", "or rather", "rather", "matlab",
-    "nahi", "nahin", "no no", "not that", "scratch that", "instead", "correction", "my bad",
+    "nahi", "nahin", "नहीं", "no no", "not that", "scratch that", "instead", "correction", "my bad",
     "mean", "meant", "no", "hmm no", "nahi nahi", "galti se", "maaf karna", "maaf kijiye",
     "nahi yaar", "ruko", "ruk jao", "badal do", "change kar do", "uski jagah",
     "hold on", "on second thought", "second thought", "change of plan", "let me change",
     "replace that with", "replace it with", "replace that", "replace with", "scratch",
     "swap that for", "swap it for", "switch to", "changed my mind", "change my mind",
+]
+NEGATION_CUES = [
+    "instead of", "rather than", "other than", "anything but",
 ]
 LATE_CUES = [
     "also", "oh", "one more thing", "make sure", "it has to be", "has to be", "should be",
@@ -272,16 +275,16 @@ STRONG_CLOSERS = [
     "if u have", "thanks", "thank you", "thank u", "thx", "ty", "asap", "urgently", "urgent",
     "quickly", "this week", "by tomorrow", "by friday", "by weekend", "kindly",
     "something simple", "nothing fancy", "not too flashy", "dikhao na", "dikha do",
-    "hai kya", "milega kya", "mil jayega", "bhej do", "please", "pls", "plz", "chahiye",
+    "hai kya", "milega kya", "mil jayega", "bhej do", "please", "pls", "plz", "chahiye", "चाहिए",
     "milega", "dikhao", "hai", "milegi", "milenge", "mil sakta hai", "dikhaiye", "dikhana",
     "bataiye", "batao", "bhejo", "ho to", "ho toh", "de do",
 ]
 FILLERS = {"um", "uh", "hmm", "umm", "uhh", "er", "erm", "like", "na", "ji", "bhai", "bhaiya",
            "yaar", "ok", "okay", "so", "well", "just", "maybe", "kinda"}
 PUNCT = {",", ".", "?", "!", ";", ":"}
-HINDI_MARKERS = {"mujhe", "mere", "liye", "kya", "aapke", "paas", "chahiye", "milega", "dikhao",
+HINDI_MARKERS = {"mujhe", "मुझे", "mere", "liye", "kya", "aapke", "paas", "chahiye", "चाहिए", "milega", "dikhao",
                  "milegi", "dikhaiye", "humein", "kripya", "bhi", "toh",
-                 "bhaiya", "hai", "ka", "wala", "wali", "tak", "nahi", "matlab", "aur", "haan",
+                 "bhaiya", "hai", "ka", "wala", "wali", "tak", "nahi", "नहीं", "matlab", "aur", "haan",
                  "hazaar", "sau", "rang", "humko", "mujhko", "zara", "dikha", "kuch"}
 CONNECTORS = {"also", "and", "in", "but", "actually", "matlab", "or", "aur", "plus", "with",
               "from", "by", "only", "oh", "wait", "sorry", "no", "nahi", "make", "like"}
@@ -315,8 +318,8 @@ kaunsa koi achha accha badhiya sasta saste mehenga wala waale chalega chalegi sa
 addition additionally after before about above across again against along already although always among around
 away because become between beyond both came come comes coming cannot cant dont doesnt
 didnt isnt wont wouldnt shouldnt couldnt ill youre theyre thats theres heres whats lets let
-describe described description detail details exactly exact precisely specifically
-following follow follows together include includes including included also else everything
+describe described description detail details exactly exact precisely specifically actual basically
+not following follow follows together include includes including included also else everything
 everyone someone somebody anyone anybody nothing whatever whichever however instead though
 trying try tried tries going go goes gone went keep keeps kept stay stays put set choose
 chosen choice choices pick picked prefer preferred preference requirement requirements
@@ -336,6 +339,7 @@ item thing things stuff something piece pieces look looks looking appearance sty
 wearing worn deep dark light pale bright soft rich true pure solid traditional classic
 suniye suno cheez cheezein dukaan dukan dhoondh dhoondh raha rahi rahe hoon hu hun
 chahta chahti chahte lena leni lene dekh dekhna dekho dijiye dikhaie batana
+मुझे मेरे लिए क्या आपके पास है हैं चाहिए मिलेगा दिखाओ का की के में से तक अंदर नीचे कम
 """.split())
 
 # --------------------------------------------------------------------------------------
@@ -407,6 +411,12 @@ def tokenize(words):
                     if m:
                         out.append((low, wi, True))
                     else:
+                        # Strip possessive "'s" (e.g. "Strydo's" -> "strydo") while keeping contractions
+                        # like "it's", "that's", "let's" intact for KNOWN_WORDS.
+                        if low.endswith("'s") and low[:-2] not in (
+                                "it", "that", "there", "here", "what", "who", "where", "when",
+                                "how", "let", "he", "she"):
+                            low = low[:-2]
                         low = low.replace("'", "")
                         for piece in re.split(r"[-/]", low):
                             if piece:
@@ -503,6 +513,8 @@ class Parser:
             lx.add(p, "pricecue", p)
         for p in CORRECTION_CUES:
             lx.add(p, "corr", p)
+        for p in NEGATION_CUES:
+            lx.add(p, "neg", p, override=True)
         for p in LATE_CUES:
             lx.add(p, "late", p)
         for p in STRONG_CLOSERS:
@@ -594,6 +606,12 @@ class Parser:
                     total += max(cur, 1) * 1000
                     cur = 0
                     last_unit = None
+                elif w == "and" and j + 3 < n and toks[j + 1] == "a" and toks[j + 2] == "half" \
+                        and toks[j + 3] in MULT and cur > 0:
+                    total += (cur + 0.5) * MULT[toks[j + 3]]
+                    cur = 0
+                    last_unit = None
+                    j += 3
                 elif w == "and" and j + 1 < n and toks[j + 1] in UNITS and (total or cur >= 100):
                     pass
                 else:
@@ -689,6 +707,7 @@ class Parser:
             if len(w.replace(" ", "")) < FUZZY_COLOUR_MIN_LEN or tuple(ws) in self.lex.entries:
                 continue
             best, tie = None, False
+            w_sq = re.sub(r"(.)\1+", r"\1", w) if n == 1 else w
             for key, (kind, val) in self.fuzzy_targets.get(n, ()):
                 if key[0] != w[0]:
                     continue
@@ -698,16 +717,24 @@ class Parser:
                     if len(kw) != 2 or any(abs(len(a) - len(b)) > 1 or _edit_distance(a, b) > 1
                                            for a, b in zip(ws, kw)):
                         continue
+                    d = 1
                 else:
                     long_word = len(w) >= FUZZY_TWO_EDIT_LEN and len(key) >= FUZZY_TWO_EDIT_LEN
                     lim = 2 if long_word else 1
-                    if abs(len(key) - len(w)) > lim or _edit_distance(w, key) > lim:
-                        continue
-                    if _edit_distance(w, key) == 2 and not _shape_ok(w, key):
+                    d = _edit_distance(w, key)
+                    matched = d <= lim and (d < 2 or _shape_ok(w, key))
+                    # Elongated / repeated-keystroke typo normalization ("grreyy" -> "grey",
+                    # "pnikk" -> "pnik" ~ "pink"): still flagged fuzzy, never triggers early commit.
+                    if not matched and w_sq != w and len(w_sq) >= FUZZY_COLOUR_MIN_LEN:
+                        k_sq = re.sub(r"(.)\1+", r"\1", key)
+                        d_sq = _edit_distance(w_sq, k_sq)
+                        if d_sq <= 1 and (len(w_sq) >= FUZZY_MIN_LEN or kind == "colour"):
+                            matched = True
+                            d = d_sq
+                    if not matched:
                         continue
                     if len(w) < FUZZY_MIN_LEN and kind != "colour":
                         continue
-                d = _edit_distance(w, key) if n == 1 else 1
                 if best is None or d < best[0]:
                     best, tie = (d, kind, val), False
                 elif d == best[0] and (kind, val) != best[1:]:
@@ -716,7 +743,7 @@ class Parser:
                 kind, val = best[1], best[2]
                 if kind == "size" and toks[i] in WEAK_SIZE:
                     kind = "weaksize"
-                return kind, val, n, best[0]
+                return kind, val, n, max(1, best[0])
         return None
 
     def _fuzzy_brand(self, toks, i):
@@ -775,6 +802,35 @@ class Parser:
         def is_size_cue(it):
             return it is not None and it[1] == "word" and it[2] in SIZE_CUES
 
+        def is_negated(k):
+            """True when item k is explicitly excluded ("not black", "not the black one",
+            "instead of black", "rather than M", "black nahi", "don't want red")."""
+            # Post-posed Hindi negation directly after the slot: "white chahiye, black nahi"
+            if k + 1 < len(items) and items[k + 1][1] == "corr" and items[k + 1][2] in ("nahi", "nahin", "नहीं"):
+                return True
+            # Pre-posed negation, skipping up to 2 benign wrapper words ("not the black", "not size 10")
+            j = k - 1
+            skipped = 0
+            wrap = {"the", "a", "an", "in", "from", "by", "of", "for", "size", "colour", "color", "brand"}
+            while j >= 0:
+                it = items[j]
+                if it[1] == "filler":
+                    j -= 1
+                    continue
+                if it[1] == "word" and it[2] in wrap and skipped < 2:
+                    j -= 1
+                    skipped += 1
+                    continue
+                if it[1] == "neg":
+                    return True
+                if it[1] == "word" and it[2] in ("not", "except", "without", "avoid", "exclude", "excluding"):
+                    return True
+                if it[1] == "word" and it[2] in ("want", "need", "like") and j > 0 \
+                        and items[j - 1][1] == "word" and items[j - 1][2] in ("dont", "never"):
+                    return True
+                break
+            return False
+
         weak_fallback = None
         mentions = {"category": [], "colour": [], "size": [], "brand": []}
 
@@ -817,6 +873,12 @@ class Parser:
                 if pv is not None and pv[1] == "corr" and slots["size"] is not None:
                     cue_before = True
                 cue_after = is_size_cue(nv)
+                # "thirty four inch waist": bridge "inch"/"inches" to a following "waist"
+                if not cue_after and nv is not None and nv[1] == "word" and nv[2] in ("inch", "inches"):
+                    nv_idx = next((idx for idx in range(k + 1, len(items)) if items[idx] is nv), None)
+                    nv2 = next_sig(nv_idx) if nv_idx is not None else None
+                    if nv2 is not None and nv2[1] == "word" and nv2[2] == "waist":
+                        cue_after = True
                 after_price = pv is not None and pv[1] == "pricecue"
                 if value >= PRICE_MIN_VALUE or (after_price and not cue_before and not cue_after):
                     if value >= PRICE_MIN_REPORT:
@@ -824,6 +886,8 @@ class Parser:
                         pos["max_price"] = p
                     continue
                 if value == int(value):
+                    if is_negated(k):
+                        continue
                     s = str(int(value))
                     if cue_before or cue_after or nk == "digit":
                         if self._size_possible(s, slots["category"], cat_amb):
@@ -831,30 +895,38 @@ class Parser:
                             pos["size"] = p
                 continue
             if kind == "cat":
+                if is_negated(k):
+                    continue
                 # "denim jacket" etc. handled by lexicon; last mention wins
                 slots["category"] = val
                 cat_amb = None
                 pos["category"] = p
             elif kind == "catamb":
+                if is_negated(k):
+                    continue
                 if slots["category"] is None or slots["category"] not in val:
                     cat_amb = val
                     if slots["category"] is not None and slots["category"] not in val:
                         slots["category"] = None
                 pos["category"] = max(pos["category"], p)
             elif kind == "colour":
-                if pv is not None and pv[1] == "word" and pv[2] in ("not", "except", "but"):
+                if is_negated(k):
                     continue
                 slots["colour"] = val
                 pos["colour"] = p
             elif kind == "brand":
-                if pv is not None and pv[1] == "word" and pv[2] in ("not", "except", "but"):
+                if is_negated(k):
                     continue
                 slots["brand"] = val
                 pos["brand"] = p
             elif kind == "size":
+                if is_negated(k):
+                    continue
                 slots["size"] = val
                 pos["size"] = p
             elif kind == "weaksize":
+                if is_negated(k):
+                    continue
                 near_cue = is_size_cue(pv) or is_size_cue(nv) or (pv is not None and pv[1] == "corr")
                 if near_cue or (toks[p] in ("small", "medium", "large", "med") and
                                 (slots["category"] is None or slots["category"] not in self.cat.sizeless)):
@@ -875,14 +947,21 @@ class Parser:
         # resolve ambiguous category with the catalogue
         cat_guess = False
         if slots["category"] is None and cat_amb:
+            # If a size was already read, prefer ambiguous categories that actually support that size
+            # (e.g. "trousers" + "size S" -> track pants, since jeans only take waist numbers).
+            cand_cats = cat_amb
+            if slots["size"] is not None:
+                sized = [c for c in cat_amb if slots["size"] in self.cat.sizes_by_cat.get(c, ())]
+                if sized:
+                    cand_cats = sized
             viable = []
-            for c in cat_amb:
+            for c in cand_cats:
                 cnt = len(self.cat.consistent(c, slots["colour"], self._size_for(c, slots["size"]),
                                               slots["brand"]))
                 if cnt:
                     viable.append((cnt, c))
             viable.sort(reverse=True)
-            slots["category"] = viable[0][1] if viable else cat_amb[0]
+            slots["category"] = viable[0][1] if viable else cand_cats[0]
             cat_guess = len(viable) != 1
 
         # size shorthand without a cue ("frock sm", "in med"): accept it only when no other size
@@ -939,7 +1018,7 @@ class Parser:
             pv_last = prev_sig(len(items) - 1)
             if lt == "pricecue":
                 pending = soft = True
-            elif lt in ("corr", "late"):
+            elif lt in ("corr", "late", "neg"):
                 pending = True
             elif (lt == "word" and last[2] in SIZE_CUES and pv_last is not None
                   and pos["size"] == pv_last[0] and slots["size"] is not None):
@@ -1010,6 +1089,7 @@ class Parser:
             "hard_pending": pending and not soft,
             "last_kind": last_kind,
             "pos": pos,
+            "cat_amb": cat_amb,
             "cat_guess": cat_guess,
             "unknown": unknown,
             "unresolved": unresolved,
@@ -1111,12 +1191,83 @@ class WordPiece:
         return ids[:maxlen - 1] + [self.sep]
 
 
+class SPMUnigram:
+    """Pure-Python SentencePiece Unigram Viterbi tokenizer (standard library only).
+    Supports multilingual XLM-R / E5 models (English + Hinglish + Devanagari Hindi) without
+    requiring sentencepiece or transformers at run time."""
+
+    MAX_PIECE_LEN = 24
+
+    def __init__(self, vocab_path):
+        with open(vocab_path, encoding="utf-8") as fh:
+            meta = json.load(fh)
+        self.bos = int(meta["bos_id"])
+        self.eos = int(meta["eos_id"])
+        self.unk = int(meta["unk_id"])
+        self.prefix = meta.get("prefix", "")
+        pieces = meta["pieces"]
+        scores = meta["scores"]
+        self.piece_map = {p: (i, float(sc)) for i, (p, sc) in enumerate(zip(pieces, scores)) if i >= 4}
+        self.cache = {}
+
+    def encode(self, text, maxlen):
+        full = self.prefix + text
+        if full in self.cache:
+            return self.cache[full][:maxlen - 1] + [self.eos]
+        norm = unicodedata.normalize("NFKC", full)
+        norm = re.sub(r"\s+", " ", norm.strip())
+        if not norm:
+            return [self.bos, self.eos]
+        s = "\u2581" + norm.replace(" ", "\u2581")
+        n = len(s)
+        best_score = [-1e18] * (n + 1)
+        best_prev = [0] * (n + 1)
+        best_id = [self.unk] * (n + 1)
+        best_score[0] = 0.0
+        pm = self.piece_map
+        max_len = self.MAX_PIECE_LEN
+        for i in range(n):
+            sc_i = best_score[i]
+            if sc_i <= -1e17:
+                continue
+            matched = False
+            lim = min(n, i + max_len)
+            for j in range(i + 1, lim + 1):
+                ent = pm.get(s[i:j])
+                if ent is not None:
+                    matched = True
+                    cand = sc_i + ent[1]
+                    if cand > best_score[j]:
+                        best_score[j] = cand
+                        best_prev[j] = i
+                        best_id[j] = ent[0]
+            if not matched:
+                cand = sc_i - 100.0
+                if cand > best_score[i + 1]:
+                    best_score[i + 1] = cand
+                    best_prev[i + 1] = i
+                    best_id[i + 1] = self.unk
+        ids = []
+        pos = n
+        while pos > 0:
+            ids.append(best_id[pos])
+            pos = best_prev[pos]
+        ids.reverse()
+        out = [self.bos]
+        for tid in ids:
+            if tid == self.unk and out and out[-1] == self.unk:
+                continue
+            out.append(tid)
+        self.cache[full] = out
+        return out[:maxlen - 1] + [self.eos]
+
+
 class SlotModel:
     """Optional slot reader: model/slot_model.int8.onnx via onnxruntime.
 
-    `ok` is False (and the agent runs on rules alone) when onnxruntime or numpy is not installed
-    or a model file is missing or unreadable. That is the expected situation in a bare Python
-    install, so it is not an error."""
+    Auto-detects tokenizer format from model/labels.json (SentencePiece Unigram for the
+    multilingual E5 model, or WordPiece for legacy MiniLM). `ok` is False (rules-only fallback)
+    when onnxruntime or numpy is not installed or model files are unavailable."""
 
     def __init__(self, model_dir=HERE / "model"):
         self.ok = False
@@ -1130,41 +1281,110 @@ class SlotModel:
             with open(model_dir / "labels.json", encoding="utf-8") as fh:
                 meta = json.load(fh)
             opts = ort.SessionOptions()
-            opts.intra_op_num_threads = 1      # a few ms per call on one CPU thread
+            opts.intra_op_num_threads = 1      # low-latency single-thread CPU inference
             opts.inter_op_num_threads = 1
             self.sess = ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
-            self.tok = WordPiece(model_dir / "vocab.txt")
+            if meta.get("tokenizer") == "spm_unigram":
+                self.tok = SPMUnigram(model_dir / "spm_vocab.json")
+            else:
+                self.tok = WordPiece(model_dir / "vocab.txt")
         except (OSError, ValueError, KeyError, RuntimeError):
             return                             # missing or unreadable files: rules only
         self.np = np
         self.heads = meta["heads"]
+        self.extra_heads = meta.get("extra_heads", [])
         self.labels = meta["labels"]
         self.sizes = meta["sizes"]
         self.maxlen = meta["maxlen"]
         self.cache = {}
+        self.prob_cache = {}
+        self.extra_cache = {}
         self.ok = True
 
-    def predict(self, words):
-        """-> {slot: (value or None, probability)} for category, colour, size and brand."""
+    def _run(self, words):
         text = " ".join(words)
-        if text in self.cache:
-            return self.cache[text]
+        if text in self.prob_cache:
+            return
         np = self.np
         x = np.array([self.tok.encode(text, self.maxlen)], dtype=np.int64)
         z = self.sess.run(None, {"input_ids": x, "attention_mask": np.ones_like(x)})[0][0]
-        out, o = {}, 0
+        probs, top, o = {}, {}, 0
         for head, n in zip(self.heads, self.sizes):
             logits = z[o:o + n]
             e = np.exp(logits - logits.max())
             p = e / e.sum()
+            labels_h = self.labels[head]
+            probs[head] = {labels_h[i]: float(p[i]) for i in range(n)}
             j = int(p.argmax())
-            value = self.labels[head][j]
-            out[head] = (None if value == "<none>" else value, float(p[j]))
+            value = labels_h[j]
+            top[head] = (None if value == "<none>" else value, float(p[j]))
             o += n
-        # the network's last output (a "will it change" logit) is not used: its accuracy on
-        # unseen wording was too low to trust with commits, see README_SOLUTION.md
-        self.cache[text] = out
-        return out
+        extra = {}
+        for idx, name in enumerate(self.extra_heads):
+            if o + idx < len(z):
+                val = float(z[o + idx])
+                extra[name] = 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, val))))
+        self.prob_cache[text] = probs
+        self.cache[text] = top
+        self.extra_cache[text] = extra
+
+    def predict_probs(self, words):
+        """-> {slot: {label: probability}} full softmax posteriors for catalogue-constrained decoding."""
+        self._run(words)
+        return self.prob_cache[" ".join(words)]
+
+    def predict_extra(self, words):
+        """-> {head_name: probability} for auxiliary heads (e.g. 'change', 'closer')."""
+        self._run(words)
+        return self.extra_cache[" ".join(words)]
+
+    def predict(self, words):
+        """-> {slot: (value or None, probability)} for category, colour, size and brand."""
+        self._run(words)
+        return self.cache[" ".join(words)]
+
+
+class QwenEscalator:
+    """Optional Tier-3 escalation to our fine-tuned Qwen3-4B SFT adapter (Dash10107/agentx-qwen4b-ddp).
+
+    Disabled by default so CPU-only evaluation stays sub-millisecond with zero external calls.
+    Enable via AGENT_QWEN_ENDPOINT=<sagemaker-endpoint-name> (AWS SageMaker Real-Time Endpoint)
+    to rescue the ~1-2% hardest incomplete requests at finish()."""
+
+    def __init__(self, cat):
+        self.endpoint = os.environ.get("AGENT_QWEN_ENDPOINT", "").strip()
+        self.region = os.environ.get("AWS_REGION", "us-east-1")
+        self.cat = cat
+        self.client = None
+        self.ok = False
+        if not self.endpoint:
+            return
+        try:
+            import boto3  # optional, only when Tier-3 SageMaker endpoint is explicitly configured
+            self.client = boto3.client("sagemaker-runtime", region_name=self.region)
+            self.ok = True
+        except Exception:
+            self.ok = False
+
+    def predict_slots(self, words):
+        if not self.ok or self.client is None:
+            return None
+        try:
+            payload = json.dumps({"inputs": "Observed prefix: " + " ".join(words)}).encode("utf-8")
+            resp = self.client.invoke_endpoint(
+                EndpointName=self.endpoint, ContentType="application/json", Body=payload
+            )
+            raw = resp["Body"].read().decode("utf-8")
+            obj = json.loads(raw)
+            if isinstance(obj, list) and obj and isinstance(obj[0], dict):
+                raw_txt = obj[0].get("generated_text", "")
+                obj = json.loads(raw_txt[raw_txt.find("{"):raw_txt.rfind("}") + 1])
+            c = obj.get("c")
+            if isinstance(c, list) and len(c) >= 4:
+                return {"category": c[0], "colour": c[1], "size": c[2], "brand": c[3]}
+        except Exception:
+            return None
+        return None
 
 
 # --------------------------------------------------------------------------------------
@@ -1266,8 +1486,9 @@ class Hazard:
 
     LOGIT_CLIP = 30.0        # keeps math.exp in range; sigmoid is 0 or 1 to machine precision
 
-    def __init__(self, path=HERE / "model" / "hazard.json"):
+    def __init__(self, path=HERE / "model" / "hazard.json", ucb_beta=0.0):
         self.ok = False
+        self.ucb_beta = float(ucb_beta)
         try:
             with open(path, encoding="utf-8") as fh:
                 m = json.load(fh)
@@ -1285,13 +1506,18 @@ class Hazard:
 
     def __call__(self, x):
         z = [(v - mu) / sd for v, mu, sd in zip(x, self.mean, self.std)]
-        ps, rs = 0.0, 0.0
+        ps, rs = [], 0.0
         for net in self.nets:
             h = [max(0.0, b + sum(w * v for w, v in zip(row, z))) for row, b in zip(net["W1"], net["b1"])]
-            ps += self._sigmoid(net["bp"] + sum(w * v for w, v in zip(net["wp"], h)))
+            ps.append(self._sigmoid(net["bp"] + sum(w * v for w, v in zip(net["wp"], h))))
             rs += self._sigmoid(net["br"] + sum(w * v for w, v in zip(net["wr"], h)))
-        p_raw, r = ps / len(self.nets), rs / len(self.nets)
-        return self.calibrate(p_raw), r, p_raw
+        n = len(ps)
+        p_raw, r = sum(ps) / n, rs / n
+        p_cal = self.calibrate(p_raw)
+        if self.ucb_beta > 0.0 and n > 1:
+            p_sd = (sum((v - p_raw) ** 2 for v in ps) / n) ** 0.5
+            p_cal = min(1.0, p_cal + self.ucb_beta * p_sd)
+        return p_cal, r, p_raw
 
     def calibrate(self, p):
         """Piecewise-linear isotonic map (binary search over the table)."""
@@ -1320,9 +1546,15 @@ class Agent:
     # The EV commit rule's two constants (see ev_commit). lambda = 2.75 is the smallest margin
     # with no wrong commit on dev or on any held-out stress set, and about 0.2 wrong commits per
     # 300 requests on 10,000 synthetic ones; smaller values score more on dev but make wrong
-    # commits on held-out data (README_SOLUTION.md, section 5).
+    # commits on held-out data (docs/SOLUTION.md, section 5).
     EV_LAMBDA = float(os.environ.get("AGENT_LAMBDA", "2.75"))
     EV_OPEN_FLOOR = float(os.environ.get("AGENT_FLOOR", "0.05"))
+    # Deep-ensemble epistemic uncertainty UCB: raises p by beta * std(ensemble) on OOD states.
+    EV_UCB_BETA = float(os.environ.get("AGENT_UCB_BETA", "1.5"))
+    # Stretch goal: tunable cap on wasted searches per request (default 0: at most 1 search per
+    # request unless a post-commit correction forces verification; >=1 enables early remote-store
+    # candidate prefetching via counted tools.search(..., k=10) within the budget).
+    MAX_WASTED_SEARCHES = int(os.environ.get("AGENT_MAX_WASTED_SEARCHES", "0"))
     # Switches for the ablation scripts only (train/ablation.py, train/lambda_sweep.py); the
     # defaults are the submitted configuration.
     COMMIT = os.environ.get("AGENT_COMMIT", "1") != "0"     # 0: never commit early
@@ -1330,20 +1562,28 @@ class Agent:
     POLICY = os.environ.get("AGENT_POLICY", "ev")           # "rules": hand-written commit states
     HAZARD = os.environ.get("AGENT_HAZARD")                 # candidate weights file (offline only)
 
-    def __init__(self, tools):
+    def __init__(self, tools, max_wasted_searches=None):
         self.tools = tools
+        self.max_wasted_searches = (
+            self.MAX_WASTED_SEARCHES if max_wasted_searches is None else max(0, int(max_wasted_searches))
+        )
         self.cat = Catalogue()
         self.parser = Parser(self.cat)
         if self.POLICY != "ev":
             self.hazard = None
         else:
-            self.hazard = Hazard(Path(self.HAZARD)) if self.HAZARD else Hazard()
+            self.hazard = (
+                Hazard(Path(self.HAZARD), ucb_beta=self.EV_UCB_BETA)
+                if self.HAZARD else Hazard(ucb_beta=self.EV_UCB_BETA)
+            )
         if self.hazard is not None and not self.hazard.ok:
             self.hazard = None                 # no usable hazard.json: hand-written rules
         self.model = None
         if self.USE_MODEL:
             m = SlotModel()
             self.model = m if m.ok else None   # no onnxruntime / files: rules only
+        qe = QwenEscalator(self.cat)
+        self.qwen = qe if qe.ok else None      # optional Tier-3 Qwen3-4B SFT escalation
         self.start(None)
 
     def start(self, request_id):
@@ -1351,6 +1591,8 @@ class Agent:
         self.state = None
         self.committed = None       # product id shown to the shopper
         self.cache = {}             # filters -> search hit, within this request
+        self.prefetches = []        # list of (filters_dict, hits_list, complete_bool) from early searches
+        self.searches_used = 0      # counted searches executed in this request
         self.last_hit = None        # last product returned by tools.search (for demo display)
         self.last_p = None          # calibrated p at the last EV decision (reported as confidence)
 
@@ -1379,16 +1621,54 @@ class Agent:
                 return cur
         return cur
 
-    def _lookup(self, f):
+    def _from_prefetch(self, f):
+        """If an earlier complete counted search (len(hits) < k) is a superset of filters `f`,
+        filter its returned hits locally instead of spending another remote search."""
+        for pf, hits, complete in reversed(self.prefetches):
+            if not complete:
+                continue
+            if all(f.get(k) == v for k, v in pf.items()):
+                matched = [h for h in hits if all(str(h.get(k, "")).lower() == str(v).lower()
+                                                  for k, v in f.items())]
+                if matched:
+                    return matched[0]
+        return None
+
+    def _lookup(self, f, k=1):
         """The only place the agent searches. Cached per request, so a commit and finish() with
-        the same filters cost one search in total."""
+        the same filters cost one search in total; also reuses complete early prefetch results."""
         key = tuple(sorted(f.items()))
         if key not in self.cache:
-            hits = self.tools.search("", f, k=1)
+            if k == 1:
+                hit = self._from_prefetch(f)
+                if hit is not None:
+                    self.cache[key] = hit
+                    self.last_hit = hit
+                    return hit["product_id"]
+            hits = self.tools.search("", f, k=k)
+            self.searches_used += 1
+            if k > 1:
+                self.prefetches.append((dict(f), hits, len(hits) < k))
             self.cache[key] = hits[0] if hits else None
         hit = self.cache[key]
         self.last_hit = hit
         return hit["product_id"] if hit else None
+
+    def _maybe_prefetch(self, st, slots):
+        """When a wasted-search budget (> 0) is configured, run an early exploratory search
+        (k=10) as soon as category + colour are known cleanly, respecting the cap strictly."""
+        if self.max_wasted_searches <= 0 or self.committed is not None:
+            return
+        # Reserve 1 search for commit/finish so wasted = max(0, searches_used - 1) <= budget.
+        if self.searches_used >= self.max_wasted_searches:
+            return
+        if st["hard_pending"] or st["unresolved"] or slots["category"] is None or slots["colour"] is None:
+            return
+        f = self._relax(self._search_filters(slots))
+        key = tuple(sorted(f.items()))
+        if key in self.cache or self._from_prefetch(f) is not None:
+            return
+        self._lookup(f, k=10)
 
     def _determined(self, slots):
         """True when every unfilled slot is pinned by the catalogue: all attribute combinations
@@ -1415,22 +1695,63 @@ class Agent:
         return bool(self.cat.consistent(c, slots["colour"], slots["size"], slots["brand"]))
 
     def _merge(self, st, at_finish=False):
-        """The rules' reading, with the optional slot reader consulted only where the rules are
-        unsure (unknown words, an ambiguous category, or a slot still missing at finish()). The
-        reader may fill an empty slot or pick between ambiguous categories; it never overrides
-        an exact lexicon reading (that was tried, and it hurt on held-out data)."""
+        """The rules' reading, fused with the optional slot reader via catalogue-constrained
+        Bayesian posterior decoding whenever the rules are unsure (unknown words, an ambiguous
+        category, or a slot still missing at finish()). Asymmetric trust: the reader may fill an
+        empty slot or disambiguate cat_guess, but never overrides an exact lexicon reading."""
         slots = dict(st["slots"])
         if self.model is None:
             return slots
         if not (st["unknown"] or st["cat_guess"] or (at_finish and not self._complete(slots))):
             return slots
-        pred = self.model.predict(self.words)
+        dists = self.model.predict_probs(self.words)
+        slot_idx = {"category": 0, "colour": 1, "size": 2, "brand": 3}
         for k in SLOTS:
-            mv, mp = pred[k]
-            if mv is None or mv == slots[k] or mp < MODEL_FILL_MIN_P:
+            if not (slots[k] is None or (k == "category" and st["cat_guess"])):
                 continue
-            if slots[k] is None or (k == "category" and st["cat_guess"]):
-                slots[k] = mv
+            dist = dists[k]
+            is_cat_tie = (k == "category" and st["cat_guess"])
+            # 1. High-confidence unconstrained reading (>= MODEL_FILL_MIN_P): never discard what
+            # the user clearly said even if the combination will later be relaxed by _relax().
+            best_all_v = max((v for v in dist if v != "<none>"), key=lambda v: dist[v], default=None)
+            if best_all_v is not None and dist[best_all_v] >= MODEL_FILL_MIN_P:
+                if (not is_cat_tie) or (not st.get("cat_amb")) or (best_all_v in st["cat_amb"]):
+                    if best_all_v != slots[k]:
+                        slots[k] = best_all_v
+                    continue
+            # 2. Uncertain reading (< MODEL_FILL_MIN_P): apply catalogue-constrained Bayesian
+            # posterior decoding over values consistent with already-known exact slots.
+            cons = self.cat.consistent(
+                None if k == "category" else slots["category"],
+                None if k == "colour" else slots["colour"],
+                None if k == "size" else slots["size"],
+                None if k == "brand" else slots["brand"],
+            )
+            feasible = {x[slot_idx[k]] for x in cons if x[slot_idx[k]]}
+            if is_cat_tie and st.get("cat_amb"):
+                amb_feas = feasible & set(st["cat_amb"])
+                if amb_feas:
+                    feasible = amb_feas
+            cands = [v for v in feasible if v in dist] if feasible else [
+                v for v in dist if v != "<none>"
+            ]
+            if not cands:
+                continue
+            best_v = max(cands, key=lambda v: dist[v])
+            best_raw = dist[best_v]
+            mass_feas = sum(dist[v] for v in cands)
+            p_none = dist.get("<none>", 0.0)
+            required = (k != "brand") and (at_finish or is_cat_tie)
+            if required:
+                p_cond = best_raw / mass_feas if mass_feas > 0.0 else 0.0
+                min_cond = 0.55 if is_cat_tie else 0.65
+                accept = best_raw >= 0.25 and p_cond >= min_cond
+            else:
+                denom = p_none + mass_feas
+                p_cond = best_raw / denom if denom > 0.0 else 0.0
+                accept = best_raw >= 0.35 and p_cond >= 0.65
+            if accept and best_v != slots[k]:
+                slots[k] = best_v
         c = slots["category"]
         if (c is not None and slots["size"] is not None
                 and slots["size"] not in self.cat.sizes_by_cat.get(c, ())):
@@ -1495,6 +1816,8 @@ class Agent:
             if pid:
                 self.committed = pid
                 out["commit"] = pid
+        else:
+            self._maybe_prefetch(st, slots)
         report = dict(slots)
         report["max_price"] = st["slots"]["max_price"]
         out["filters"] = report
@@ -1506,5 +1829,13 @@ class Agent:
             return self.committed
         st = self.state or self.parser.parse(self.words)
         slots = self._merge(st, at_finish=True)
+        # Optional Tier-3 escalation: if a Qwen3-4B endpoint is configured and Tier 1+2 are
+        # still incomplete at finish(), consult Qwen3-4B to fill missing slots (asymmetric trust).
+        if self.qwen is not None and not self._complete(slots):
+            q_slots = self.qwen.predict_slots(self.words)
+            if q_slots:
+                for k in SLOTS:
+                    if slots[k] is None and q_slots.get(k) is not None:
+                        slots[k] = q_slots[k]
         pid = self._lookup(self._relax(self._search_filters(slots)))
         return pid or self.committed

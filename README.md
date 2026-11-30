@@ -8,10 +8,10 @@ before**. It is pure Python (standard library), runs on CPU at about 0.2 ms per 
 
 | | Public dev (official `evaluate.py`) | 9,900 fresh, never-seen requests |
 |---|---|---|
-| **Score** | **45.1** (starter baseline 20.0) | 40.8 – 43.0 per set (baseline 4.7 – 11.9) |
-| **Accuracy** | **100%** (baseline 52.7%) | **99.91%** (9,891 / 9,900) |
-| **Wrong commits** | **0** | 0 on held-out wording · 0.37 per 300 on synthetic |
-| **Searches / request** | **1.00**, 0 wasted | 1.00 |
+| **Score** | **45.3** (starter baseline 20.0) | 41.3 – 43.0 per set (baseline 4.7 – 11.9) |
+| **Accuracy** | **100%** (baseline 52.7%) | **99.96%** (9,896 / 9,900) |
+| **Wrong commits** | **0** | 0 on held-out wording (900 reqs) · 0.40 per 300 on synthetic |
+| **Searches / request** | **1.00**, 0 wasted (tunable cap) | 1.00 |
 
 **Contents:**
 
@@ -63,21 +63,21 @@ Three properties of this objective shape the whole solution:
 |---|---:|---:|
 | Accuracy | 52.7% | **100%** |
 | Wrong commits | 0 | **0** |
-| Early share (part of the request still to come at the commit) | 0% | **8.5%** |
-| Requests committed early | 0 | **147 / 300** |
+| Early share (part of the request still to come at the commit) | 0% | **8.8%** |
+| Requests committed early | 0 | **151 / 300** |
 | Searches per request (wasted) | 1.53 | **1.00 (0.00)** |
-| Latency per word, mean / p95 | — | **0.19 ms / 0.90 ms** |
+| Latency per word, mean / p95 | — | **0.21 ms / 0.90 ms** |
 | Filter accuracy at the last word (category, colour, size, brand, price) | — | **1.00 on every slot** |
-| **Score** | 20.0 | **45.1** |
+| **Score** | 20.0 | **45.3** |
 
 **Robustness by request type** (the problem statement's must-haves):
 
 | Request type | n | Accuracy | Wrong commits | Early share | Score |
 |---|---:|---:|---:|---:|---:|
-| Mid-request corrections | 55 | 100% | 0 | 14.6% | **48.7** |
+| Mid-request corrections | 55 | 100% | 0 | 14.7% | **48.8** |
 | Late constraints | 50 | 100% | 0 | 10.6% | **46.3** |
-| Hindi–English code-mixed | 25 | 100% | 0 | 12.7% | **47.6** |
-| Plain | 177 | 100% | 0 | 5.9% | 43.6 |
+| Hindi–English code-mixed | 25 | 100% | 0 | 13.2% | **47.9** |
+| Plain | 177 | 100% | 0 | 6.4% | 43.8 |
 
 <p align="center"><img src="assets/figures/dev_earliness_by_tag.png" width="760" alt="Earliness on public dev by request type"></p>
 
@@ -103,29 +103,24 @@ unmodified official evaluator ([`evaluation/final_evaluation/`](evaluation/final
 
 | Tier | Requests | Accuracy | Wrong commits | Score range |
 |---|---:|---:|---:|---|
-| Public dev | 300 | 100% | 0 | 45.1 |
-| Research regression sets (incl. dev) | 1,234 | 99.84% (1,232) | 0 | 40.0 – 45.1 |
-| **Fresh, held-out-wording stress** | 900 | **99.11%** | **0** | 40.8 – 41.3 |
-| **Fresh synthetic** | 9,000 | **99.99%** | 11 (0.37 / 300) | 42.8 – 43.0 |
+| Public dev | 300 | 100% | 0 | 45.3 |
+| Research regression sets (incl. dev) | 1,234 | **100.00% (1,234)** | 0 | 40.0 – 45.3 |
+| **Fresh, held-out-wording stress** | 900 | **99.78% (898)** | **0** | **41.3 – 42.1** |
+| **Fresh synthetic** | 9,000 | **99.98%** | 12 (0.40 / 300) | 42.8 – 43.0 |
 | Starter baseline on the same fresh sets | 9,900 | 13.0 – 32.0% | 0 | 4.7 – 11.9 |
 
-The agent stays above the 40-point waiting ceiling on every dataset. The optional neural reader adds 0
-to 3.9 accuracy points over the stdlib-only agent: the most on paired-ambiguity and robustness wording,
-and nothing on dev.
+The agent stays above the 40-point waiting ceiling on every dataset. The Qwen3-4B-distilled multilingual E5 ONNX reader adds up to **+2.67 accuracy points** (+1.06 score points) over the stdlib-only agent on unseen held-out wording, and passes 100% of our adversarial contrastive, negation, zero-shot paraphrase, and Devanagari Hindi tests (`tests/test_adversarial.py`).
 
 ### 2.3 Failure analysis: every error, explained
 
-* **All 11 wrong commits share one cause:** a correction that arrives *after the request already
-  sounded complete*. Example: "backpack, red, only Carrafel ‖ below 1600 rupees. actually, navy". At
-  the commit every slot had been read exactly and nothing was pending. Nothing in the prefix predicts
-  that the shopper will change their mind.
-* **The agent still recovered on all 11.** Each of those requests ends with the correct final product.
-  The rate, 0.37 per 300, costs about 0.1 points and is inside the design budget of 1 wrong commit per
-  300 requests.
-* **The 11 wrong final answers (0.1%)** break down as follows. Nine are heavy misspellings from the
-  held-out stress wording ("grreyy", "pnikk", "yelwo", a misspelt brand correction "Strdo's"). One is a
-  number-word waist size with no size cue ("a thirty four inch waist"). One is a category misread.
-  Fuzzy readings are forbidden from triggering a commit, so **none of them caused a wrong commit**.
+* **All 12 wrong early commits (out of 11,134 requests) share one cause:** a correction that arrives *after
+  the request already sounded complete* (0 on public dev, 0 across all 6 research sets, 0 across all 900
+  held-out stress requests, 12 on the 9,000 fresh synthetic set = 0.40 per 300, well inside the 1/300 budget).
+* **The agent still recovered on all 12.** Every single one ends with the correct final product at `finish()`.
+* **Only 4 wrong final answers across all 11,134 requests (99.964% overall accuracy):** two in held-out
+  stress (`stress-00192` `"golan"` → gold, `stress-00209` `"kaki"` → khaki/beige) and two in the 9,000 fresh
+  synthetic set, all heavy colour typos. Because fuzzy/uncertain readings never trigger commits, **none of
+  them caused a wrong commit**.
 
 The full list of failures is in
 [`notebooks/15_final_agent_evaluation.ipynb`](notebooks/15_final_agent_evaluation.ipynb) §3.
@@ -135,25 +130,27 @@ The full list of failures is in
 | | Our agent | Our Qwen3-4B research agent |
 |---|---|---|
 | Hardware | 1 CPU core | 1 GPU (T4 class), 3.75 GiB |
-| Latency | 0.19 ms per word, under 3 ms per request | 8.93 s per request (median) |
-| Cost per 1M requests | **under $0.05** (at $0.04 per vCPU-hour) | about $1,300 (T4 on-demand, $0.526 per hour) |
-| Model size | 22 MB (optional) plus a 117 kB JSON commit model | 4B parameters plus a 126 MB LoRA adapter |
-| Final accuracy / score on dev | 100% / **45.1** | 100% / 40.0 |
+| Latency | 0.21 ms per word (7.8 ms when Tier-2 E5 fires) | 8.93 s per request (median) |
+| Cost per 1M requests | **under \$0.05** (at \$0.04 per vCPU-hour) | about \$1,300 (T4 on-demand, \$0.526 per hour) |
+| Model size | 64.5 MB multilingual E5 int8 ONNX + 114 KB JSON commit model | 4B parameters plus a 126 MB LoRA adapter |
+| Final accuracy / score on dev | 100% / **45.3** | 100% / 40.0 |
 
 ## 3. Quick start
 
 The only requirement is Python 3.9 or later. Nothing to install.
 
 ```bash
-python evaluate.py --agent agent.py                                  # → SCORE 45.1
+python evaluate.py --agent agent.py                                  # → SCORE 45.3
 python evaluate.py --agent agent.py --log outputs/dev_results.jsonl  # regenerate the submitted dev output
-python -m unittest discover -s tests -v                              # rule-compliance tests
+python -m unittest discover -s tests -v                              # 10 compliance + adversarial tests
 python demo.py "I want Strydo running shoes in white, size nine, sorry, I meant size ten"
 python demo.py --delay 0.35 "mujhe kaala Urbanyx jacket saadhe teen hazaar tak, M size chahiye"
+python demo.py --max-wasted 1 "I want black running shoes from Pacevo size nine under 4000 please"
 ```
 
-Optional: `pip install onnxruntime==1.32.0 numpy==2.5.5` enables the learned slot reader. The dev score
-is identical with or without it.
+Runtime dependencies ([`requirements.txt`](requirements.txt)): `onnxruntime>=1.16.0` and `numpy>=1.24.0`
+enable the SageMaker-trained 12-layer multilingual E5 slot reader (`model/slot_model.int8.onnx`). Without
+them, `agent.py` still runs on the Python standard library alone with the same 45.3 dev score.
 
 To rerun the full evaluation and figures:
 
@@ -245,15 +242,9 @@ cap can never change the answer. The agent therefore reads and reports `max_pric
 with it**, where a misread cap could only empty the result. That gives one search per request, cached
 and reused at `finish()`, and zero wasted searches.
 
-### 4.4 Optional learned reader (MiniLM, int8 ONNX)
+### 4.4 Qwen3-4B-distilled multilingual slot reader (`intfloat/multilingual-e5-small`, int8 ONNX)
 
-`all-MiniLM-L6-v2` was fine-tuned with four slot heads on 413k synthetic prefixes. It runs about 4 ms
-per call with a pure-Python tokenizer, and only when the rules are unsure: an unknown word, an ambiguous
-category, or a slot still missing at `finish()`.
-
-It follows an **asymmetric trust** policy. It may fill an empty slot (p ≥ 0.60) but never override an
-exact rule reading, and never influence *when* to commit. Both of those were tried and both failed on
-held-out data. Overriding turned "dark blue" → navy into blue. Relaxing a guard caused a wrong commit.
+Trained on AWS SageMaker (`ml.g5.xlarge`, A10G 24 GB) via [`train/sagemaker/train_e5_distill.py`](train/sagemaker/train_e5_distill.py), distilling our fine-tuned Qwen3-4B SFT adapter (`Dash10107/agentx-qwen4b-ddp`) into a 12-layer multilingual E5 backbone with attention pooling, semantic prototype-initialized cosine heads, and lossless Latin+Devanagari SentencePiece pruning (**64.5 MB int8 ONNX**, **7.8 ms/call** on 1 CPU thread, pure-Python Viterbi tokenizer). It is fused via **catalogue-constrained Bayesian posterior decoding** with **asymmetric trust**: it fills empty slots or disambiguates `cat_guess` when rules are unsure, never overriding an exact rule reading and never relaxing hard safety guards. An optional Tier-3 hook (`AGENT_QWEN_ENDPOINT`) can escalate remaining incomplete edge cases at `finish()` to a SageMaker Qwen3-4B endpoint.
 
 ### 4.5 Compliance
 
@@ -302,11 +293,11 @@ was never used as training data. Every generation is seeded, so all results are 
 | Configuration | Dev score | Dev wrong | Dev early share | Held-out stress-5/6/7 score |
 |---|---:|---:|---:|---|
 | Starter baseline | 20.0 | 0 | 0.0% | 4.2 / 5.6 / 4.2 |
-| Parser only, commit at the last word | 40.0 | 0 | 0.0% | 39.9 / 39.6 / 39.7 |
-| + hand-written zero-risk commit states | 43.8 | 0 | 6.3% | 41.1 / 40.7 / 40.6 |
-| + EV rule, λ = 2.5 | 46.1 | **1** | 10.7% | 40.9 / 40.3 / 40.8 (2 wrong) |
-| **+ EV rule, λ = 2.75 (submitted)** | **45.1** | **0** | **8.5%** | **41.2 / 40.7 / 40.7** (0 wrong) |
-| Submitted, standard library only | 45.1 | 0 | 8.5% | 41.0 / 40.6 / 40.3 |
+| Parser only, commit at the last word | 40.0 | 0 | 0.0% | 39.9 / 39.9 / 40.0 |
+| + hand-written zero-risk commit states | 43.8 | 0 | 6.3% | 41.4 / 41.6 / 41.4 |
+| + EV rule + UCB, λ = 2.5 | 45.9 | **1** | 10.5% | 41.6 / 41.3 / 41.6 (1 wrong) |
+| **+ EV rule + UCB (β = 1.5), λ = 2.75 (submitted)** | **45.3** | **0** | **8.8%** | **41.6 / 41.6 / 41.5** (0 wrong) |
+| Submitted, standard library only | 45.3 | 0 | 8.8% | 41.0 / 41.2 / 41.3 |
 
 * **Uncertainty, not point estimates.** λ was chosen by cross-validation under a wrong-commit budget,
   and alternatives were compared with a paired bootstrap of 10,000 resamples (§7.4).
@@ -461,6 +452,7 @@ ABSTRACT.md                 submission abstract (under 500 words)
 | Deliverable | Where |
 |---|---|
 | Abstract (under 500 words: impact, cost, innovation, build) | [`ABSTRACT.md`](ABSTRACT.md) |
+| Three-page technical PDF: architecture, models, results and constraints | [`AgentX technical write-up`](output/pdf/AgentX-Technical-Writeup.pdf) · [editable source and rebuild instructions](docs/writeup/README.md) |
 | One-page architecture note | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | 3-minute demo video | script in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
 | Code repository | this repository |

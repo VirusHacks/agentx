@@ -45,33 +45,37 @@ python demo.py --delay 0.35 "Loomsy white dress size M not more than one thousan
 python demo.py --delay 0.35 "show me Tanaro kurta in beige, not more than 1k. oh and like XL for office"
 ```
 
-> "First request: brand, colour, category and size are all known by word 5. The price can't change the
-> cheapest match, and most of the request is still to come, so the expected gain beats the risk of a late
-> correction: it commits at word 5 of 12. Second request: after '1k.' the size is still missing, and a full
+> "First request: brand, colour, category and size are all known early. The price can't change the
+> cheapest match, and enough of the request is still to come that the expected gain beats the calibrated
+> risk: it commits at word 7 of 12. Second request: after '1k.' the size is still missing, and a full
 > stop often comes before a late constraint. It waits for 'XL', then commits."
 
 **2:10–2:45 · How it works** (slides: pipeline diagram, then `train/lambda_sweep.html`)
 
-> "Three layers. A pure-Python incremental parser: a longest-match lexicon, a number grammar for English
-> and Hindi, fuzzy matching for typos, and 'last mention wins' for corrections. An expected-value commit
-> rule. A small network, trained on a GPU from replays of 20,000 synthetic requests and calibrated,
-> estimates the chance the answer will still change, and how much of the request is left. It commits when
-> the expected gain beats the risk by a safety margin. This chart is that margin. Go lower and you score
-> more on dev, but wrong commits climb. Our current margin is 2.75: it made zero wrong commits on the six
-> regression sets, but four in a larger team-reported 9,000-request synthetic test. Finally, an optional
-> MiniLM model reads wording the rules don't know."
+> "Three tiers. First, a pure-Python incremental parser: a longest-match lexicon, English, Hinglish and
+> Devanagari Hindi number/colour grammar, explicit negation and contrastive handling ('instead of',
+> 'rather than', 'not', 'nahi'), and 'last mention wins' for corrections. Second, a 12-layer multilingual
+> E5-small encoder (64.5 MB int8 ONNX, ~7.8 ms on CPU), distilled on AWS SageMaker A10G from our fine-tuned
+> Qwen3-4B SFT adapter (`Dash10107/agentx-qwen4b-ddp`) and fused via catalogue-constrained Bayesian decoding
+> whenever rules are unsure. Third, a reproducibly trained 5-MLP expected-value commit rule with isotonic
+> calibration and deep-ensemble epistemic UCB (lambda = 2.75, beta = 1.5), plus a tunable wasted-search cap
+> (`--max-wasted`) and optional speech-to-text voice input (`--audio` / `--mic`)."
 
 **2:45–3:00 · Results** (slide: the ablation table)
 
-> "On public dev: 100% accuracy, zero wrong commits, 301 searches for 300 requests, and a score of 45.07.
-> Across six regression sets: 1,232 of 1,234 correct, with zero wrong commits. Hidden-test results remain
-> unknown. Thank you."
+> "On public dev: 100% accuracy, zero wrong commits, 301 searches for 300 requests, 0.21 ms per word, and
+> a score of 45.25 (baseline 20.0). Across all six research suites: 1,234 of 1,234 (100%) with zero wrong
+> commits. Across 900 fresh held-out-wording stress requests: 99.78% accuracy, zero wrong commits, scores
+> 41.3 to 42.1. Thank you."
 
 ---
 
 Recording tips: run each command once beforehand so the terminal is warm. Use a large font (≥ 16 pt)
-and keep the `#  word  category  colour  size  brand  max ₹  event` header visible.
+and keep the `#  word  category  colour  size  brand  max ₹  event` header visible. Optional bonus clip:
+run `python demo.py --max-wasted 1 "I want black running shoes from Pacevo size nine under 4000 please"`
+to show early `k=10` remote prefetching + zero-waste reuse, or `"noir Strydo pullover large"` to show
+zero-shot multilingual E5 semantic rescue.
 
-Verified on 2026-11-30 (IST), commit `470aec9`, Python 3.12 / macOS arm64 with the reader enabled:
-the four commands commit at words 14/20, 11/12, 5/12 and 14/16 respectively, each using one search.
+Verified on 2026-12-01 (IST), Python 3.12 / macOS arm64 with the SageMaker multilingual E5 reader enabled:
+the four commands commit at words 14/20, 11/12, 7/12 and 14/16 respectively, each using one search.
 This script is not a recorded video; rehearse and check the final recording stays within three minutes.

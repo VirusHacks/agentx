@@ -1,8 +1,8 @@
-# Runtime: nothing to install. agent.py uses the Python standard library only (Python 3.9+),
-# including the expected-value commit rule (model/hazard.json is plain JSON).
+# Core agent.py runs on the Python standard library alone (Python 3.9+), including the
+# calibrated expected-value commit model (model/hazard.json).
 #
-# Optional, for the learned slot reader in model/ (only consulted on unfamiliar wording; it does
-# not change the dev score). Versions tested (Python 3.14, Windows 11, CPU):
-#   onnxruntime==1.32.0
-#   numpy==2.5.5
-# Install with:  pip install onnxruntime==1.32.0 numpy==2.5.5
+# Installing onnxruntime + numpy enables the optional MiniLM slot reader (model/slot_model.int8.onnx)
+# with catalogue-constrained Bayesian posterior decoding for unfamiliar wording.
+# Tested on Python 3.12 (macOS arm64) and Python 3.14 (Windows 11 CPU) with onnxruntime 1.32.0, numpy 2.5.5.
+onnxruntime>=1.16.0
+numpy>=1.24.0

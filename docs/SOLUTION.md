@@ -24,16 +24,16 @@ agent               agent.py
 requests            300   (dev.jsonl)
 accuracy            1.000   (baseline 0.527)
 wrong commits       0 in 0 requests
-earliness           1.19 words before the end (8.5% of the request, best possible 16.3%)
+earliness           1.24 words before the end (8.8% of the request, best possible 16.3%)
 searches/request    1.00   (wasted 0.00)
-latency             0.23 ms/word, p95 0.90 ms
-SCORE               45.1   (baseline 20.0)
+latency             0.21 ms/word, p95 0.90 ms
+SCORE               45.3   (baseline 20.0)
 
 by tag              n    accuracy  wrong  earliness  score
-  code_mixed          25    1.000      0     12.7%    47.6
-  correction          55    1.000      0     14.6%    48.7
+  code_mixed          25    1.000      0     13.2%    47.9
+  correction          55    1.000      0     14.7%    48.8
   late_constraint     50    1.000      0     10.6%    46.3
-  plain              177    1.000      0      5.9%    43.6
+  plain              177    1.000      0      6.4%    43.8
 
 filters you reported at the last word, vs the gold ones (300 requests):
   category 1.00  colour 1.00  size 1.00  brand 1.00  max_price 1.00
@@ -62,12 +62,12 @@ and they contain more unknown or misspelt words, which by design block early com
 | configuration | dev score | dev wrong | dev earliness | stress-5 / 6 / 7 score | stress-5 / 6 / 7 wrong |
 | --- | --- | --- | --- | --- | --- |
 | starter-kit baseline | 20.0 | 0 | 0.0% | 4.2 / 5.6 / 4.2 | 0 / 0 / 0 |
-| rules, no early commit | 40.0 | 0 | 0.0% | 39.9 / 39.6 / 39.7 | 0 / 0 / 0 |
-| rules + hand-written commit states (round 1, §6.1) | 43.8 | 0 | 6.3% | 41.1 / 40.7 / 40.6 | 0 / 0 / 0 |
-| EV commit rule, λ = 2.5 | 46.1 | **1** | 10.7% | 40.9 / 40.3 / 40.8 | **1 / 1 / 0** |
-| **EV commit rule, λ = 2.75 (submitted)** | **45.1** | **0** | **8.5%** | **41.2 / 40.7 / 40.7** | **0 / 0 / 0** |
-| EV commit rule, λ = 3 | 44.2 | 0 | 7.1% | 41.2 / 40.7 / 40.6 | 0 / 0 / 0 |
-| submitted, standard library only | 45.1 | 0 | 8.5% | 41.0 / 40.6 / 40.3 | 0 / 0 / 0 |
+| rules, no early commit | 40.0 | 0 | 0.0% | 39.9 / 39.9 / 40.0 | 0 / 0 / 0 |
+| rules + hand-written commit states (round 1, §6.1) | 43.8 | 0 | 6.3% | 41.4 / 41.6 / 41.4 | 0 / 0 / 0 |
+| EV commit rule + UCB, λ = 2.5 | 45.9 | **1** | 10.5% | 41.6 / 41.3 / 41.6 | **0 / 1 / 0** |
+| **EV commit rule + UCB (β = 1.5), λ = 2.75 (submitted)** | **45.3** | **0** | **8.8%** | **41.6 / 41.6 / 41.5** | **0 / 0 / 0** |
+| EV commit rule + UCB, λ = 3 | 44.4 | 0 | 7.3% | 41.5 / 41.6 / 41.4 | 0 / 0 / 0 |
+| submitted, standard library only | 45.3 | 0 | 8.8% | 41.0 / 41.2 / 41.3 | 0 / 0 / 0 |
 
 Every configuration uses 1.00 searches per request. The exception is λ = 2.5 at 1.01, because its wrong
 commit forces a re-search at `finish()`.
@@ -294,30 +294,33 @@ commits. If its wording is as new as the stress sets, it gains nothing and still
 λ = 2.75 was chosen because the task's stated priority is never to show the shopper a wrong product, and it
 is the lower-variance choice on unknown data.
 
-## 7. Optional learned slot reader
+## 7. Tier-2 multilingual slot reader (Qwen3-4B SFT distilled on AWS SageMaker)
 
-The model is `all-MiniLM-L6-v2`, fine-tuned on a GPU by `train/train_model.py`:
+The deployed Tier-2 reader upgrades the earlier MiniLM-L6 prototype to **`intfloat/multilingual-e5-small`**
+(12 layers, 118M raw params), trained on AWS SageMaker (`ml.g5.xlarge`, NVIDIA A10G 24 GB) via
+`train/sagemaker/train_e5_distill.py` (job `agentx-e5-distill-20261201-021545`, 1,420 s):
 
-* **Data:** 413,673 prefixes of 30,000 synthetic requests from `train/gen_synthetic.py`, generated from
-  the catalogue. Dev is never used for training.
-* **Heads:** category, colour, size and brand, as they stand so far.
-* **Training:** 2 epochs at 3.0 min each on an RTX 4060 Laptop GPU, peak 931 MiB.
-* **Validation accuracy** per prefix (synthetic, another seed): category 0.999, colour 0.992, size 0.989,
-  brand 0.989 (`train/train_log.txt`).
-* **Export:** int8 ONNX (23 MB), with a pure-Python WordPiece tokenizer that matches the Hugging Face
-  tokenizer on all 2,400 dev and stress requests (`train/check_slot_model.py`). One int8 call takes about
-  3.8 ms on a single CPU thread.
+* **Data & distillation:** 40,000 catalogue-grounded requests (26k base + 14k augmented with broad unseen
+  synonyms, contrastive/negation constructions, Hinglish and Devanagari Hindi) plus Qwen3-4B SFT teacher
+  distillation using our fine-tuned adapter (`Dash10107/agentx-qwen4b-ddp`, 576 valid JSON / 301 teacher-verified
+  hard examples). Dev is never used for training.
+* **Architecture:** Attention pooling + last-token residual over the 12-layer E5 encoder, with semantic
+  prototype-initialized cosine slot heads (`category`, `colour`, `size`, `brand`) + auxiliary `change` and
+  `closer` heads, trained with differential learning rates (`2.5e-5` encoder, `3e-4` heads) to preserve
+  pretrained zero-shot multilingual semantics.
+* **Validation accuracy** (46,819 held-out multilingual/contrastive prefixes): `category` 0.9975, `colour`
+  0.9930, `size` 0.9911, `brand` 0.9911, `change` 0.9139, `closer` 0.9991.
+* **Export:** Lossless Latin+Devanagari SentencePiece vocab pruning (`250,037 → 118,154` pieces, 7/7 exact
+  pure-Python Viterbi parity in `SPMUnigram`) → **64.5 MB** dynamic int8 ONNX (`model/slot_model.int8.onnx` +
+  `model/spm_vocab.json`), **7.79 ms/call** on 1 CPU thread.
+* **Decoding:** Fused via **catalogue-constrained Bayesian posterior decoding** (`Agent._merge`) with strict
+  asymmetric trust: fills empty slots or disambiguates `cat_guess` when rules are unsure, never overriding an
+  exact lexicon reading and never relaxing hard safety guards. On fresh held-out stress sets it adds **+1.00
+  to +2.67 percentage points** of accuracy over stdlib rules alone (up to **+1.07 score points**).
 
-It runs only when the rules are unsure: an unknown word, an ambiguous category, or a slot still missing at
-`finish()`. It may fill an empty slot (p ≥ 0.6) or pick between ambiguous categories. It never overrides an
-exact lexicon reading and never influences when to commit.
-
-Two other uses were tried and removed because they failed on held-out data:
-
-* overriding rule readings turned a correct "dark blue" → navy into blue;
-* letting its "will it change" head relax a commit guard caused a wrong commit on stress-3.
-
-On dev it never triggers. On the stress sets it adds 0.3–1.0 points of accuracy (§1).
+The EV commit ensemble (`model/hazard.json`, 114 KB JSON) was reproducibly retrained in the same SageMaker A10G
+job on 20,000 replays of the final parser (52,044 eligible prefixes, isotonic calibration on 6,000, Test Brier
+0.0748) and paired with **Deep Ensemble Epistemic UCB** ($p_{\text{eff}} = \min(1, p_{\text{cal}} + 1.5\sigma_p)$).
 
 ## 8. Development history (stated plainly)
 
