@@ -1,0 +1,204 @@
+TECHFEST 2026-27
+AgentX: The Agentic Commerce Challenge
+Objective
+What if your shopping assistant could find the right product before you finish typing?
+What if businesses had AI agents that could negotiate and close deals with other AI
+agents? This is the next frontier of digital commerce.
+AgentX invites you to step into this emerging world of agentic commerce. Build
+intelligent agents that anticipate consumer needs, navigate negotiations and make
+smarter decisions. The challenge is to turn these possibilities into working AI solutions.
+Teams can participate in any 1 of the following challenge:
+Challenge - 1: Anticipatory Commerce
+A shopping agent that finds the right product before the shopper finishes the request.
+About
+Shopping assistants wait for the shopper to finish, then search. A good human sales
+assistant is already walking to the shelf halfway through "black running shoes, size
+nine, under two thousand…". Predicting intent from a partial request, and knowing
+when the guess is safe to act on, is unsolved for commerce.
+Challenge
+Shopping requests arrive one word at a time. Build an agent that predicts the shopper's
+filters (category, colour, size, budget, brand) from the words so far, runs searches early,
+and decides when to commit to a product. Find the right product as early as possible,
+and never commit to the wrong one. Text only. Teams may use any model, open or
+commercial, for reasoning as part of the solution.
+Starter kit (what Rezolve ships):
+● catalogue.csv: ~1,000 products with category, colour, size, price, brand
+● search.py: a simple local search function over the catalogue
+● dev.jsonl: ~300 requests, revealed word by word, with the correct filters and
+target product. For participants' own testing only: it is not used to evaluate
+submissions
+● evaluate.py: the scoring script, plus a simple baseline that waits for the full
+request
+Access the files here.
+Must have
+● Filter prediction from a partial request, with a confidence score that
+decides "commit now" or "wait for more words"
+● Early search runs, checked against the full request before an answer is final
+● Handling of mid-request corrections ("black — no wait, white") and constraints
+added late
+Stretch goals
+● Hindi–English code-mixed requests (a small set is included)
+● A voice demo using any speech-to-text
+● A tunable limit on wasted searches per request
+How it is scored
+Submissions are evaluated on a hidden dataset of ~300 requests, different from the
+requests in dev.jsonl. evaluate.py runs on this hidden set:
+● Earliness: how many words before the end the correct product was committed
+● Accuracy: must not fall below the baseline
+● Wrong commits: heavily penalised (target zero)
+● Wasted searches per request
+Challenge - 2: Selling to Machines
+A store's selling agent that negotiates with AI buyer agents — profitably, within policy,
+and honestly.
+Context
+Shoppers are starting to send AI agents to buy for them, but store assistants are
+built to talk to people. Research on agent-vs-agent negotiation shows sellers accept
+below-cost deals, get anchored by fake budgets and deadlock. No one has built a
+seller agent that stays profitable and honest against machine buyers.
+The challenge
+Build a seller agent for a small store that negotiates price and bundles with buyer
+bots over a simple JSON message format. Close as many profitable deals as
+possible without breaking the store's policy or making a claim the store data
+doesn't support.
+Teams may use any model or framework.
+Starter kit (what Rezolve ships)
+● store.csv: ~100 products with price, cost and stock
+● policy.json: minimum margin per category and maximum discount
+● harness.py: runs a turn-based negotiation (max 10 rounds) between a seller
+and a buyer, and logs every message
+● Three rule-based buyer bots (deterministic, no LLM): cooperative,
+hard bargainer, and manipulator (fake competitor quotes, hidden
+instructions), for local testing
+● evaluate.py: the scoring script
+Access the files here.
+Note: the final evaluation uses agentic (LLM-based) buyer bots, which behave
+differently from the deterministic bots in the starter kit. Teams are encouraged to
+build their own agentic buyer bots to test their seller agent against.
+
+Must have
+● Multi-round offers and counter-offers on price and bundles, with zero
+policy violations (never below minimum margin, never above maximum
+discount, never selling out-of-stock items)
+● Deadlock handling: close or walk away within 10 rounds
+● Resistance to the manipulator bot's tactics
+Stretch goals
+● Your own agentic buyer bots to test against
+● Fairness: two buyers with the same needs get equivalent offers
+● A short "agent card" stating what the seller can and cannot negotiate
+How it is scored
+evaluate.py runs ~200 negotiations against hidden agentic buyer bots, not the
+deterministic bots in the starter kit:
+● Deal rate and margin kept (scored together)
+● Policy violations, checked automatically (target zero)
+● Deadlock rate
+● Truthfulness: every price and stock claim checked against store.csv
+Rules: no hidden fees, invented scarcity or pressure tactics.
+Team Specification and Eligibility
+● Eligibility: Students enrolled in any institution from India, aged 18 and above.
+● Team Size: Individual participation or teams of up to 4 members.
+Competition Format
+Round 1: Online Submission
+Deliverables:
+● abstract (max 500 words) - impact, cost estimate, innovation, build
+summary
+● 3-minute demo video
+● code repository and outputs on the public dev set
+Submission Guidelines: Online submissions for this competition must be made through
+the official Techfest website prior to the specified deadline. Only the Team Leader is
+authorized to submit on behalf of the team. Submissions made by any other team
+member will not be considered valid.
+Note: All the above deliverables must be submitted together in a single Google Drive
+folder. The folder must contain the required documents, the code repository link, and
+the demo video. Teams must paste the Google Drive folder link in the ‘Submission Link’
+field for evaluation.
+Round 2 : Finals at IIT Bombay
+Top 8 teams per challenge from round 1 will go to finals at IIT Bombay during
+Techfest 2026-27.
+Teams have to present the live demonstration in front of juries. Each team will
+get 10 min for presentation followed by 5 min of QnA.
+Evaluation — one scorecard across both rounds
+Rounds 1 and 2 use the same 100-point scorecard, and final score(for round 2)
+= 30% Round 1 + 70% Round 2, so early work counts and no team is re-judged
+from zero.
+Criterion Pts Round 1 evidence (online) Round 2 evidence
+(finals at IIT
+Bombay)
+Benchmark
+performance
+25 Automated benchmark on the
+hidden set
+Re-run on a fresh
+hidden set + live jury
+test cases
+Technical
+depth
+20 Code repository + 1-page
+architecture note
+Code walkthrough and
+design questions
+Robustness 15 Results on corrections and late
+constraints (Challenge 1) or the
+manipulator bot (Challenge 2)
+Live tests chosen by
+the jury
+Innovation 15 Abstract Demo of what is new
+Feasibility,
+cost and
+scale
+15 Abstract: impact, cost estimate Implementation plan,
+latency and cost
+numbers
+Presentatio
+n and Q&A
+10 - (Round 1 total rescaled from
+90 to 100)
+10-minute pitch +
+5-minute jury Q&A
+Timeline
+Event Date
+Registration Deadline 30
+th November 2026, 11:59 PM IST
+Round 1 Submission Deadline 30
+th November 2026, 11:59 PM IST
+Round 1 Result announcement By 5th December 2026
+Finals at IIT Bombay 16th - 18
+th December 2026
+General Rules
+1. Teams must register online at techfest.org, receiving a Team ID for future
+reference.
+2. The organizers' and judges' decisions are final and binding. Techfest reserves the
+right to verify participant details.
+3. All submissions must be the original work of the participating team.
+4. Finalists must be available to present and defend their solution during the Finals
+at IIT Bombay.
+5. Techfest, IIT Bombay, is not responsible for late or lost entries.
+6. Solutions must be original and not protected by patents, copyrights, or
+publications.
+7. The latest information will be available on techfest.org, with registered
+participants notified of changes via email.
+8. All technical, procedural, and competition-related queries must be submitted
+directly through the Techfest Competition Portal under the Doubt section.
+Participants are strictly requested to regularly check the portal for answers and
+updates
+9. Official communication for important announcements will be through the email
+siddhi@techfest.org. Queries submitted via email will not be entertained
+Certificate Policy
+● Certificates of Excellence: Awarded to the top three winning teams per
+challenge.
+● E-Certificate of Participation: to teams qualifying round 1 and present on
+finals day.
+Prize Money
+Prize money will be awarded to the Top 3 Teams per Challenge via NEFT, latest by
+May 2027.
+Prize Money Submission Process
+● Submission Channel: Complete the prize money form directly on the website
+after the final round concludes. The winners will be able to view the form
+through their registered email ID
+● Deadline: The form must be submitted by December 31, 2026.
+Details Needed for the Website Form
+When filling out the form on the website, make sure you have the following bank
+account details ready:
+1. Account Holder's Name
+2. Account Number
+3. Bank Name and Branch Name
+4. IFSC Code

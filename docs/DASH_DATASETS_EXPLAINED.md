@@ -1,7 +1,7 @@
 # How we used Dash's datasets, in plain language
 
 This note explains, without jargon, what we did with the test datasets Dash added to the repository,
-what we changed, and how the scores moved. The technical record lives in `CONTEXT.md` and
+what we changed, and how the scores moved. The technical record lives in `HANDOVER.md` and
 `train/retrain_round5.md`.
 
 **Recheck, 2026-11-30 (IST):** the current shipped agent was rerun on all six datasets on macOS

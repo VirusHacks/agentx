@@ -105,7 +105,7 @@ def main():
     args = ap.parse_args()
 
     if not torch.cuda.is_available():
-        raise SystemExit("CUDA not available: refusing to train on CPU (see README_SOLUTION.md, GPU setup)")
+        raise SystemExit("CUDA not available: refusing to train on CPU (see docs/SOLUTION.md, GPU setup)")
     dev = torch.device("cuda")
     torch.manual_seed(args.seed)                       # head initialisation and dropout
     gen = torch.Generator().manual_seed(args.seed)     # batch order

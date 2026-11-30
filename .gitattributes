@@ -1,5 +1,22 @@
-# benchmark files are hash-checked byte for byte: never convert their line endings
+# Normalise text line endings
+* text=auto
+
+# Notebooks are text; keep diffs readable
+*.ipynb text eol=lf
+
+# Benchmark files are hash-checked byte for byte: never convert their line endings
 evaluation/research_comparison/datasets/** -text
 evaluation/research_comparison/historical/** -text
 evaluation/research_comparison/baseline/** -text
 evaluation/research_comparison/checksums.json -text
+catalogue.csv -text
+dev.jsonl -text
+
+# Large binaries go through Git LFS (run `git lfs install` before cloning)
+# The 22 MB slot_model.int8.onnx predates LFS in this history and stays a plain blob.
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.joblib filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text

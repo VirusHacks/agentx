@@ -1,12 +1,12 @@
-# CONTEXT.md
+# Handover note (submission agent)
 
 A handover note for anyone (person or coding agent) picking up this repository: what it is, where it
 stands, what was decided and why, and what is still open. Details and evidence live in
-[README_SOLUTION.md](README_SOLUTION.md); this file is the short version.
+[SOLUTION.md](SOLUTION.md); this file is the short version.
 
 ## External research evaluation handoff
 
-The [research evaluation bundle](evaluation/research_comparison/README.md) contains
+The [research evaluation bundle](../evaluation/research_comparison/README.md) contains
 1,234 requests across six datasets, the original comparison results, failure
 diagnostics, and a standalone CPU runner. Read its findings before optimizing
 further: the unchanged agent scored 45.07 on public dev but 15.00 (37.5% accuracy)
@@ -63,7 +63,7 @@ No dataset got worse. Every stress set scores the same or higher (per set: 40.8 
   (`git -c core.autocrlf=false clone …`); the data were not modified.
 - Public dev uses 301 searches for 300 requests (dev-0137 searches twice). This is unchanged and
   rounds to 1.00.
-- README_SOLUTION.md, ABSTRACT.md and the tables further down this file describe the round-4 state.
+- SOLUTION.md, ABSTRACT.md and the tables further down this file describe the round-4 state.
   Their dev numbers still hold; the stress figures are now slightly higher.
 
 ### Round 5b: two-edit misspelt corrections
@@ -95,7 +95,7 @@ and each candidate was swept over λ = 2.75–4.0. **None beat the shipped model
 shipped model is the only one with dev 45.1 and 0 wrong commits on dev, every research set and every
 stress set, with 4 wrong commits in 9,000 fresh synthetic requests. Training on the research sets
 raised scores on those sets but added wrong commits on unseen stress sets (2) and fresh data (up to
-17 in 9,000). Details: [train/retrain_round5.md](train/retrain_round5.md). Kept tooling:
+17 in 9,000). Details: [train/retrain_round5.md](../train/retrain_round5.md). Kept tooling:
 `train_hazard.py --extra`, and `AGENT_HAZARD=path` to evaluate a candidate offline.
 
 ## What this is
@@ -175,7 +175,7 @@ counted search call site, no ids or prices in the code, the dev score).
 
 How the dev score moved through the project: the gap at each stage, what was changed, and the result.
 All rows use 1.00 searches per request. Sources: `train/ablation_results.md`,
-`train/lambda_sweep_results.md`, `train/gap_analysis.txt`, README_SOLUTION.md §1, §5, §6 and §8.
+`train/lambda_sweep_results.md`, `train/gap_analysis.txt`, SOLUTION.md §1, §5, §6 and §8.
 
 | Stage | Gap at this stage | Before | Change made | After (dev score / wrong / earliness) |
 | --- | --- | --- | --- | --- |
@@ -272,13 +272,13 @@ commits and 1.00 searches per request.
 ## Run it
 
 ```bash
-python evaluate.py --agent agent.py --log results.jsonl    # expect SCORE 45.1, 0 wrong
+python evaluate.py --agent agent.py --log outputs/dev_results.jsonl    # expect SCORE 45.1, 0 wrong
 python -m unittest discover tests                           # compliance tests
 python demo.py --delay 0.35 "Loomsy white dress size M not more than one thousand five hundred"
 ```
 
 Training and analysis scripts live in `train/`. They need the pinned environment in
-`requirements-train.txt`; see "Reproduce" in README_SOLUTION.md.
+`requirements-train.txt`; see "Reproduce" in SOLUTION.md.
 
 ## Map
 
@@ -288,6 +288,6 @@ Training and analysis scripts live in `train/`. They need the pinned environment
 | `model/` | `hazard.json` (commit model), slot-reader ONNX, vocab, labels |
 | `tests/test_compliance.py` | Rule-compliance and score tests |
 | `train/` | Data generation, training, sweeps, ablations, analysis scripts and their outputs |
-| `README_SOLUTION.md` | Full write-up with evidence |
-| `ABSTRACT.md`, `DEMO_SCRIPT.md` | Submission abstract and 3-minute demo script |
+| `docs/SOLUTION.md` | Full write-up with evidence |
+| `ABSTRACT.md`, `docs/DEMO_SCRIPT.md` | Submission abstract and 3-minute demo script |
 | `evaluate.py`, `search.py`, `catalogue.csv`, `dev.jsonl` | Starter kit (unmodified) |

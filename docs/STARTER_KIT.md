@@ -4,7 +4,7 @@ Techfest, IIT Bombay 2026–27, Problem Statement 1.
 
 For the cross-pipeline evaluation, failure examples, and instructions to reproduce
 the 1,234-request benchmark, see the
-[research evaluation handoff](evaluation/research_comparison/README.md).
+[research evaluation handoff](../evaluation/research_comparison/README.md).
 
 A shopping request arrives one word at a time: *"black running shoes, size nine, under two
 thousand…"*. Build an agent that predicts the shopper's filters from the words so far, searches

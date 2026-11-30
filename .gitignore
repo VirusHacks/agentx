@@ -1,16 +1,52 @@
-# environments, caches, editor settings
-.venv-train/
+# ---- local-only material (never committed) --------------------------------
+# scratch notes, superseded runs, git backup bundles, the 769 MB fusion checkpoint
+_archive/
+
+# ---- Python ------------------------------------------------------------------
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- environments ------------------------------------------------------------
+.venv/
+.venv-*/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# ---- notebooks / ML tooling --------------------------------------------------
+.ipynb_checkpoints/
+wandb/
+mlruns/
+.hf/
+.cache/
+
+# ---- OS / editors ------------------------------------------------------------
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
+*.swp
 
+# ---- submission agent --------------------------------------------------------
 # the original starter-kit archive (its files are committed unpacked)
 ps1-anticipatory-commerce-no-rezolve.zip
 
-# large, fully regenerable training data (see README_SOLUTION.md, "Reproduce")
+# large, fully regenerable training data (see docs/SOLUTION.md, "Reproduce")
 train/data/train.jsonl
 train/data/val.jsonl
 train/data/hz_train.json
 train/data/hz_cal.json
 train/data/hz_test.json
+
+# ---- research track (research/qwen_fusion) -----------------------------------
+# fresh runs from tools/evaluate_agent.py; uploaded evidence lives in evaluation/
+research/qwen_fusion/local_runs/
+research/qwen_fusion/outputs/
+*.log
+!research/qwen_fusion/artifacts/logs/**

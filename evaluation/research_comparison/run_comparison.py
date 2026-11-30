@@ -56,7 +56,7 @@ def write_jsonl(path, rows):
 
 
 def fingerprints():
-    names = ["agent.py", "evaluate.py", "search.py", "catalogue.csv", "dev.jsonl", "results.jsonl",
+    names = ["agent.py", "evaluate.py", "search.py", "catalogue.csv", "dev.jsonl", "outputs/dev_results.jsonl",
              "model/hazard.json", "model/slot_model.int8.onnx", "model/labels.json", "model/vocab.txt"]
     return {name: sha((AGENT_ROOT / name).read_bytes()) for name in names}
 

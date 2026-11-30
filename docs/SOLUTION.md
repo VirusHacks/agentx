@@ -4,7 +4,7 @@ Techfest IIT Bombay 2026–27 AgentX, Problem Statement 1.
 
 ```bash
 python evaluate.py --agent agent.py                      # dev score: 45.1 (standard library only)
-python evaluate.py --agent agent.py --log results.jsonl  # the per-request log submitted with this repo
+python evaluate.py --agent agent.py --log outputs/dev_results.jsonl  # the per-request log submitted with this repo
 python -m unittest discover -s tests -v                  # rule-compliance tests (standard library only)
 python demo.py "I want Strydo running shoes in white, size nine, sorry, I meant size ten"   # live demo
 ```
@@ -424,7 +424,7 @@ used PyTorch, Hugging Face Transformers, scikit-learn and ONNX Runtime, all offl
 | path | what it is |
 | --- | --- |
 | `agent.py` | the agent: tokeniser, lexicon tagger, number grammar, slot state machine, EV commit rule, optional slot reader |
-| `results.jsonl` | `python evaluate.py --agent agent.py --log results.jsonl` on dev |
+| `outputs/dev_results.jsonl` | `python evaluate.py --agent agent.py --log outputs/dev_results.jsonl` on dev |
 | `tests/test_compliance.py` | run-time file access, search provenance and counting, source checks, dev score |
 | `analysis.py` | Phase 0 facts and baseline failure modes |
 | `demo.py` | streams a request word by word with live filters, state and commit (for the video) |
@@ -438,4 +438,4 @@ used PyTorch, Hugging Face Transformers, scikit-learn and ONNX Runtime, all offl
 | `train/*.md`, `train/*.txt`, `train/*.json`, `train/*.html`, `train/gpu_samples.csv` | generated outputs and logs |
 | `train/data/` | stress-1..7, replays and final-answer logs (large regenerable files are git-ignored) |
 | `requirements.txt`, `requirements-train.txt`, `setup.cfg`, `.gitignore` | runtime (none), training pins, lint settings |
-| `ABSTRACT.md`, `DEMO_SCRIPT.md` | submission abstract and 3-minute video script |
+| `ABSTRACT.md`, `docs/DEMO_SCRIPT.md` | submission abstract and 3-minute video script |
