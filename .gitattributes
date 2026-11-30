@@ -20,3 +20,6 @@ dev.jsonl -text
 *.pth filter=lfs diff=lfs merge=lfs -text
 *.bin filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+
+# Published PDFs are binary artifacts, not text diffs
+*.pdf binary

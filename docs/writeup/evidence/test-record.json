@@ -1,0 +1,20 @@
+{
+  "command": ".venv/bin/python -m unittest discover -s tests -v",
+  "date": "2026-12-01",
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "runtime_seconds": 5.816,
+  "result": "OK",
+  "coverage": "5 compliance + 5 adversarial test methods; 18 language cases plus search-budget assertions",
+  "sha256": {
+    "agent.py": "988491ca6ac45674a16b20e61b8d157d328c40c6d5326ef15da37d0a935cd97f",
+    "model/slot_model.int8.onnx": "43fba20ce2c554b6455f8174a1a731205fee8054ff713c3fd5f61f708def56c7",
+    "model/hazard.json": "5938fa778614a5f8eca614d7fc32af6a321c45e0051752704c52a1091b072cd2",
+    "model/labels.json": "f56dfea16d0cad78b93cebbd7263910023cf1eb5f186f60a3086c70a20d3e82e",
+    "model/spm_vocab.json": "6982a7c235e38bc2255c69de60dc1c5286fee7e70ff5d7692183dd9cdd2e8b45",
+    "tests/test_adversarial.py": "4329a952b776962ff326fc3178ce3b5ef728435505c9af3c1b88035f4c387847",
+    "tests/test_compliance.py": "bd05437d04763dba7a52a0e6f2eb555d75549876edcd563d985dd021197c5759"
+  }
+}

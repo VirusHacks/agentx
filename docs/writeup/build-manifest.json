@@ -1,0 +1,70 @@
+{
+  "document": "AgentX-Technical-Writeup.pdf",
+  "date": "2026-12-01",
+  "git_revision": "e5a84290aa62aa30f7e69833255e229dd07955c4",
+  "page_count": 3,
+  "repository": "https://github.com/VirusHacks/agentx",
+  "saved_reader_totals": {
+    "requests": 11134,
+    "correct": 11130,
+    "wrong_commits": 12,
+    "searches": 11164
+  },
+  "fresh_reader_totals": {
+    "requests": 9900,
+    "correct": 9896,
+    "wrong_commits": 12
+  },
+  "layout": [
+    {
+      "page": 1,
+      "content_bottom_pt": 772.6,
+      "available_bottom_pt": 774.9
+    },
+    {
+      "page": 2,
+      "content_bottom_pt": 760.4,
+      "available_bottom_pt": 774.9
+    },
+    {
+      "page": 3,
+      "content_bottom_pt": 755.4,
+      "available_bottom_pt": 774.9
+    }
+  ],
+  "sha256": {
+    "ABSTRACT.md": "5ee89a6a6038ae6c8ef8f16a79d42e3bfa1bda4287a60c81bfefde580987625f",
+    "README.md": "47e5391f5fcd6045fb48f051253109d7f875eb9ea0338b544f8c66d169e64ca5",
+    "agent.py": "988491ca6ac45674a16b20e61b8d157d328c40c6d5326ef15da37d0a935cd97f",
+    "evaluate.py": "667e920868619e4bfeec3faa894e8ede5101c1dafed98493e95dbb1ff33144a1",
+    "search.py": "9a8ef9bca139a9b8d619ff07ddd08a9f09a0e75c007124f3168698e15e21f0b1",
+    "model/hazard.json": "5938fa778614a5f8eca614d7fc32af6a321c45e0051752704c52a1091b072cd2",
+    "evaluation/final_evaluation/summary.json": "ccf2437a3ec9900376d82f51032cad89f5b120e868c6fdf04a6e1c9b7afac029",
+    "train/ablation_results.md": "4d09e77c1aa78ee27137336ce947145236042c0829a9e952621878bc243038e6",
+    "train/lambda_sweep_results.md": "b87c6cfb738e3552d97e3a0e3d8534a16be78db35ed4c33f25c9212ae52940aa",
+    "notebooks/15_final_agent_evaluation.ipynb": "cd688a90644c2e1d7f14dd99e1b4b0b801dc6ab12a03d5330e4aae3bd3e85d8e",
+    "docs/writeup/build_pdf.py": "8a6f38dfb0ef255bd42f2210df0cf39c118b540a86d6550b80b3921aadc77354",
+    "docs/writeup/build_figures.py": "3599bf5bfa2edf67dd3e23aba8af4a8a4e318cc54871619582ac1a409eb2e403",
+    "docs/writeup/assets/plot-data.json": "67f72823bb4995adeba84b9c617ae6e3cf04585b425e2b2c4dd1aa746f80ecd9",
+    "train/lambda_sweep.json": "7de21656aa5099f2ce47bd182b44423e388711ae5e64932b3809fd18b358c7de",
+    "docs/writeup/assets/results-12-datasets.png": "9af6badd50d3882a40506b0847b493efac055759483e92f4454acbc7e1b266c6",
+    "docs/writeup/assets/before-after-errors.png": "c5c2a8af6519a61b4c5e74df4307e10161429d05d5c4f93d8e2179ee73408acb",
+    "docs/writeup/assets/e5-reader-ablation.png": "3f28eb569a98a12d2ef6317afc658e64b0a9d146aa42ae74a8ed96e92863ea68",
+    "docs/writeup/assets/architecture-isometric-v2.png": "79bde1faf333bc17c0e80e2cb00cd81e1326260df022c3af4dc4f889ec90fefc",
+    "docs/writeup/architecture-isometric-v2-prompt.txt": "e70d4a8def94ef2801faa61305a68289e7966aef3286d89743f8aef51129bf99",
+    "docs/writeup/evidence/before-summary.json": "e359a80a65c0f6b92dba7d9e7266f9fc211705cadf1fd58de92a48fb060da33c",
+    "docs/writeup/evidence/before-provenance.json": "0ef7533896e56cfd5108b02a860d659939447aaec9ca935c6cf8068595458aa0",
+    "train/sagemaker/train_e5_distill.py": "c1268c209fe1656abf0001b31cd10fa2ee583078209851c33c88094fc862fc04",
+    "model/slot_model.int8.onnx": "43fba20ce2c554b6455f8174a1a731205fee8054ff713c3fd5f61f708def56c7",
+    "model/spm_vocab.json": "6982a7c235e38bc2255c69de60dc1c5286fee7e70ff5d7692183dd9cdd2e8b45",
+    "tests/test_adversarial.py": "4329a952b776962ff326fc3178ce3b5ef728435505c9af3c1b88035f4c387847",
+    "tests/test_compliance.py": "bd05437d04763dba7a52a0e6f2eb555d75549876edcd563d985dd021197c5759",
+    "docs/writeup/evidence/test-record.json": "cc62f6c72624fcb529cebc4c7bfbdc87f1fd5ff554b6cb212545d25c589412ab"
+  },
+  "notes": [
+    "Public dev included once in the 12-set total.",
+    "Fresh suffixes are seeds, not evaluation dates.",
+    "Updated SageMaker-trained E5 and EV/UCB configuration; optional Qwen endpoint excluded.",
+    "PDF generation verifies all 12-dataset aggregates directly against saved logs."
+  ]
+}

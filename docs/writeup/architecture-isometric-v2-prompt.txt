@@ -1,0 +1,49 @@
+Use case: infographic-diagram. Edit the attached AgentX architecture into the UPDATED architecture below. Preserve its professional Forge/Aura-style isometric platforms, lavender-white background, crisp horizontal white label plaques, navy type, blue runtime routes, teal auxiliary paths and amber WAIT loop. Recompose with generous whitespace. This is a technical diagram for full-width A4 print: prioritize large readable model names, exact arrow direction, minimal text. Landscape 16:9, maximum native quality (ideally 3840 x 2160). No title or invented services.
+
+REPLACE THE OLD ARCHITECTURE, especially MiniLM and research-only Qwen, with this exact structure.
+
+MIDDLE: five numbered platforms in one left-to-right row.
+Input screen "Word stream" / "observe(word)" -> 1.
+1 "Tier 1 · Incremental parser"
+"EN / Hinglish / Devanagari"
+"Negation + contrastive rules"
+2 "Hard safety guards"
+"Complete · no unresolved correction"
+"No unknown / fuzzy / conflicting reading"
+3 "5-MLP risk ensemble"
+"30 → 32 ReLU → p, r"
+"Isotonic calibration + epistemic UCB"
+4 "Counted search + cache"
+"tools.search · filter-key cache"
+5 "Product answer"
+"Early commit + final verification"
+Blue arrows 1 -> 2 -> 3 -> 4 -> 5. Label 2->3 "PASS"; 3->4 "EV pass".
+Amber branches from 2 and 3 join a return loop labelled "WAIT: next word", arrow pointing into 1 only.
+Illustrate stage3 as a neural ensemble schematic, not literal model-count cubes.
+
+UPPER SUPPORT / TRAINING:
+Upper left catalogue platform "Catalogue structure" / "Vocabulary + valid combinations" / "No IDs or prices retained". Teal line into stage1: "Pinning".
+Upper middle teal chip platform "Tier 2 · multilingual-e5-small" / "intfloat · 12-layer INT8 ONNX" / "Catalogue-constrained Bayesian decoding".
+Dashed teal arrow from E5 into stage1 labelled "Fill missing slots / resolve guesses".
+Small badge: "Exact rules keep priority". No E5 connection straight to search or commit.
+A thin top-left-to-middle band, distinct from live runtime: "OFFLINE · SageMaker A10G" and "Qwen3-4B SFT teacher → E5 distillation". Arrow from this offline band into E5 labelled "Export to CPU". This is offline training, not a live Qwen call. Keep it compact above the catalogue and E5 platforms.
+Upper right over stage3 a compact formula panel with exact text:
+"p_eff = min(1, p_cal + 1.5 × σ_p)"
+"Commit if (1 − p_eff) × 0.6 × r > 2.75 × p_eff"
+Small note "Risk floor 0.05 outside low-risk states".
+Connect formula panel to stage3 with short leader. The floor applies after the displayed clipped UCB equation.
+Use literal p_eff / p_cal and σ_p or readable typographic subscripts; never drop the 1.5 penalty.
+
+LOWER FINAL VERIFICATION LANE independent from early commit:
+"Request ends: finish()" -> "Full-request slots" -> "Final filters" -> upward into stage4 counted search. Route in teal, label connection to stage4 "Reuse or re-search".
+Below or alongside "Full-request slots": grey/lilac platform "Tier 3 · Qwen3-4B endpoint" / "Optional · disabled by default".
+A dashed PURPLE branch from Full-request slots INTO Tier3 labelled "Only if incomplete".
+Dashed PURPLE return from Tier3 INTO Final filters labelled "Fill missing slots".
+Full-request slots also has a direct teal path to Final filters, so Qwen is clearly bypassed for normal requests.
+Tier3 supplies slots only, never product IDs. It must have no arrow into early commit or guards.
+This optional endpoint is SageMaker, user-configured. Small badge "CPU evaluation: Tier 3 OFF".
+Do not show Qwen as research-only anymore; its two distinct roles are offline teacher and optional finish-only endpoint.
+
+Optional prefetch feature is intentionally omitted from the diagram because it is disabled in the default evaluated configuration; do not draw WAIT to search.
+Bottom legend: "Blue: runtime   Teal: slot support / final check   Purple dashed: optional endpoint   Amber: wait".
+No metrics, no performance charts, no MiniLM, no vector databases or RAG. All product IDs originate from the single counted search boundary. The result should be a polished technical architecture with exact model and algorithm names, not a dense poster. Make lower optional path very unambiguous and text as readable as the original.

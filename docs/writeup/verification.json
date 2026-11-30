@@ -1,0 +1,30 @@
+{
+  "file": "docs/AgentX-Technical-Writeup.pdf",
+  "pages": [
+    {
+      "page": 1,
+      "characters": 1868,
+      "render": "tmp/pdfs/agentx-page-1.png"
+    },
+    {
+      "page": 2,
+      "characters": 1364,
+      "render": "tmp/pdfs/agentx-page-2.png"
+    },
+    {
+      "page": 3,
+      "characters": 2972,
+      "render": "tmp/pdfs/agentx-page-3.png"
+    }
+  ],
+  "bytes": 2698102,
+  "checks": [
+    "3 A4 pages",
+    "required sections present",
+    "clickable repository link on every page",
+    "text within margins",
+    "no replacement glyphs",
+    "architecture embedded at >= 230 dpi; three plot panels at >= 280 dpi"
+  ],
+  "visual_review": "Inspect the three rendered PNGs; automated bounds checks do not replace visual review."
+}

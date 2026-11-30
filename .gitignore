@@ -10,6 +10,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
+# Temporary PDF build dependencies and rendered review images
+tmp/pdf-tools/
+tmp/pdfs/
+
 # ---- environments ------------------------------------------------------------
 .venv/
 .venv-*/
@@ -50,3 +54,8 @@ research/qwen_fusion/local_runs/
 research/qwen_fusion/outputs/
 *.log
 !research/qwen_fusion/artifacts/logs/**
+
+# Local PDF build outputs; the published write-up lives under docs/
+/output/
+/tmp/
+/backups/
